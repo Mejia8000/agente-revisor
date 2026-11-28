@@ -6,6 +6,7 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 ## Utilidad alta
 
 - [NVIDIA/garak](2026-11-28/NVIDIA_garak.md) (2026-11-28) — Garak es una herramienta gratuita de línea de comandos que busca fallos de seguridad en modelos de lenguaje (IA), como inyección de prompts o filtración de datos.
+- [google/adk-go](2026-11-28/google_adk-go.md) (2026-11-28) — ADK para Go es un kit de código abierto de Google para crear, evaluar y desplegar agentes de inteligencia artificial en el lenguaje Go.
 - [google/libphonenumber](2026-11-27/google_libphonenumber.md) (2026-11-27) — Google actualizó su librería para leer, escribir y validar números de teléfono de otros países en Java, C++ y JavaScript, corrigiendo errores y mejorando la detección de números con letras.
 - [google/guava](2026-11-26/google_guava.md) (2026-11-26) — Google simplificó su librería Guava para Java al usar clases estándar del lenguaje en lugar de copias propias.
 - [google/libphonenumber](2026-11-26/google_libphonenumber.md) (2026-11-26) — Es una librería de Google para leer, formatear y validar números de teléfono de cualquier país en Java, C++ y JavaScript.
@@ -17,6 +18,10 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 - [google-deepmind/mujoco](2026-11-28/google-deepmind_mujoco.md) (2026-11-28) — MuJoCo agregó soporte para cámaras con proyección fisheye y distorsión de lente, y corrigió la búsqueda de archivos de mallas en modelos incluidos.
 - [google/ax](2026-11-28/google_ax.md) (2026-11-28) — Google lanzó AX, un runtime de código abierto para orquestar agentes de IA con tareas y sesiones.
 - [google/adk-recipes](2026-11-28/google_adk-recipes.md) (2026-11-28) — Colección de ejemplos y plantillas de código de Google para crear agentes de inteligencia artificial y automatizaciones.
+- [google/go-cloud](2026-11-28/google_go-cloud.md) (2026-11-28) — Biblioteca para programar en Go que permite usar almacenamiento, bases de datos y colas de cualquier proveedor en la nube (o de forma local) con un solo código estándar.
+- [NVIDIA/apex](2026-11-28/NVIDIA_apex.md) (2026-11-28) — Apex es una extensión gratuita de NVIDIA para PyTorch que ayuda a entrenar modelos de inteligencia artificial más rápido y con menos memoria usando varias tarjetas gráficas.
+- [google-deepmind/alphafold3](2026-11-28/google-deepmind_alphafold3.md) (2026-11-28) — AlphaFold 3 es un programa gratuito de código abierto que predice la forma tridimensional de proteínas, ADN, ARN y moléculas pequeñas.
+- [NVIDIA/warp](2026-11-28/NVIDIA_warp.md) (2026-11-28) — Warp es un framework de Python de NVIDIA que acelera simulaciones, robótica y machine learning usando la GPU.
 - [google/langextract](2026-11-27/google_langextract.md) (2026-11-27) — Langextract es una librería de Python que organiza información de textos libres usando inteligencia artificial, y ahora detecta mejor cuando OpenAI no devuelve respuesta en envíos por lotes.
 - [NVIDIA/TensorRT-LLM](2026-11-27/NVIDIA_TensorRT-LLM.md) (2026-11-27) — TensorRT-LLM de NVIDIA optimiza la ejecución de modelos de lenguaje en GPUs NVIDIA, con soporte nuevo para chips Rubin y correcciones en sus pruebas internas.
 - [NVIDIA/auto-ontology](2026-11-27/NVIDIA_auto-ontology.md) (2026-11-27) — Auto Ontology es una librería abierta de NVIDIA que crea automáticamente mapas semánticos sobre bases de datos para que agentes de IA respondan preguntas con SQL de forma más precisa y explicable.
@@ -48,6 +53,14 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 - [NVIDIA/cutlass](2026-11-28/NVIDIA_cutlass.md) (2026-11-28) — CUTLASS es una biblioteca gratuita de NVIDIA para crear programas muy rápidos de multiplicación de matrices en tarjetas gráficas NVIDIA usando CUDA.
 - [google/auto](2026-11-28/google_auto.md) (2026-11-28) — Conjunto de herramientas para Java que genera automáticamente código repetitivo (como clases de datos, constructores y fábricas) durante la compilación.
 - [google/benchmark](2026-11-28/google_benchmark.md) (2026-11-28) — Una herramienta para medir con alta precisión cuánto tiempo y memoria tardan en ejecutarse funciones o algoritmos pequeños en C++, Python y Rust.
+- [NVIDIA/SkillSpector](2026-11-28/NVIDIA_SkillSpector.md) (2026-11-28) — SkillSpector es una herramienta de NVIDIA que busca riesgos de seguridad en habilidades de agentes de IA antes de instalarlas.
+- [google/gson](2026-11-28/google_gson.md) (2026-11-28) — Actualización interna de Gson para procesar arreglos y validar números JSON de forma más rápida sin usar expresiones regulares ni reflexión en Java.
+- [google/adk-python](2026-11-28/google_adk-python.md) (2026-11-28) — Corrección para evitar que se corte por error la conexión con el filtro de seguridad (Model Armor) cuando varios agentes funcionan a la vez.
+- [NVIDIA/Megatron-LM](2026-11-28/NVIDIA_Megatron-LM.md) (2026-11-28) — Megatron-LM añade soporte para entrenar capas Mamba usando cuDNN en chips avanzados NVIDIA Blackwell y optimiza operaciones de memoria distribuida.
+- [google-deepmind/mujoco](2026-11-28/google-deepmind_mujoco.md) (2026-11-28) — Actualización del simulador físico MuJoCo que elimina la propiedad `solmix`, añade fricción a contactos deformables y mejora el guardado de texturas en mallas 3D.
+- [NVIDIA/TensorRT-LLM](2026-11-28/NVIDIA_TensorRT-LLM.md) (2026-11-28) — Motor especializado de NVIDIA para optimizar y servir modelos de inteligencia artificial a máxima velocidad en tarjetas gráficas avanzadas.
+- [NVIDIA/cudf](2026-11-28/NVIDIA_cudf.md) (2026-11-28) — Biblioteca de NVIDIA para manipular y procesar grandes tablas de datos a gran velocidad usando la tarjeta gráfica (GPU).
+- [google/closure-compiler](2026-11-28/google_closure-compiler.md) (2026-11-28) — Google Closure Compiler es una herramienta gratuita de Google que revisa, reduce y optimiza código JavaScript para que descargue y ejecute más rápido.
 - [NVIDIA/Megatron-LM](2026-11-27/NVIDIA_Megatron-LM.md) (2026-11-27) — NVIDIA agregó soporte opcional para Liger RMSNorm, actualizó pruebas de inferencia en H100 y cambió cómo su sistema de integración continua usa los tokens de GitHub.
 - [google-deepmind/mujoco](2026-11-27/google-deepmind_mujoco.md) (2026-11-27) — El simulador de física MuJoco de Google DeepMind recibió mejoras de velocidad en contactos, matrices y su solver de restricciones.
 - [google/guice](2026-11-27/google_guice.md) (2026-11-27) — Guice es un framework gratuito de Google para administrar dependencias en aplicaciones Java 11 o superior.

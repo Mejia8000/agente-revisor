@@ -9,3 +9,16 @@
 - **baja** · [google/auto](google_auto.md) — Conjunto de herramientas para Java que genera automáticamente código repetitivo (como clases de datos, constructores y fábricas) durante la compilación.
 - **baja** · [google/benchmark](google_benchmark.md) — Una herramienta para medir con alta precisión cuánto tiempo y memoria tardan en ejecutarse funciones o algoritmos pequeños en C++, Python y Rust.
 - **alta** · [NVIDIA/garak](NVIDIA_garak.md) — Garak es una herramienta gratuita de línea de comandos que busca fallos de seguridad en modelos de lenguaje (IA), como inyección de prompts o filtración de datos.
+- **baja** · [NVIDIA/SkillSpector](NVIDIA_SkillSpector.md) — SkillSpector es una herramienta de NVIDIA que busca riesgos de seguridad en habilidades de agentes de IA antes de instalarlas.
+- **baja** · [google/gson](google_gson.md) — Actualización interna de Gson para procesar arreglos y validar números JSON de forma más rápida sin usar expresiones regulares ni reflexión en Java.
+- **baja** · [google/adk-python](google_adk-python.md) — Corrección para evitar que se corte por error la conexión con el filtro de seguridad (Model Armor) cuando varios agentes funcionan a la vez.
+- **baja** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — Megatron-LM añade soporte para entrenar capas Mamba usando cuDNN en chips avanzados NVIDIA Blackwell y optimiza operaciones de memoria distribuida.
+- **baja** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — Actualización del simulador físico MuJoCo que elimina la propiedad `solmix`, añade fricción a contactos deformables y mejora el guardado de texturas en mallas 3D.
+- **baja** · [NVIDIA/TensorRT-LLM](NVIDIA_TensorRT-LLM.md) — Motor especializado de NVIDIA para optimizar y servir modelos de inteligencia artificial a máxima velocidad en tarjetas gráficas avanzadas.
+- **media** · [google/go-cloud](google_go-cloud.md) — Biblioteca para programar en Go que permite usar almacenamiento, bases de datos y colas de cualquier proveedor en la nube (o de forma local) con un solo código estándar.
+- **baja** · [NVIDIA/cudf](NVIDIA_cudf.md) — Biblioteca de NVIDIA para manipular y procesar grandes tablas de datos a gran velocidad usando la tarjeta gráfica (GPU).
+- **media** · [NVIDIA/apex](NVIDIA_apex.md) — Apex es una extensión gratuita de NVIDIA para PyTorch que ayuda a entrenar modelos de inteligencia artificial más rápido y con menos memoria usando varias tarjetas gráficas.
+- **alta** · [google/adk-go](google_adk-go.md) — ADK para Go es un kit de código abierto de Google para crear, evaluar y desplegar agentes de inteligencia artificial en el lenguaje Go.
+- **media** · [google-deepmind/alphafold3](google-deepmind_alphafold3.md) — AlphaFold 3 es un programa gratuito de código abierto que predice la forma tridimensional de proteínas, ADN, ARN y moléculas pequeñas.
+- **baja** · [google/closure-compiler](google_closure-compiler.md) — Google Closure Compiler es una herramienta gratuita de Google que revisa, reduce y optimiza código JavaScript para que descargue y ejecute más rápido.
+- **media** · [NVIDIA/warp](NVIDIA_warp.md) — Warp es un framework de Python de NVIDIA que acelera simulaciones, robótica y machine learning usando la GPU.

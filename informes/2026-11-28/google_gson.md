@@ -1,34 +1,27 @@
 # google/gson
 
-_Se revisaron los cambios: 5 commits, 10 archivos._
+_Se revisaron los cambios: 2 commits, 3 archivos._
 
-EN UNA LÍNEA: Biblioteca de Java para convertir objetos de código a texto en formato JSON y viceversa, con mejoras recientes en fechas, números grandes y colas de prioridad.
+EN UNA LÍNEA: Actualización interna de Gson para procesar arreglos y validar números JSON de forma más rápida sin usar expresiones regulares ni reflexión en Java.
+
 UTILIDAD: Baja
 
 ## Qué es
-Es una herramienta para programadores que usan el lenguaje Java. Su función es tomar datos u objetos dentro de un programa y transformarlos al formato de texto JSON (muy usado en internet para enviar información), así como hacer el proceso inverso: recibir texto JSON y reconstruir los datos dentro de Java.
+Es una biblioteca para el lenguaje de programación Java (creada por Google) que sirve para convertir datos entre objetos de Java y texto en formato JSON.
 
 ## Qué cambió
-En las últimas 5 actualizaciones se incluyeron los siguientes cambios:
-* **Soporte para colas de prioridad:** Se añadió una nueva pieza opcional (`PriorityQueueTypeAdapterFactory`) para guardar y leer colecciones de tipo `PriorityQueue` en su orden natural.
-* **Manejo de números gigantes:** Ahora `JsonTreeWriter` permite procesar números enteros y decimales extremadamente grandes (`BigInteger` y `BigDecimal`) sin dar error de número infinito por equivocación.
-* **Validación de fechas corregida:** Se ajustó la lectura de fechas en formato estándar (ISO 8601) para rechazar textos que traigan caracteres de sobra o zonas horarias incorrectas después de la letra 'Z'.
-* **Lectura de texto mejorada:** Se reorganizó internamente cómo se lee o se ignora el texto JSON, controlando mejor los caracteres especiales de texto (Unicode) cuando se usa la validación estricta.
-* **Aclaración en documentación:** Se detalló en el código fuente en qué situaciones exactas se produce el error de formato `JsonSyntaxException`.
+* **Procesamiento de arreglos más directo:** Antes, para leer y escribir arreglos de datos en memoria, usaba un mecanismo interno de Java llamado "reflexión" (que suele ser lento). Ahora procesa directamente tipos comunes como listas de enteros (`int`), enteros largos (`long`), decimales (`double`) y objetos.
+* **Nueva validación de números:** Se eliminó la validación por expresiones regulares (un buscador de patrones de texto). En su lugar, se creó una función (`isValidJsonNumber`) que revisa los números carácter por carácter para confirmar que cumplan la norma JSON (RFC 8259).
+* **Pruebas añadidas:** Se incorporaron pruebas automáticas que comparan miles de combinaciones numéricas para asegurar que la nueva lógica dé el mismo resultado que la expresión regular anterior.
 
 ## Cosas útiles
-* **Adaptador para colas:** Si programas en Java, puedes registrar la nueva clase de colas de prioridad usando: `new GsonBuilder().registerTypeAdapterFactory(new PriorityQueueTypeAdapterFactory()).create()`.
-* **Disponibilidad:** Es software libre y gratuito. *(Sin confirmar: no incluye modelos de inteligencia artificial, conectores de red ni APIs web listas para usar, ya que solo procesa datos locales).*
+* **Código reutilizable:** El método `isValidJsonNumber` dentro de `JsonWriter.java` muestra una forma eficiente de comprobar si un texto representa un número JSON válido sin gastar recursos en expresiones regulares.
+* No contiene modelos de inteligencia artificial, conectores ni APIs gratis listas para usar.
 
 ## Avisos
-* **Requisitos:** Solo funciona dentro del lenguaje de programación Java.
-* **Licencia:** Apache 2.0 (código abierto, gratuita y de uso comercial permitido).
-* **Costos:** Cero costos directos.
-* **Límites y riesgos:** 
-  * La nueva función para `PriorityQueue` no admite reglas de orden personalizadas (*comparators*); si tu cola tiene una regla personalizada, el programa lanzará un error.
-  * Si activas el modo estricto (`STRICT`), los textos con caracteres Unicode incompletos o mal formados ahora fallarán de inmediato.
-  * La clase interna de fechas (`ISO8601Utils`) quedó marcada como desaconsejada (*deprecated*); se sugiere usar las herramientas de fecha modernas de Java (`java.time`).
+* **Requisitos:** Requiere trabajar exclusivamente con el lenguaje de programación Java.
+* **Costos y Licencia:** Es una herramienta gratuita y de código abierto (habitualmente bajo licencia Apache 2.0, *sin confirmar* en este fragmento).
+* **Riesgos:** Son optimizaciones internas de rendimiento. No deberían alterar el funcionamiento de las aplicaciones existentes, a menos que exista un error no detectado en la nueva lógica de validación de números (*sin confirmar*).
 
 ## ¿Sirve para sus proyectos?
-**No.** 
-Tus proyectos están enfocados en inteligencia artificial gratis (conectores a APIs, modelos locales), aplicaciones web y automatizaciones. Gson es un componente exclusivo para el lenguaje Java y solo sirve para convertir texto JSON. A menos que decidas construir tus automatizaciones o el servidor web específicamente en Java, no te servirá; en proyectos típicos de IA y automatización (que suelen construirse en Python o JavaScript) se utilizan las funciones de JSON que ya vienen incluidas en esos lenguajes sin necesidad de esta librería.
+No. No sirve directamente para tus proyectos de IA gratis, conectores o automatizaciones, a menos que estés programando tus aplicaciones web o herramientas específicamente en el lenguaje Java y necesites manipular texto en formato JSON. No incluye herramientas de inteligencia artificial ni funciones para conectar con modelos.
