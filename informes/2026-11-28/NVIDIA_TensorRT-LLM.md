@@ -1,31 +1,32 @@
 # NVIDIA/TensorRT-LLM
 
-_Se revisaron los cambios: 8 commits, 111 archivos._
+_Se revisaron los cambios: 6 commits, 300 archivos._
 
-EN UNA LÍNEA: Sistema de aceleración de modelos de NVIDIA que ahora compila código en paralelo y mejora el soporte para modelos con imágenes y texto.
+EN UNA LÍNEA: Motor especializado de NVIDIA para optimizar y servir modelos de inteligencia artificial a máxima velocidad en tarjetas gráficas avanzadas.
 
 UTILIDAD: Baja
 
 ## Qué es
-TensorRT-LLM es un programa especializado de NVIDIA para hacer que los modelos de inteligencia artificial (modelos de lenguaje) funcionen mucho más rápido en sus tarjetas gráficas (GPU). Sirve para montar servidores propios de IA de alto rendimiento.
+Es un conjunto de herramientas y código en Python y C++ creado por NVIDIA para compilar, optimizar y ejecutar modelos de lenguaje grandes (LLM) y modelos de generación visual en servidores que cuentan con tarjetas gráficas (GPU) NVIDIA.
 
 ## Qué cambió
-* **Compilación más rápida en paralelo:** Al iniciar, el sistema ahora puede compilar funciones internas de la tarjeta gráfica (llamadas *kernels*) usando procesos secundarios en paralelo y compartiendo los archivos generados en una carpeta temporal (`/tmp`), evitando repetir trabajo en el mismo equipo.
-* **Aceleración para modelos multimodales:** Se activó el uso de gráficos CUDA (optimizaciones directas en la GPU) para acelerar la lectura inicial de peticiones en modelos que procesan texto junto con imágenes o vídeo (como Qwen-VL, Gemma multimodal o Cosmos).
-* **Compatibilidad con Anthropic mejorada:** En la función de servidor web, si un texto es demasiado largo para el modelo, el sistema ahora avisa con un error de inmediato antes de intentar transmitir la respuesta, imitando la respuesta oficial de la API de Anthropic.
-* **Seguridad en la configuración:** Se corrigieron los comandos de inicio del servidor para que no alteren los datos o diccionarios de configuración originales del usuario.
-* **Actualización interna:** Se actualizaron versiones de librerías secundarias del proyecto (como herramientas para procesar XML y bloquear archivos).
+- **Ahorro de memoria en MiniMax-M3:** Se añadió soporte para transferir parte de la memoria intermedia (*KV cache offload*) de la tarjeta gráfica a la memoria RAM del sistema en el modelo MiniMax-M3, permitiendo reutilizar bloques de texto previo.
+- **Tuberías opcionales en Modeling V2:** Se integró soporte inicial para los modelos visuales MiniMax-H3 y FastH3 bajo la nueva estructura "Modeling V2".
+- **Mejoras en modelos de imagen (VisualGen):** Los modelos FLUX.1 y FLUX.2 ahora pueden capturar bloques individuales del transformador mediante gráficos de CUDA (*CUDA graphs*) junto con *Cache-DiT*, mejorando la velocidad.
+- **Ajustes en MegaMoE:** Se actualizaron componentes internos y programadores de ejecución para arquitecturas de GPU recientes (SM107 / Rubin).
+- **Cambio que rompe compatibilidad anterior (*Breaking change*):** Se eliminaron archivos y rutas de importación antiguos que se mantenían por compatibilidad (por ejemplo, `tensorrt_llm.lora_helper`, `tensorrt_llm.lora_manager`, `tensorrt_llm._common`). Usar estas rutas viejas ahora provocará un error de importación.
+- **Documentación:** Se publicó un artículo técnico detallando la arquitectura "Modeling V2", pensada para aislar el código de cada modelo y facilitar la programación asistida por agentes.
 
 ## Cosas útiles
-* **Compatibilidad de servidor:** Incluye un servidor web integrado (`trtllm-serve`) capaz de responder imitando el formato de las APIs de OpenAI y Anthropic (`/v1/messages`).
-* No incluye modelos nuevos listos para usar ni acceso a APIs gratuitas.
+- **Código abierto:** Todo el código fuente está disponible y se distribuye bajo licencia Apache 2.0.
+- **Ejemplos de servicio:** Incluye scripts y comandos como `trtllm-serve` para montar servidores locales compatibles con interfaces tipo OpenAI.
 
 ## Avisos
-* **Requisitos de hardware estrictos:** Requiere tarjetas gráficas NVIDIA potentes y modernas. Muchas de las mejoras recientes van dirigidas a arquitecturas de gama alta o centros de datos (como Hopper o Blackwell).
-* **Requisitos de memoria:** La nueva compilación en procesos secundarios solo se activa si la tarjeta gráfica tiene al menos 8 GB de memoria de vídeo (VRAM) libre.
-* **Licencia y costos:** El código es libre (Apache-2.0), pero ponerlo en marcha requiere hardware costoso o pagar alquiler de servidores con GPU en la nube.
-* **Complejidad:** La instalación y configuración son avanzadas y no funciona en ordenadores convencionales sin tarjeta gráfica NVIDIA dedicada.
+- **Requisitos de hardware:** Requiere computadoras o servidores con tarjetas gráficas NVIDIA potentes; muchas de las optimizaciones recientes están diseñadas para arquitecturas empresariales modernas (Blackwell o Rubin).
+- **Ruptura de código previo:** Si se actualiza desde versiones anteriores, cualquier script que importe módulos antiguos de LoRA o adaptadores fallará y requerirá actualizar las rutas de importación.
+- **Restricciones de licencias de modelos:** Aunque este software es libre, algunos modelos soportados (como MiniMax-H3) poseen términos de licencia propios con restricciones territoriales.
+- **Complejidad:** La instalación, compilación y configuración de entornos CUDA y TensorRT es avanzada y propensa a fallos si no se cuenta con los controladores exactos.
 
 ## ¿Sirve para sus proyectos?
-**No.** 
-Para proyectos personales basados en conectores a APIs gratuitas, aplicaciones web estándar o automatizaciones ligeras, esta herramienta es excesivamente compleja e innecesaria. Solo tendría utilidad si contaras con un servidor propio equipado con tarjetas gráficas NVIDIA de alta gama para alojar tus propios modelos locales.
+**No.**
+Tus proyectos se enfocan en conectar APIs gratuitas, desarrollo de aplicaciones web y automatizaciones. TensorRT-LLM está diseñado para infraestructura pesada: montar servidores dedicados para procesar modelos propios en tarjetas gráficas NVIDIA de alto rendimiento. Para consumir APIs existentes o hacer automatizaciones ligeras, este proyecto añade una complejidad técnica y requerimientos de hardware innecesarios (asumiendo que tus proyectos no requieren desplegar servidores con GPUs NVIDIA dedicadas de gama alta, *sin confirmar*).

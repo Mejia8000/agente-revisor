@@ -1,41 +1,37 @@
 # google-deepmind/mujoco
 
-_Se revisaron los cambios: 3 commits, 31 archivos._
+_Se revisaron los cambios: 4 commits, 76 archivos._
 
-EN UNA LÍNEA: MuJoCo agregó soporte para cámaras con proyección fisheye y distorsión de lente, y corrigió la búsqueda de archivos de mallas en modelos incluidos.
-
-UTILIDAD: media
+EN UNA LÍNEA: Actualización del simulador físico MuJoCo que elimina la propiedad `solmix`, añade fricción a contactos deformables y mejora el guardado de texturas en mallas 3D.
+UTILIDAD: Baja
 
 ## Qué es
-Hecho: MuJoCo es un simulador de física de propósito general para sistemas con muchas articulaciones y contacto.
-Hecho: Pertenece al repositorio google-deepmind/mujoco y tiene 18,543 estrellas.
-Hecho: Permite definir cámaras dentro de los modelos de simulación.
+MuJoCo es un motor de simulación de física de uso general desarrollado por Google DeepMind. Se utiliza principalmente para investigar y entrenar robots, sistemas biomecánicos y entornos de aprendizaje por refuerzo.
 
 ## Qué cambió
-Hecho: Se agregó la proyección de cámara "fisheye" (modelo Kannala-Brandt), además de las ya existentes "perspective" y "orthographic".
-Hecho: Se agregó el atributo "distortion" para cámaras, que acepta hasta 8 coeficientes de distorsión de lente.
-Hecho: Se corrigió un error para que los archivos "flexcomp" se busquen en la carpeta de mallas (meshdir) al incluir modelos desde otros archivos.
-Hecho: Se actualizaron la documentación, los esquemas XML, el código fuente en C, Python, C# (Unity), WebAssembly y las pruebas automáticas.
-Suposición: Que estos cambios ya están publicados y listos para usar: sin confirmar.
+* **Eliminación de `solmix` (cambio incompatible):** Se borró la propiedad `solmix` en archivos de configuración XML y en las bibliotecas de C, Python, JAX/MJX, Unity y WebAssembly. Ahora, cuando dos objetos chocan y tienen la misma prioridad, sus parámetros de contacto se calculan mediante un promedio simple directo en vez de un promedio ponderado.
+* **Fricción en materiales deformables:** Los contactos pasivos y en modo IPC (para objetos flexibles como telas o mallas) antes eran completamente lisos (sin fricción). Ahora, si tienen configurada una dimensión de contacto de 3 o más (`condim >= 3`), se calcula fricción de deslizamiento automática.
+* **Soporte de coordenadas de textura por cara (`facetexcoord`):** Se agregó el atributo `facetexcoord` a las etiquetas `<mesh>`. Esto soluciona un fallo previo al guardar archivos XML donde se perdían o mezclaban las coordenadas UV (texturas) en los vértices de las esquinas.
+* **Limpieza de código:** Ajustes de formato visual en el código fuente (`user_objects.cc`).
 
 ## Cosas útiles
-Hecho: La API de Python incluye las constantes mjNDISTCOEF, cam_distortion y mjtProjection (con el nuevo valor mjPROJ_FISHEYE).
-Hecho: Los bindings para C# (Unity) y WebAssembly ya incluyen el campo cam_distortion y el tipo mjPROJ_FISHEYE.
-Hecho: Las pruebas de código muestran cómo leer y escribir cámaras con distorsión y proyección fisheye desde archivos XML.
-Hecho: El esquema XML ahora acepta el atributo distortion en el elemento camera, con hasta 8 valores numéricos.
-Suposición: Que esos ejemplos de prueba se pueden copiar y reutilizar en otros proyectos: sin confirmar.
+* **Ejemplo de definición de malla con texturas por cara en XML (MJCF):**
+```xml
+<asset>
+  <mesh name="ejemplo_malla"
+        vertex="0 0 0  1 0 0  0 1 0  0 0 1"
+        face="0 2 1  0 1 3  2 0 3  1 2 3"
+        texcoord="0 0  0.5 0  0.5 0.5  0 0.5"
+        facetexcoord="0 1 2  0 2 3  0 1 3  1 2 3"/>
+</asset>
+```
+* **Bibliotecas disponibles:** Ofrece integraciones para Python (`pip install mujoco`), WebAssembly (para navegadores web) y soporte para aceleración en GPU vía JAX/Warp.
 
 ## Avisos
-Hecho: La distorsión de lente es ignorada por el renderizador clásico OpenGL y por los sensores de cámara.
-Hecho: No se puede adjuntar un sensor de distancia (rangefinder) ni un sensor de proyección de cámara (camprojection) a una cámara fisheye; da error al compilar.
-Hecho: La distorsión no está permitida en cámaras con proyección ortográfica.
-Hecho: Se recomienda especificar el tamaño del sensor (sensorsize) junto con la distancia focal (focal o focalpixel) para cámaras fisheye.
-Suposición: Que se requiere obligatoriamente la versión mujoco >= 4.0.2: sin confirmar (el código solo tiene una nota pendiente sobre esto).
-Suposición: Que el software es gratuito y su licencia permite uso personal: sin confirmar (el material no menciona licencia ni costos).
-Suposición: Que los bindings de WebAssembly permiten usar MuJoCo directamente en apps web: sin confirmar.
+* **Riesgo de rotura de código:** Cualquier archivo XML o programa existente que haga referencia a `solmix`, `geom_solmix` o `flex_solmix` generará un error de compilación o de lectura. Debe eliminarse esa propiedad.
+* **Cambio en el comportamiento físico:** Simulaciones existentes con cuerpos deformables (como ropa o piezas flexibles) ahora tendrán fricción por defecto. Si se necesita que sigan resbalando sin fricción como antes, se debe forzar `condim="1"`.
+* **Licencia y costo:** Es software libre y gratuito bajo licencia Apache 2.0.
+* **Requisitos:** Requiere entornos de ejecución técnica (Python, C++ o navegadores compatibles con WebAssembly).
 
 ## ¿Sirve para sus proyectos?
-No.
-Por qué: Sus proyectos se centran en inteligencia artificial gratis, conectores a APIs, modelos propios, apps web y automatizaciones. MuJoCo es un simulador de física, no una herramienta de inteligencia artificial ni un conector a APIs. Aunque tiene bindings para Python, C# y WebAssembly, el material no muestra ejemplos de uso en apps web ni automatizaciones, y sus nuevas funciones (cámaras fisheye y distorsión de lente) son específicas de simulación visual, no de inteligencia artificial.
-
-_(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_
+No. Su enfoque son aplicaciones web, automatizaciones y conectores de inteligencia artificial (APIs de modelos de lenguaje o visión). MuJoCo está destinado exclusivamente a la simulación física matemática y robótica, por lo que no aporta herramientas ni ventajas para flujos de trabajo de automatización ni para desarrollo web estándar.
