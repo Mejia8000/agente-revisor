@@ -15,6 +15,9 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 
 ## Utilidad media
 
+- [google/langextract](2026-11-29/google_langextract.md) (2026-11-29) — Correcciones para evitar fallos al procesar tareas por lotes en Google Cloud y mejor manejo de parámetros vacíos al dar formato a las respuestas.
+- [google/osv-scanner](2026-11-29/google_osv-scanner.md) (2026-11-29) — osv-scanner es un escáner de vulnerabilidades escrito en Go que consulta la base de datos pública de osv.dev.
+- [google/go-github](2026-11-29/google_go-github.md) (2026-11-29) — Esta librería de Go permite usar la API de GitHub y se corrigió el nombre de un campo en las invitaciones de equipos.
 - [google-deepmind/mujoco](2026-11-28/google-deepmind_mujoco.md) (2026-11-28) — MuJoCo agregó soporte para cámaras con proyección fisheye y distorsión de lente, y corrigió la búsqueda de archivos de mallas en modelos incluidos.
 - [google/ax](2026-11-28/google_ax.md) (2026-11-28) — Google lanzó AX, un runtime de código abierto para orquestar agentes de IA con tareas y sesiones.
 - [google/adk-recipes](2026-11-28/google_adk-recipes.md) (2026-11-28) — Colección de ejemplos y plantillas de código de Google para crear agentes de inteligencia artificial y automatizaciones.
@@ -46,6 +49,12 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 
 ## Utilidad baja
 
+- [google/googletest](2026-11-29/google_googletest.md) (2026-11-29) — GoogleTest actualizó su guía de pruebas para documentar una función que revisa el orden de elementos en listas de C++.
+- [NVIDIA/Megatron-LM](2026-11-29/NVIDIA_Megatron-LM.md) (2026-11-29) — Actualización en Megatron-LM que añade reducciones ordenadas y soporte de memoria simétrica para lograr resultados numéricos idénticos (bit a bit) entre entrenamiento e inferencia en paralelismo tensorial.
+- [NVIDIA/TensorRT-LLM](2026-11-29/NVIDIA_TensorRT-LLM.md) (2026-11-29) — TensorRT-LLM de NVIDIA agregó soporte para el modelo Kimi K3.1 Pro y nuevas métricas de transferencia de caché KV para GPUs NVIDIA.
+- [google/ax](2026-11-29/google_ax.md) (2026-11-29) — Google AX simplificó los estados de sus agentes eliminando el estado "en cola" y ahora permite inyectar claves de acceso en conexiones seguras hacia dominios con comodín.
+- [google/oss-fuzz](2026-11-29/google_oss-fuzz.md) (2026-11-29) — Google mantiene una herramienta gratuita que prueba automáticamente programas de código abierto para encontrar errores.
+- [NVIDIA/warp](2026-11-29/NVIDIA_warp.md) (2026-11-29) — NVIDIA reescribió la documentación y los ejemplos de Warp para conectar sus funciones con cuTile, una herramienta de kernels en Python para GPU.
 - [google/skills](2026-11-28/google_skills.md) (2026-11-28) — Actualización en las instrucciones de configuración para que los asistentes esperen unos minutos mientras se activan los permisos automáticos en Google Cloud.
 - [google/gson](2026-11-28/google_gson.md) (2026-11-28) — Biblioteca de Java para convertir objetos de código a texto en formato JSON y viceversa, con mejoras recientes en fechas, números grandes y colas de prioridad.
 - [NVIDIA/Megatron-LM](2026-11-28/NVIDIA_Megatron-LM.md) (2026-11-28) — Correcciones internas en Megatron-LM para evitar bloqueos entre tarjetas gráficas y errores de memoria al generar texto rápido en grandes servidores.

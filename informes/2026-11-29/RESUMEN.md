@@ -1,0 +1,9 @@
+- **baja** · [google/googletest](google_googletest.md) — GoogleTest actualizó su guía de pruebas para documentar una función que revisa el orden de elementos en listas de C++.
+- **media** · [google/langextract](google_langextract.md) — Correcciones para evitar fallos al procesar tareas por lotes en Google Cloud y mejor manejo de parámetros vacíos al dar formato a las respuestas.
+- **baja** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — Actualización en Megatron-LM que añade reducciones ordenadas y soporte de memoria simétrica para lograr resultados numéricos idénticos (bit a bit) entre entrenamiento e inferencia en paralelismo tensorial.
+- **baja** · [NVIDIA/TensorRT-LLM](NVIDIA_TensorRT-LLM.md) — TensorRT-LLM de NVIDIA agregó soporte para el modelo Kimi K3.1 Pro y nuevas métricas de transferencia de caché KV para GPUs NVIDIA.
+- **baja** · [google/ax](google_ax.md) — Google AX simplificó los estados de sus agentes eliminando el estado "en cola" y ahora permite inyectar claves de acceso en conexiones seguras hacia dominios con comodín.
+- **baja** · [google/oss-fuzz](google_oss-fuzz.md) — Google mantiene una herramienta gratuita que prueba automáticamente programas de código abierto para encontrar errores.
+- **media** · [google/osv-scanner](google_osv-scanner.md) — osv-scanner es un escáner de vulnerabilidades escrito en Go que consulta la base de datos pública de osv.dev.
+- **media** · [google/go-github](google_go-github.md) — Esta librería de Go permite usar la API de GitHub y se corrigió el nombre de un campo en las invitaciones de equipos.
+- **baja** · [NVIDIA/warp](NVIDIA_warp.md) — NVIDIA reescribió la documentación y los ejemplos de Warp para conectar sus funciones con cuTile, una herramienta de kernels en Python para GPU.
