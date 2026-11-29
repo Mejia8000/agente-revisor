@@ -5,6 +5,7 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 
 ## Utilidad alta
 
+- [NVIDIA/SkillSpector](2026-11-29/NVIDIA_SkillSpector.md) (2026-11-29) — SkillSpector es un escáner de seguridad que revisa habilidades de agentes de IA antes de instalarlas para detectar vulnerabilidades y riesgos.
 - [NVIDIA/garak](2026-11-28/NVIDIA_garak.md) (2026-11-28) — Garak es una herramienta gratuita de línea de comandos que busca fallos de seguridad en modelos de lenguaje (IA), como inyección de prompts o filtración de datos.
 - [google/adk-go](2026-11-28/google_adk-go.md) (2026-11-28) — ADK para Go es un kit de código abierto de Google para crear, evaluar y desplegar agentes de inteligencia artificial en el lenguaje Go.
 - [google/libphonenumber](2026-11-27/google_libphonenumber.md) (2026-11-27) — Google actualizó su librería para leer, escribir y validar números de teléfono de otros países en Java, C++ y JavaScript, corrigiendo errores y mejorando la detección de números con letras.
@@ -18,6 +19,11 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 - [google/langextract](2026-11-29/google_langextract.md) (2026-11-29) — Correcciones para evitar fallos al procesar tareas por lotes en Google Cloud y mejor manejo de parámetros vacíos al dar formato a las respuestas.
 - [google/osv-scanner](2026-11-29/google_osv-scanner.md) (2026-11-29) — osv-scanner es un escáner de vulnerabilidades escrito en Go que consulta la base de datos pública de osv.dev.
 - [google/go-github](2026-11-29/google_go-github.md) (2026-11-29) — Esta librería de Go permite usar la API de GitHub y se corrigió el nombre de un campo en las invitaciones de equipos.
+- [google/langextract](2026-11-29/google_langextract.md) (2026-11-29) — Google actualizó su librería Python langextract para extraer datos organizados de texto con IA, corrigiendo cómo busca y carga los proveedores de modelos.
+- [NVIDIA/TensorRT-LLM](2026-11-29/NVIDIA_TensorRT-LLM.md) (2026-11-29) — NVIDIA TensorRT-LLM cambió su código interno C++ para inferencia de LLMs en GPUs NVIDIA, agregó soporte para repetición KDA MTP en modelos Kimi K3 y reorganizó los middlewares de sus servidores web.
+- [google/gemma.cpp](2026-11-29/google_gemma.cpp.md) (2026-11-29) — gemma.cpp es un motor gratuito en C++ para ejecutar modelos Gemma de Google solo en CPU, pensado para experimentar e integrar en otros programas.
+- [google/perfetto](2026-11-29/google_perfetto.md) (2026-11-29) — Perfetto es una herramienta gratuita y de código abierto para grabar, ver y analizar cómo se comporta el software y el sistema, sobre todo en Android y Linux.
+- [google/wireit](2026-11-29/google_wireit.md) (2026-11-29) — Wireit es una herramienta gratuita de Google que acelera los scripts de npm, pnpm y yarn al guardar en caché resultados y ejecutar solo lo que cambió.
 - [google-deepmind/mujoco](2026-11-28/google-deepmind_mujoco.md) (2026-11-28) — MuJoCo agregó soporte para cámaras con proyección fisheye y distorsión de lente, y corrigió la búsqueda de archivos de mallas en modelos incluidos.
 - [google/ax](2026-11-28/google_ax.md) (2026-11-28) — Google lanzó AX, un runtime de código abierto para orquestar agentes de IA con tareas y sesiones.
 - [google/adk-recipes](2026-11-28/google_adk-recipes.md) (2026-11-28) — Colección de ejemplos y plantillas de código de Google para crear agentes de inteligencia artificial y automatizaciones.
@@ -55,6 +61,12 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 - [google/ax](2026-11-29/google_ax.md) (2026-11-29) — Google AX simplificó los estados de sus agentes eliminando el estado "en cola" y ahora permite inyectar claves de acceso en conexiones seguras hacia dominios con comodín.
 - [google/oss-fuzz](2026-11-29/google_oss-fuzz.md) (2026-11-29) — Google mantiene una herramienta gratuita que prueba automáticamente programas de código abierto para encontrar errores.
 - [NVIDIA/warp](2026-11-29/NVIDIA_warp.md) (2026-11-29) — NVIDIA reescribió la documentación y los ejemplos de Warp para conectar sus funciones con cuTile, una herramienta de kernels en Python para GPU.
+- [google/skills](2026-11-29/google_skills.md) (2026-11-29) — Una guía de Google Cloud para que agentes de IA diagnostiquen problemas de redes y balanceadores de carga usando logs y métricas.
+- [NVIDIA/Megatron-LM](2026-11-29/NVIDIA_Megatron-LM.md) (2026-11-29) — NVIDIA agregó una opción opcional de pérdida de entropía cruzada con Liger y actualizó FlashInfer a la versión 0.7.6 en Megatron-LM.
+- [google-deepmind/mujoco](2026-11-29/google-deepmind_mujoco.md) (2026-11-29) — MuJoCo actualizó su código interno para clasificar cuerpos simples, mostrar colores de volúmenes de contención y ajustar mallas en modelos adjuntos.
+- [google/ax](2026-11-29/google_ax.md) (2026-11-29) — Limpieza y simplificación del archivo de instrucciones internas de desarrollo (`AGENTS.md`) del orquestador de agentes de Google.
+- [google/skia](2026-11-29/google_skia.md) (2026-11-29) — Skia es una librería para dibujar gráficos 2D y el único cambio reciente fue actualizar un número de versión en sus pruebas automáticas.
+- [google/error-prone](2026-11-29/google_error-prone.md) (2026-11-29) — Error Prone es una herramienta gratuita que encuentra errores comunes en programas Java mientras se compilan.
 - [google/skills](2026-11-28/google_skills.md) (2026-11-28) — Actualización en las instrucciones de configuración para que los asistentes esperen unos minutos mientras se activan los permisos automáticos en Google Cloud.
 - [google/gson](2026-11-28/google_gson.md) (2026-11-28) — Biblioteca de Java para convertir objetos de código a texto en formato JSON y viceversa, con mejoras recientes en fechas, números grandes y colas de prioridad.
 - [NVIDIA/Megatron-LM](2026-11-28/NVIDIA_Megatron-LM.md) (2026-11-28) — Correcciones internas en Megatron-LM para evitar bloqueos entre tarjetas gráficas y errores de memoria al generar texto rápido en grandes servidores.
@@ -85,4 +97,6 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 
 ## Utilidad sin dato
 
+- [NVIDIA/auto-ontology](2026-11-29/NVIDIA_auto-ontology.md) (2026-11-29) — ver informe
+- [NVIDIA/warp](2026-11-29/NVIDIA_warp.md) (2026-11-29) — ver informe
 - [NVIDIA/TensorRT-LLM](2026-11-27/NVIDIA_TensorRT-LLM.md) (2026-11-27) — ver informe

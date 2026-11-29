@@ -7,3 +7,17 @@
 - **media** · [google/osv-scanner](google_osv-scanner.md) — osv-scanner es un escáner de vulnerabilidades escrito en Go que consulta la base de datos pública de osv.dev.
 - **media** · [google/go-github](google_go-github.md) — Esta librería de Go permite usar la API de GitHub y se corrigió el nombre de un campo en las invitaciones de equipos.
 - **baja** · [NVIDIA/warp](NVIDIA_warp.md) — NVIDIA reescribió la documentación y los ejemplos de Warp para conectar sus funciones con cuTile, una herramienta de kernels en Python para GPU.
+- **media** · [google/langextract](google_langextract.md) — Google actualizó su librería Python langextract para extraer datos organizados de texto con IA, corrigiendo cómo busca y carga los proveedores de modelos.
+- **alta** · [NVIDIA/SkillSpector](NVIDIA_SkillSpector.md) — SkillSpector es un escáner de seguridad que revisa habilidades de agentes de IA antes de instalarlas para detectar vulnerabilidades y riesgos.
+- **baja** · [google/skills](google_skills.md) — Una guía de Google Cloud para que agentes de IA diagnostiquen problemas de redes y balanceadores de carga usando logs y métricas.
+- **baja** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — NVIDIA agregó una opción opcional de pérdida de entropía cruzada con Liger y actualizó FlashInfer a la versión 0.7.6 en Megatron-LM.
+- **baja** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — MuJoCo actualizó su código interno para clasificar cuerpos simples, mostrar colores de volúmenes de contención y ajustar mallas en modelos adjuntos.
+- **sin dato** · [NVIDIA/auto-ontology](NVIDIA_auto-ontology.md) — ver informe
+- **media** · [NVIDIA/TensorRT-LLM](NVIDIA_TensorRT-LLM.md) — NVIDIA TensorRT-LLM cambió su código interno C++ para inferencia de LLMs en GPUs NVIDIA, agregó soporte para repetición KDA MTP en modelos Kimi K3 y reorganizó los middlewares de sus servidores web.
+- **baja** · [google/ax](google_ax.md) — Limpieza y simplificación del archivo de instrucciones internas de desarrollo (`AGENTS.md`) del orquestador de agentes de Google.
+- **baja** · [google/skia](google_skia.md) — Skia es una librería para dibujar gráficos 2D y el único cambio reciente fue actualizar un número de versión en sus pruebas automáticas.
+- **sin dato** · [NVIDIA/warp](NVIDIA_warp.md) — ver informe
+- **baja** · [google/error-prone](google_error-prone.md) — Error Prone es una herramienta gratuita que encuentra errores comunes en programas Java mientras se compilan.
+- **media** · [google/gemma.cpp](google_gemma.cpp.md) — gemma.cpp es un motor gratuito en C++ para ejecutar modelos Gemma de Google solo en CPU, pensado para experimentar e integrar en otros programas.
+- **media** · [google/perfetto](google_perfetto.md) — Perfetto es una herramienta gratuita y de código abierto para grabar, ver y analizar cómo se comporta el software y el sistema, sobre todo en Android y Linux.
+- **media** · [google/wireit](google_wireit.md) — Wireit es una herramienta gratuita de Google que acelera los scripts de npm, pnpm y yarn al guardar en caché resultados y ejecutar solo lo que cambió.
