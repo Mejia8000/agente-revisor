@@ -1,45 +1,31 @@
 # NVIDIA/warp
 
-_Se revisaron los cambios: 1 commits, 7 archivos._
+_Se revisaron los cambios: 4 commits, 53 archivos._
 
-EN UNA LÍNEA: NVIDIA reescribió la documentación y los ejemplos de Warp para conectar sus funciones con cuTile, una herramienta de kernels en Python para GPU.
+EN UNA LÍNEA:
+Actualización de mantenimiento interno que amplía las reglas para desarrolladores y limpia el código de pruebas y comentarios.
 
-UTILIDAD: baja
+UTILIDAD:
+Baja
 
 ## Qué es
-- Warp es un framework de Python de NVIDIA para simulación, robótica y machine learning acelerado por GPU.
-- El repositorio tiene 7370 estrellas.
-- cuTile es una tecnología de NVIDIA para escribir kernels en Python que se ejecutan en GPU.
-- Este cambio permite exportar una función de Warp (@wp.func) para que un kernel escrito en cuTile Python pueda llamarla, elemento por elemento.
-- El punto de entrada es la función warp.experimental.cutile.export_func.
+NVIDIA Warp es una herramienta de programación en Python diseñada para realizar simulaciones físicas, robótica y cálculos matemáticos complejos acelerados por tarjetas gráficas (GPU).
 
 ## Qué cambió
-- Se agregó "cutile" a los archivos de generación automática de documentación en los procesos de integración continua (Linux y Windows).
-- Se agregó el enlace a la documentación de cuTile en el archivo de configuración de la documentación (docs/conf.py).
-- Se reescribió la guía de usuario de interoperabilidad con cuTile: ahora incluye requisitos, ejemplos de código, reglas de llamada, tipos soportados, limitaciones y solución de problemas.
-- Se actualizó el código fuente (warp/_src/cutile.py): cambió nombres internos (por ejemplo, TILE por TILE_SIZE) y mensajes de error.
-- Se actualizó el ejemplo de red neuronal para distancia con signo (example_cutile_neural_sdf.py).
-- Se actualizaron las pruebas automáticas (test_cutile.py) para coincidir con los nuevos nombres y mensajes.
+* **Nuevas guías de desarrollo:** Se añadieron instrucciones detalladas en `AGENTS.md`, `CONTRIBUTING.md` y la carpeta de registro de cambios sobre cómo redactar pruebas, medir el rendimiento, escribir documentación y estructurar mensajes de confirmación de cambios (*commits*).
+* **Limpieza de comentarios:** Se retiraron las menciones a números de errores o solicitudes antiguas (como `GH-1234`) del código fuente y de los nombres de las funciones de prueba.
+* **Optimización de pruebas:** Se eliminaron llamadas repetitivas e innecesarias de sincronización de la tarjeta gráfica (`wp.synchronize()`) en los archivos de prueba.
+* **Publicaciones añadidas:** Se incorporaron referencias a nuevas investigaciones científicas que utilizan Warp en robótica y movimiento 3D.
+* **Ajustes menores de sintaxis:** Pequeñas correcciones en cómo se declaran los parámetros de dispositivos en funciones internas.
 
 ## Cosas útiles
-- API gratuita: warp.experimental.cutile.export_func.
-- Ejemplo reutilizable: calcular la distancia con signo a una malla triangular desde un kernel cuTile.
-- Ejemplo reutilizable: red neuronal DeepSDF que combina Warp y cuTile en la misma GPU.
-- Instalación gratuita con: pip install "warp-lang[cutile]"
-- Código de ejemplo y documentación dentro del repositorio.
+* No se incluyen modelos de IA descargables, APIs web ni nuevas herramientas gratuitas.
+* Los ejemplos de código del cambio son exclusivos para el mantenimiento de su propio sistema de pruebas internas.
 
 ## Avisos
-- Requisitos: GPU con capacidad de cómputo 8.0 o superior, driver R580 o superior, CUDA 13.5, cuTile Python 1.8.1 o superior y el compilador tileiras de CUDA Toolkit 13.5.
-- Solo funciona en GPU. No está disponible en macOS.
-- Es experimental: puede cambiar sin aviso formal.
-- No soporta los tipos float16, bfloat16 ni bool.
-- No soporta diferenciación automática (solo cálculo hacia adelante).
-- No se integra con la captura de gráficos de API de Warp (APIC).
-- Licencia: no se menciona en el material revisado.
-- Costo: el software es gratis, pero requiere hardware y toolkit específicos.
-- sin confirmar: se asume que la nueva documentación es más clara, pero el material solo muestra una reescritura de documentos y ejemplos.
+* **Licencia:** Código abierto bajo la licencia Apache 2.0.
+* **Requisitos:** Requiere Python y está optimizado principalmente para equipos con tarjetas gráficas NVIDIA (CUDA), aunque incluye funciones básicas para procesadores comunes (CPU).
+* **Límites y riesgos:** Las guías advierten explícitamente evitar comandos que puedan dejar la memoria de la GPU en estados de error (*traps*), lo que podría afectar a otros procesos.
 
 ## ¿Sirve para sus proyectos?
-No. Está enfocado en simulación avanzada y kernels de GPU de bajo nivel, no en conectores a APIs, apps web ni automatizaciones típicas. Además requiere una GPU NVIDIA compatible y CUDA 13.5, lo cual excede lo habitual en proyectos personales con IA gratis o apps web.
-
-_(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_
+No. Warp está especializado en simulación física para robótica y gráficos por computadora avanzados. No está diseñado para conectar APIs de texto/visión, crear aplicaciones web ni gestionar automatizaciones de tareas. Además, las modificaciones recientes son solo de orden interno del repositorio.
