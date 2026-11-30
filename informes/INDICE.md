@@ -16,6 +16,10 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 
 ## Utilidad media
 
+- [google/filament](2026-11-30/google_filament.md) (2026-11-30) — Filament es un motor de gráficos 3D en tiempo real de Google que sirve para celulares, computadoras y páginas web.
+- [google-deepmind/mujoco](2026-11-30/google-deepmind_mujoco.md) (2026-11-30) — MuJoco, un simulador de física de Google DeepMind, ahora permite contacto pasivo de objetos deformables con cuerpos móviles y mocap, y corrige la copia de modelos en Python.
+- [NVIDIA/personaplex](2026-11-30/NVIDIA_personaplex.md) (2026-11-30) — PersonaPlex es un modelo de voz a voz en tiempo real que permite controlar la personalidad y la voz de una conversación con IA.
+- [google/osv-scanner](2026-11-30/google_osv-scanner.md) (2026-11-30) — osv-scanner es un escáner de vulnerabilidades de software que consulta la base de datos pública osv.dev.
 - [google/langextract](2026-11-29/google_langextract.md) (2026-11-29) — Correcciones para evitar fallos al procesar tareas por lotes en Google Cloud y mejor manejo de parámetros vacíos al dar formato a las respuestas.
 - [google/osv-scanner](2026-11-29/google_osv-scanner.md) (2026-11-29) — osv-scanner es un escáner de vulnerabilidades escrito en Go que consulta la base de datos pública de osv.dev.
 - [google/go-github](2026-11-29/google_go-github.md) (2026-11-29) — Esta librería de Go permite usar la API de GitHub y se corrigió el nombre de un campo en las invitaciones de equipos.
@@ -55,6 +59,10 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 
 ## Utilidad baja
 
+- [google/langextract](2026-11-30/google_langextract.md) (2026-11-30) — Se ajustaron y mejoraron las pruebas automáticas internas del repositorio en GitHub, incluyendo la verificación de Ollama y permisos de colaboradores.
+- [google/skills](2026-11-30/google_skills.md) (2026-11-30) — Google actualizó la documentación de sus habilidades para configurar el agente Cloud Operator en Google Cloud, agregando cómo corregir el error "URL not found" al crear un agente en la consola.
+- [NVIDIA/TensorRT-LLM](2026-11-30/NVIDIA_TensorRT-LLM.md) (2026-11-30) — TensorRT-LLM es una herramienta de NVIDIA para ejecutar modelos de lenguaje grandes rápido en tarjetas gráficas NVIDIA.
+- [google/oss-fuzz](2026-11-30/google_oss-fuzz.md) (2026-11-30) — Google actualizó una biblioteca llamada HDF5 dentro de su herramienta OSS-Fuzz para probar software libre.
 - [google/googletest](2026-11-29/google_googletest.md) (2026-11-29) — GoogleTest actualizó su guía de pruebas para documentar una función que revisa el orden de elementos en listas de C++.
 - [NVIDIA/Megatron-LM](2026-11-29/NVIDIA_Megatron-LM.md) (2026-11-29) — Actualización en Megatron-LM que añade reducciones ordenadas y soporte de memoria simétrica para lograr resultados numéricos idénticos (bit a bit) entre entrenamiento e inferencia en paralelismo tensorial.
 - [NVIDIA/TensorRT-LLM](2026-11-29/NVIDIA_TensorRT-LLM.md) (2026-11-29) — TensorRT-LLM de NVIDIA agregó soporte para el modelo Kimi K3.1 Pro y nuevas métricas de transferencia de caché KV para GPUs NVIDIA.

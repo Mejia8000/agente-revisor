@@ -1,0 +1,8 @@
+- **baja** · [google/langextract](google_langextract.md) — Se ajustaron y mejoraron las pruebas automáticas internas del repositorio en GitHub, incluyendo la verificación de Ollama y permisos de colaboradores.
+- **baja** · [google/skills](google_skills.md) — Google actualizó la documentación de sus habilidades para configurar el agente Cloud Operator en Google Cloud, agregando cómo corregir el error "URL not found" al crear un agente en la consola.
+- **media** · [google/filament](google_filament.md) — Filament es un motor de gráficos 3D en tiempo real de Google que sirve para celulares, computadoras y páginas web.
+- **media** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — MuJoco, un simulador de física de Google DeepMind, ahora permite contacto pasivo de objetos deformables con cuerpos móviles y mocap, y corrige la copia de modelos en Python.
+- **baja** · [NVIDIA/TensorRT-LLM](NVIDIA_TensorRT-LLM.md) — TensorRT-LLM es una herramienta de NVIDIA para ejecutar modelos de lenguaje grandes rápido en tarjetas gráficas NVIDIA.
+- **baja** · [google/oss-fuzz](google_oss-fuzz.md) — Google actualizó una biblioteca llamada HDF5 dentro de su herramienta OSS-Fuzz para probar software libre.
+- **media** · [NVIDIA/personaplex](NVIDIA_personaplex.md) — PersonaPlex es un modelo de voz a voz en tiempo real que permite controlar la personalidad y la voz de una conversación con IA.
+- **media** · [google/osv-scanner](google_osv-scanner.md) — osv-scanner es un escáner de vulnerabilidades de software que consulta la base de datos pública osv.dev.
