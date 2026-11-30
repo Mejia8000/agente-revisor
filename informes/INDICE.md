@@ -5,6 +5,7 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 
 ## Utilidad alta
 
+- [google-gemini/cookbook](2026-11-30/google-gemini_cookbook.md) (2026-11-30) — El repositorio oficial de ejemplos de la API de Gemini se actualizó para dejar de usar modelos antiguos, agregar modelos nuevos y ajustar varios notebooks a la versión de prueba v1beta de la API.
 - [NVIDIA/SkillSpector](2026-11-29/NVIDIA_SkillSpector.md) (2026-11-29) — SkillSpector es un escáner de seguridad que revisa habilidades de agentes de IA antes de instalarlas para detectar vulnerabilidades y riesgos.
 - [NVIDIA/garak](2026-11-28/NVIDIA_garak.md) (2026-11-28) — Garak es una herramienta gratuita de línea de comandos que busca fallos de seguridad en modelos de lenguaje (IA), como inyección de prompts o filtración de datos.
 - [google/adk-go](2026-11-28/google_adk-go.md) (2026-11-28) — ADK para Go es un kit de código abierto de Google para crear, evaluar y desplegar agentes de inteligencia artificial en el lenguaje Go.
@@ -20,6 +21,11 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 - [google-deepmind/mujoco](2026-11-30/google-deepmind_mujoco.md) (2026-11-30) — MuJoco, un simulador de física de Google DeepMind, ahora permite contacto pasivo de objetos deformables con cuerpos móviles y mocap, y corrige la copia de modelos en Python.
 - [NVIDIA/personaplex](2026-11-30/NVIDIA_personaplex.md) (2026-11-30) — PersonaPlex es un modelo de voz a voz en tiempo real que permite controlar la personalidad y la voz de una conversación con IA.
 - [google/osv-scanner](2026-11-30/google_osv-scanner.md) (2026-11-30) — osv-scanner es un escáner de vulnerabilidades de software que consulta la base de datos pública osv.dev.
+- [google/guava](2026-11-30/google_guava.md) (2026-11-30) — La biblioteca Guava de Google para Java recibió mejoras en mapas, manejo de errores y acceso a memoria.
+- [google/skills](2026-11-30/google_skills.md) (2026-11-30) — El repositorio google/skills agregó y actualizó guías para agentes de IA que usan Google Cloud, incluida una nueva habilidad de buenas prácticas de registro de seguridad.
+- [google/gson](2026-11-30/google_gson.md) (2026-11-30) — Gson mejoró cómo lee y escribe números en JSON para no perder precisión y trabajar más rápido.
+- [google/adk-python](2026-11-30/google_adk-python.md) (2026-11-30) — Correcciones y mejoras en el kit de agentes de Google para limitar tareas en memoria, conservar firmas de razonamiento y ajustar el conteo de tokens.
+- [NVIDIA/auto-ontology](2026-11-30/NVIDIA_auto-ontology.md) (2026-11-30) — NVIDIA Auto Ontology es una biblioteca gratuita y abierta de Python que crea automáticamente mapas semánticos sobre bases de datos para ayudar a agentes de IA a responder con más precisión y explicar sus respuestas.
 - [google/langextract](2026-11-29/google_langextract.md) (2026-11-29) — Correcciones para evitar fallos al procesar tareas por lotes en Google Cloud y mejor manejo de parámetros vacíos al dar formato a las respuestas.
 - [google/osv-scanner](2026-11-29/google_osv-scanner.md) (2026-11-29) — osv-scanner es un escáner de vulnerabilidades escrito en Go que consulta la base de datos pública de osv.dev.
 - [google/go-github](2026-11-29/google_go-github.md) (2026-11-29) — Esta librería de Go permite usar la API de GitHub y se corrigió el nombre de un campo en las invitaciones de equipos.
@@ -63,6 +69,11 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 - [google/skills](2026-11-30/google_skills.md) (2026-11-30) — Google actualizó la documentación de sus habilidades para configurar el agente Cloud Operator en Google Cloud, agregando cómo corregir el error "URL not found" al crear un agente en la consola.
 - [NVIDIA/TensorRT-LLM](2026-11-30/NVIDIA_TensorRT-LLM.md) (2026-11-30) — TensorRT-LLM es una herramienta de NVIDIA para ejecutar modelos de lenguaje grandes rápido en tarjetas gráficas NVIDIA.
 - [google/oss-fuzz](2026-11-30/google_oss-fuzz.md) (2026-11-30) — Google actualizó una biblioteca llamada HDF5 dentro de su herramienta OSS-Fuzz para probar software libre.
+- [NVIDIA/NemoClaw](2026-11-30/NVIDIA_NemoClaw.md) (2026-11-30) — NVIDIA agregó una opción de diagnóstico para la GPU nativa de Hermes en sus pruebas E2E y actualizó paquetes de seguridad de zlib.
+- [google/filament](2026-11-30/google_filament.md) (2026-11-30) — Filament añade una herramienta para medir calidad y rendimiento de TAA (anti-aliasing temporal) en gráficos 3D, con visor web y soporte para Android.
+- [google/fonts](2026-11-30/google_fonts.md) (2026-11-30) — Se desactivaron temporalmente varias tipografías en un archivo interno de pruebas de Google Fonts.
+- [google-deepmind/mujoco](2026-11-30/google-deepmind_mujoco.md) (2026-11-30) — MuJoCo es un simulador de física de código abierto de Google DeepMind que se actualizó a la versión 4.1.0 con nuevas opciones de contacto, tendones y mejoras de rendimiento.
+- [NVIDIA/Megatron-LM](2026-11-30/NVIDIA_Megatron-LM.md) (2026-11-30) — NVIDIA actualizó Megatron-LM, su framework para entrenar modelos de lenguaje grandes (transformers) en muchas GPUs, con mejoras de velocidad, ahorro de memoria y nuevas opciones de inferencia y distilación.
 - [google/googletest](2026-11-29/google_googletest.md) (2026-11-29) — GoogleTest actualizó su guía de pruebas para documentar una función que revisa el orden de elementos en listas de C++.
 - [NVIDIA/Megatron-LM](2026-11-29/NVIDIA_Megatron-LM.md) (2026-11-29) — Actualización en Megatron-LM que añade reducciones ordenadas y soporte de memoria simétrica para lograr resultados numéricos idénticos (bit a bit) entre entrenamiento e inferencia en paralelismo tensorial.
 - [NVIDIA/TensorRT-LLM](2026-11-29/NVIDIA_TensorRT-LLM.md) (2026-11-29) — TensorRT-LLM de NVIDIA agregó soporte para el modelo Kimi K3.1 Pro y nuevas métricas de transferencia de caché KV para GPUs NVIDIA.

@@ -1,45 +1,52 @@
 # google-deepmind/mujoco
 
-_Se revisaron los cambios: 3 commits, 17 archivos._
+_Se revisaron los cambios: 35 commits, 188 archivos._
 
-EN UNA LÍNEA: MuJoco, un simulador de física de Google DeepMind, ahora permite contacto pasivo de objetos deformables con cuerpos móviles y mocap, y corrige la copia de modelos en Python.
+EN UNA LÍNEA: MuJoCo es un simulador de física de código abierto de Google DeepMind que se actualizó a la versión 4.1.0 con nuevas opciones de contacto, tendones y mejoras de rendimiento.
 
-UTILIDAD: media
+UTILIDAD: baja
 
 ## Qué es
-MuJoco es un simulador de física de propósito general que calcula dinámica de cuerpos con múltiples articulaciones y contacto entre ellos. Es de código abierto, pertenece a Google DeepMind y tiene 18 589 estrellas en su repositorio público. Incluye código en C, bindings para Python, ejemplos en XML y documentación.
+- MuJoCo es un simulador de física de propósito general para dinámica multi-articulada con contacto.
+- Desarrollado por Google DeepMind.
+- El repositorio tiene 18,617 estrellas.
+- Está escrito principalmente en C++ con enlaces para Python.
+- La versión actual es 4.1.0 (antes era 4.0.2).
 
 ## Qué cambió
-Hechos del material:
-- Al copiar un objeto MjData en Python con copia profunda (deep copy), ahora se preserva el modelo compartido en lugar de duplicarlo.
-- El contacto pasivo para objetos deformables (llamados "flex") ahora también funciona cuando chocan contra cuerpos rígidos que se mueven y contra cuerpos mocap (controlados por posición). Antes solo funcionaba entre objetos deformables, con ellos mismos o con geometría estática.
-- La rigidez del contacto se calcula usando la masa efectiva mínima de los objetos involucrados, incluyendo cuerpos rígidos móviles.
-- Los contactos con condim 4 o 6 siguen usando el camino pasivo como si fueran solo-deslizamiento (condim 3); ignoran fricción torsional y de rodadura.
-- Se requiere integrador "discrete", solver "CG" o "Newton", y sin iteraciones noslip. Ahora se permite el modo sleep si están activadas las islas; antes se requería que sleep estuviera desactivado.
-- Se agregó el ejemplo pinch.xml, que compara contacto estándar frente a contacto pasivo en una pinza de dos dedos que agarra tela.
-- Se agregaron pruebas para contacto pasivo con socios móviles: esfera libre, brazo articulado, cuerpo mocap y despertar de cuerpos dormidos.
-- El material advierte que esta función es experimental.
-
-Suposiciones (sin confirmar):
-- Que estos cambios ya están disponibles en una versión estable para descargar.
-- Que la mejora de rendimiento se aplica a todos los casos de uso.
+- Se actualizó la versión de 4.0.2 a 4.1.0 en archivos de compilación, documentación y bibliotecas.
+- Se agregó la opción `fricmix` para combinar fricción de contactos (reglas: máximo, media geométrica, mínimo).
+- Se agregó la opción `solmix` para combinar parámetros del solucionador de contacto (reglas: promedio, serie).
+- Se agregaron "cadenas de envoltura" para tendones espaciales: cilindros consecutivos sin sitios entre ellos, con despegue.
+- Los cables (tendones con `springlength "0 L"`) ahora son de solo tracción: el resorte y el amortiguador se combinan en una tensión que nunca empuja.
+- Se agregó `mju_QP`, un solucionador para programas cuadráticos convexos con límites.
+- Se optimizaron las colisiones convexas (consultas de distancia GJK más rápidas) y las cónicas de fricción elípticas (~5-30% más rápido).
+- Los contactos pasivos de flexibles ahora funcionan con cuerpos rígidos en movimiento y mocap (captura de movimiento).
+- Se agregó importación de `google-deepmind/mujoco_warp` desde GitHub.
+- Se corrigieron errores en exportación CSV, pausa del visor, advertencias de compilación y conversión MSH.
+- Se actualizó el modelo de cubo 3x3x3 con física calibrada.
+- Se agregaron coeficientes de proyección y distorsión de lente a la cámara.
+- Cambios rotundos: se eliminó `mjContact.H`, se cambió el argumento `flg_coneHessian`, y el comportamiento de los cables cambió (ya no arrastra cuando está flojo).
 
 ## Cosas útiles
-- Ejemplo pinch.xml: modelo XML listo para reutilizar que compara contacto pasivo y estándar en tela.
-- Bindings de Python para MjData y MjModel, con la corrección de copia profunda.
-- Código fuente en C y Python del simulador, gratuito y de código abierto.
-- Documentación actualizada en XMLreference.rst, modeling.rst y SKILL.md.
-- Pruebas de ejemplo en engine_forward_test.cc y engine_metric_test.cc que muestran cómo usar contacto pasivo con cuerpos móviles.
+- Código fuente gratuito y abierto (repositorio público).
+- Enlaces de Python para usar MuJoCo en Python.
+- Ejemplos de modelos XML (como el cubo 3x3x3 y el codo con poleas en `model/tendon/idler_elbow.xml`).
+- Documentación técnica incluida en el repositorio (`doc/`).
+- Herramientas de compilación con CMake y Bazel.
+- Soporte para MJX (backend JAX y Warp para GPU/TPU).
+- MuJoCo Studio y Simulate (aplicaciones de visualización).
 
 ## Avisos
-- Requisitos: integrador "discrete", solver "CG" o "Newton", sin iteraciones noslip; sleep solo si islands está habilitado.
-- No garantiza evitar la penetración: un objeto delgado que se mueva muy rápido puede atravesar otro en un solo paso.
-- Puede haber "creep" lento: bajo carga tangencial sostenida, el objeto puede deslizarse alrededor de 1 mm/s por la aproximación de fricción.
-- Es una característica experimental, puede cambiar o contener errores.
-- Licencia: el archivo pinch.xml muestra licencia Apache 2.0 (sin confirmar si aplica a todo el repositorio).
-- Costo: el material no menciona costos (sin confirmar si hay costos asociados).
+- Requiere compilación desde código fuente o instalación de bibliotecas precompiladas (paquetes Python como `mujoco`, `mujoco-core`, etc.).
+- Hay cambios rotundos (breaking changes): modelos antiguos pueden comportarse diferente, especialmente con cables y contactos.
+- La versión de la API cambió a 4001000, lo que puede requerir recompilación de código que use los encabezados.
+- Algunas funciones avanzadas (como envoltura de tendones) tienen limitaciones: solo cilindros, ejes paralelos, no se permiten sitios dentro del cilindro en cadenas, etc.
+- No se menciona el costo en el material, pero es de código abierto (sin confirmar si hay costos asociados a servicios relacionados).
+- La licencia específica no se detalla en el material revisado (sin confirmar).
+- Requiere conocimientos de C++ o Python y física de simulación para usarlo eficazmente (sin confirmar).
 
 ## ¿Sirve para sus proyectos?
-Sí, solo si su proyecto personal necesita simulación física realista, por ejemplo con tela, objetos blandos o contacto entre cuerpos, y puede usar Python o C. No es una herramienta de inteligencia artificial ni sirve directamente para apps web o automatizaciones sin física.
+No. Sus proyectos son personales con IA gratis (conectores a APIs, modelos propios), apps web y automatizaciones. MuJoCo es un simulador de física para robótica y mecánica, no una librería de conectores a APIs de IA, ni está diseñado para apps web o automatizaciones web (sin confirmar si esto aplica a su caso específico).
 
 _(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_

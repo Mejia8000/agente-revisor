@@ -1,57 +1,47 @@
 # google/skills
 
-_Se revisaron los cambios: 1 commits, 4 archivos._
+_Se revisaron los cambios: 9 commits, 26 archivos._
 
-EN UNA LÍNEA: Google actualizó la documentación de sus habilidades para configurar el agente Cloud Operator en Google Cloud, agregando cómo corregir el error "URL not found" al crear un agente en la consola.
+EN UNA LÍNEA: El repositorio google/skills agregó y actualizó guías para agentes de IA que usan Google Cloud, incluida una nueva habilidad de buenas prácticas de registro de seguridad.
 
-UTILIDAD: baja
+UTILIDAD: media
 
 ## Qué es
-Hechos:
-- El repositorio google/skills contiene "Agent Skills" para productos y tecnologías de Google.
-- Tiene 25,286 estrellas.
-- Se modificaron dos habilidades de Google Cloud: cloud-operator-admin-setup (pasó de versión 1.0.0 a 1.1.0) y cloud-operator-setup (pasó de versión 1.5.0 a 1.6.0).
-- También se actualizaron archivos de referencia de atribución con los nuevos números de versión.
-
-Suposiciones:
-- Ninguna.
+- Es un repositorio público de Google llamado "skills" con 25,338 estrellas.
+- Contiene guías llamadas "skills" para que agentes de IA realicen tareas en productos de Google, especialmente Google Cloud.
+- Se añadió una habilidad nueva llamada secops-logging-best-practices (versión 1.0.0, licencia Apache-2.0) para configurar y auditar registros de eventos de seguridad en Google SecOps.
 
 ## Qué cambió
-Hechos:
-- Se agregó una explicación sobre el error "URL not found" que muestra la consola al crear un agente: puede ocurrir porque la cuenta no puede leer la organización o porque Cloud Operator no está disponible para esa organización.
-- Se agregó que, si la organización no aparece en `gcloud organizations list`, se necesita otorgar el rol Organization Viewer (`roles/resourcemanager.organizationViewer`) además del rol `roles/geminicloudassist.user`.
-- Se agregaron comandos de ejemplo para otorgar esos roles con `gcloud organizations add-iam-policy-binding`.
-- Se actualizó la tabla de errores con pasos para revisar el ID de organización, la sesión de gcloud y si la organización aparece en la lista.
-- Se actualizaron los textos de atribución (User-Agent y variable de entorno) a las nuevas versiones.
+Hechos del material:
+- Nueva habilidad: secops-logging-best-practices con plantillas para Windows, Linux, Kubernetes, redes y SaaS.
+- assuredworkloads-environment-assessor pasó de la versión 1.0.2 a la 1.0.3. Ahora maneja ubicaciones y servicios denegados, trata k8s.io como container.googleapis.com y evita mostrar nombres de archivos internos en los reportes.
+- cloud-armor-crs-rule-upgrader pasó de la versión 1.0.1 a la 1.0.2. Corrige errores HTTP 400 al importar reglas y agrega un script para generar comandos de forma segura.
+- cloud-operator, cloud-operator-setup y cloud-operator-admin-setup pasaron a la versión 1.7.0 o 1.2.0. Ahora usan el servidor MCP "google-cloud-operator" en lugar de "autocloud".
+- google-cloud-networking-observability pasó a la versión 1.0.10. Mejora el diagnóstico de balanceadores de carga y usa una clave SSH temporal de 5 minutos.
+- google-cicd-deploy, google-cicd-pipeline-design, google-cicd-release-orchestration y google-cicd-terraform pasaron a la versión 1.0.1. Corrigen enlaces rotos a la documentación de Google Cloud SDK.
 
 Suposiciones:
-- Que otorgar el rol Organization Viewer siempre corrige el error "URL not found": sin confirmar (el material también menciona que puede ser que Cloud Operator no esté disponible).
+- Que todos estos cambios ya están disponibles para cualquier usuario (sin confirmar).
 
 ## Cosas útiles
-Hechos:
-- Ejemplo de comando reutilizable para otorgar el rol Organization Viewer:
-  `gcloud organizations add-iam-policy-binding {org_id} --member="{member}" --role="roles/resourcemanager.organizationViewer" --condition=None`
-- Ejemplo de comando para otorgar el rol de usuario del agente:
-  `gcloud organizations add-iam-policy-binding {org_id} --member="user:{email}" --role="roles/geminicloudassist.user" --condition=None`
-- Ejemplo de variable de entorno para atribución de uso:
-  `CLOUDSDK_METRICS_REQUEST_ATTRIBUTION="agent-skills/1.0 (skill:cloud-operator-admin-setup; version:1.1.0)"`
-- Ejemplo de encabezado User-Agent para llamadas HTTP directas.
-
-Suposiciones:
-- Ninguna.
+- Código de ejemplo en Python para enviar logs a dos lugares a la vez en Debian 12 (clase SyslogDualEmitter).
+- Comando de ejemplo para ocultar claves privadas de WireGuard al compartir diagnósticos.
+- Plantilla XML para reenviar eventos importantes de Windows (WEF y Sysmon).
+- Script de Python (upgrade_policy.py) para actualizar reglas de Cloud Armor y generar comandos gcloud.
+- Ejemplos de comandos gcloud para redes, despliegue (CI/CD) y Terraform.
+- Licencia Apache-2.0 para la habilidad nueva de registro de seguridad.
 
 ## Avisos
-Hechos:
-- Este material es para Google Cloud; se necesita una cuenta y una organización de Google Cloud.
-- Para otorgar los roles se necesita ser administrador de la organización.
-- Cloud Operator no soporta cuentas personales de Google (por ejemplo @gmail.com).
-- El material no menciona licencia, costos ni límites de uso.
+- Muchos skills requieren instalar Google Cloud CLI (gcloud) y tener una cuenta de Google Cloud.
+- Algunos skills requieren una organización de Google Cloud y permisos de administrador.
+- El uso de servicios de Google Cloud puede tener costos; el material recomienda revisar https://cloud.google.com/pricing (sin confirmar qué skills son gratis).
+- Para usar cloud-operator hay que iniciar sesión con gcloud auth application-default login y reconectar el servidor MCP si se desconecta.
+- La habilidad de registro de seguridad tiene licencia Apache-2.0.
 
 Suposiciones:
-- Que usar estos comandos genere costo en Google Cloud: sin confirmar.
-- Que se necesite una cuenta de pago de Google Cloud: sin confirmar.
+- Que se pueden usar todos los skills sin pagar (sin confirmar).
 
 ## ¿Sirve para sus proyectos?
-No. Este material es documentación de configuración de administrador para el agente Cloud Operator de Google Cloud. No es un modelo de IA, una API gratuita ni una herramienta directamente reutilizable para proyectos personales con IA gratis, conectores a APIs, modelos propios, apps web o automatizaciones generales. Solo sería útil si administran una organización de Google Cloud y necesitan configurar ese agente específico.
+Sí, con condiciones. Sirve para apps web y automatizaciones si se usa Google Cloud, por ejemplo con los skills de CI/CD, Terraform y redes. No es adecuado si se busca algo totalmente gratis sin cuenta de Google Cloud, porque varios skills requieren esa cuenta y pueden generar costos según el uso.
 
 _(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_

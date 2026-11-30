@@ -1,40 +1,40 @@
 # google/filament
 
-_Se revisaron los cambios: 2 commits, 18 archivos._
+_Se revisaron los cambios: 1 commits, 22 archivos._
 
-EN UNA LÍNEA: Filament es un motor de gráficos 3D en tiempo real de Google que sirve para celulares, computadoras y páginas web.
-UTILIDAD: media
+EN UNA LÍNEA: Filament añade una herramienta para medir calidad y rendimiento de TAA (anti-aliasing temporal) en gráficos 3D, con visor web y soporte para Android.
+
+UTILIDAD: baja
 
 ## Qué es
-Filament es un motor de renderizado basado en la física de la luz, creado por Google. Sirve para dibujar gráficos 3D realistas en tiempo real. Funciona en Android, iOS, Windows, Linux, macOS y en la web con WebGPU y WebGL2. El proyecto tiene más de 20 mil estrellas.
+Filament es un motor de renderizado en tiempo real basado en física (PBR) de Google para Android, iOS, Windows, Linux, macOS, WebGPU y WebGL2. El cambio añade "taa_harness", una herramienta de línea de comandos para medir objetivamente la calidad visual y el costo de GPU del anti-aliasing temporal (TAA), junto con un visor web interactivo para comparar resultados.
 
 ## Qué cambió
-Hechos (lo que muestra el material):
-- Se agregó un archivo con versiones fijas y códigos de verificación para librerías de Python que se usan al compilar el motor (Mako, PyYAML, setuptools y MarkupSafe).
-- Un programa de ayuda ahora instala esas librerías leyendo ese archivo y verificando los códigos.
-- Se agregó otro archivo similar para una herramienta que crea imágenes de la luna (usa numpy y pillow).
-- En la documentación para Android, se cambiaron enlaces internos de una sección a otra.
-- Se agregó una opción nueva llamada HALTON_23_SCALED para suavizar bordes en el tiempo (anti-aliasing temporal).
-- Se reordenó la lista de tono mapeadores en la documentación.
-- Se cambiaron solo la apariencia de ejemplos de código en la documentación; no se ve que cambien la lógica del motor.
-
-Suposiciones:
-- Los cambios en los enlaces de la documentación de Android pueden indicar una reestructuración de la interfaz de programación, pero esto no se confirma con este material. (sin confirmar)
-- Los cambios de apariencia en los ejemplos de código no afectan el funcionamiento del motor. (sin confirmar)
+Un commit añade bajo `tools/taa/`:
+- Código C++ del harness (`taa_harness.cpp`, `taa_metrics.cpp`, `taa_metrics.h`) y sus pruebas unitarias.
+- Guía de usuario (`benchmark.md`) y documentación para desarrolladores (`taa_harness.md`).
+- Scripts Python: `run_android_benchmark.py` (ejecuta pruebas en Android con modo de rendimiento fijo y verificación Systrace), `taa_viewer.py` (servidor web local para inspeccionar frames), `taa_sim.py` (simulación 1D del acumulador TAA).
+- Modelos de prueba `.glb` (SubpixelStar, SSRReflection, ParallaxPillar, entre otros).
+- Archivos del visor web (`index.html`, `app.js`, `styles.css`).
+- Un archivo de resultados de referencia (`taa_harness_baseline.json`).
+- Cambios en `CMakeLists.txt` para compilar la nueva herramienta.
 
 ## Cosas útiles
-- Ejemplos de código en lenguajes de sombreadores y C++ para iluminación, materiales y efectos de luz.
-- Opción HALTON_23_SCALED para mejorar el suavizado de bordes en apps de Android.
-- Archivos con librerías de Python listas para reutilizar en programas de compilación.
-- Soporte para tecnologías de gráficos en la web (WebGL2 y WebGPU).
+- Código fuente C++ reutilizable para medir TAA en proyectos basados en Filament.
+- Scripts Python gratuitos para ejecutar benchmarks en Android y ver resultados en un visor web local.
+- Visor web interactivo en localhost para comparar frames, mapas de error y métricas temporales.
+- Ejemplos de comandos de compilación y formato JSON de entrada/salida.
+- Licencia Apache 2.0 (permisiva).
 
 ## Avisos
-- Es un motor de gráficos 3D, no una herramienta de inteligencia artificial.
-- Requiere saber programar en C++, Java/Kotlin o JavaScript según la plataforma.
-- Compilar desde el código fuente puede necesitar herramientas como Python y programas de compilación del sistema.
-- El material no muestra la licencia, ni los costos, ni los límites de uso.
+- Requisitos: hay que compilar Filament (CMake, Ninja); para Android se necesita SDK y NDK de Android y un dispositivo conectado con ADB.
+- No es una herramienta de IA generativa ni un conector a APIs de IA.
+- El visor web solo funciona en localhost (`127.0.0.1`) y es de solo lectura.
+- Algunos archivos `.glb` aparecen solo por nombre en el material; su contenido binario no se muestra (sin confirmar si están completos o funcionan).
+- La verificación Systrace requiere `trace_processor` de Perfetto (puede descargarse automáticamente, sin confirmar que funcione en todos los entornos).
+- Licencia: Apache License 2.0.
 
 ## ¿Sirve para sus proyectos?
-No. Sus proyectos se centran en inteligencia artificial gratis, conectores a otros servicios, modelos propios y automatizaciones. Filament es un motor de renderizado 3D para gráficos, no para IA ni para conectar APIs. Solo sería útil si sus páginas web necesitan gráficos 3D avanzados con WebGL2 o WebGPU, lo cual no se indica en sus proyectos.
+No. Sus proyectos son personales con IA gratis (conectores a APIs, modelos propios), apps web y automatizaciones. Esta herramienta es para medir anti-aliasing temporal en motores de renderizado 3D (Filament), no para IA, conectores a APIs de IA ni automatizaciones web generales. Solo sería útil si están desarrollando una app web o nativa con renderizado 3D propio basado en Filament y necesitan ajustar TAA.
 
 _(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_
