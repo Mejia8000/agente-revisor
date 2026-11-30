@@ -6,3 +6,14 @@
 - **baja** · [google/oss-fuzz](google_oss-fuzz.md) — Google actualizó una biblioteca llamada HDF5 dentro de su herramienta OSS-Fuzz para probar software libre.
 - **media** · [NVIDIA/personaplex](NVIDIA_personaplex.md) — PersonaPlex es un modelo de voz a voz en tiempo real que permite controlar la personalidad y la voz de una conversación con IA.
 - **media** · [google/osv-scanner](google_osv-scanner.md) — osv-scanner es un escáner de vulnerabilidades de software que consulta la base de datos pública osv.dev.
+- **media** · [google/guava](google_guava.md) — La biblioteca Guava de Google para Java recibió mejoras en mapas, manejo de errores y acceso a memoria.
+- **media** · [google/skills](google_skills.md) — El repositorio google/skills agregó y actualizó guías para agentes de IA que usan Google Cloud, incluida una nueva habilidad de buenas prácticas de registro de seguridad.
+- **media** · [google/gson](google_gson.md) — Gson mejoró cómo lee y escribe números en JSON para no perder precisión y trabajar más rápido.
+- **baja** · [NVIDIA/NemoClaw](NVIDIA_NemoClaw.md) — NVIDIA agregó una opción de diagnóstico para la GPU nativa de Hermes en sus pruebas E2E y actualizó paquetes de seguridad de zlib.
+- **media** · [google/adk-python](google_adk-python.md) — Correcciones y mejoras en el kit de agentes de Google para limitar tareas en memoria, conservar firmas de razonamiento y ajustar el conteo de tokens.
+- **baja** · [google/filament](google_filament.md) — Filament añade una herramienta para medir calidad y rendimiento de TAA (anti-aliasing temporal) en gráficos 3D, con visor web y soporte para Android.
+- **baja** · [google/fonts](google_fonts.md) — Se desactivaron temporalmente varias tipografías en un archivo interno de pruebas de Google Fonts.
+- **baja** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — MuJoCo es un simulador de física de código abierto de Google DeepMind que se actualizó a la versión 4.1.0 con nuevas opciones de contacto, tendones y mejoras de rendimiento.
+- **baja** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — NVIDIA actualizó Megatron-LM, su framework para entrenar modelos de lenguaje grandes (transformers) en muchas GPUs, con mejoras de velocidad, ahorro de memoria y nuevas opciones de inferencia y distilación.
+- **media** · [NVIDIA/auto-ontology](NVIDIA_auto-ontology.md) — NVIDIA Auto Ontology es una biblioteca gratuita y abierta de Python que crea automáticamente mapas semánticos sobre bases de datos para ayudar a agentes de IA a responder con más precisión y explicar sus respuestas.
+- **alta** · [google-gemini/cookbook](google-gemini_cookbook.md) — El repositorio oficial de ejemplos de la API de Gemini se actualizó para dejar de usar modelos antiguos, agregar modelos nuevos y ajustar varios notebooks a la versión de prueba v1beta de la API.
