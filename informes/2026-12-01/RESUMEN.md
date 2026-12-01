@@ -1,0 +1,8 @@
+- **alta** · [google/langextract](google_langextract.md) — Esta librería de Python extrae datos organizados de textos comunes usando inteligencia artificial y corrige un error donde varias copias compartían la misma configuración por defecto.
+- **media** · [google/skills](google_skills.md) — El repositorio de Google agregó guías para actualizar anuncios web y para revisar redes privadas y enrutadores en Google Cloud.
+- **baja** · [google/elephant-goldfish-model](google_elephant-goldfish-model.md) — Google actualizó su plugin de código abierto para revisar software con agentes, añadiendo controles de acuerdos de contribuyente y afirmación humana en las solicitudes de extracción.
+- **media** · [google/adk-python](google_adk-python.md) — El repositorio google/adk-python actualizó la organización interna de sus clases de Python para agentes de IA sin cambiar su función principal.
+- **baja** · [google/filament](google_filament.md) — Google simplificó la validación de claves de materiales en Filament, su motor de gráficos 3D en tiempo real.
+- **baja** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — MuJoCo es un simulador de física para objetos con articulaciones y contacto entre ellos, y esta versión agrega una caché de pesos de contacto y cambios en cómo se crea el contexto de renderizado Filament.
+- **baja** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — Megatron-LM de NVIDIA es una biblioteca para entrenar modelos transformer muy grandes en múltiples GPUs, con mejoras recientes en pruebas y eficiencia de inferencia.
+- **media** · [NVIDIA/auto-ontology](NVIDIA_auto-ontology.md) — NVIDIA/auto-ontology es un framework Python que agrega capas de razonamiento semántico sobre bases de datos para mejorar consultas y explicabilidad con IA.
