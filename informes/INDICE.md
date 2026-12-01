@@ -5,6 +5,7 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 
 ## Utilidad alta
 
+- [google/langextract](2026-12-01/google_langextract.md) (2026-12-01) — Esta librería de Python extrae datos organizados de textos comunes usando inteligencia artificial y corrige un error donde varias copias compartían la misma configuración por defecto.
 - [google-gemini/cookbook](2026-11-30/google-gemini_cookbook.md) (2026-11-30) — El repositorio oficial de ejemplos de la API de Gemini se actualizó para dejar de usar modelos antiguos, agregar modelos nuevos y ajustar varios notebooks a la versión de prueba v1beta de la API.
 - [NVIDIA/SkillSpector](2026-11-29/NVIDIA_SkillSpector.md) (2026-11-29) — SkillSpector es un escáner de seguridad que revisa habilidades de agentes de IA antes de instalarlas para detectar vulnerabilidades y riesgos.
 - [NVIDIA/garak](2026-11-28/NVIDIA_garak.md) (2026-11-28) — Garak es una herramienta gratuita de línea de comandos que busca fallos de seguridad en modelos de lenguaje (IA), como inyección de prompts o filtración de datos.
@@ -17,6 +18,9 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 
 ## Utilidad media
 
+- [google/skills](2026-12-01/google_skills.md) (2026-12-01) — El repositorio de Google agregó guías para actualizar anuncios web y para revisar redes privadas y enrutadores en Google Cloud.
+- [google/adk-python](2026-12-01/google_adk-python.md) (2026-12-01) — El repositorio google/adk-python actualizó la organización interna de sus clases de Python para agentes de IA sin cambiar su función principal.
+- [NVIDIA/auto-ontology](2026-12-01/NVIDIA_auto-ontology.md) (2026-12-01) — NVIDIA/auto-ontology es un framework Python que agrega capas de razonamiento semántico sobre bases de datos para mejorar consultas y explicabilidad con IA.
 - [google/filament](2026-11-30/google_filament.md) (2026-11-30) — Filament es un motor de gráficos 3D en tiempo real de Google que sirve para celulares, computadoras y páginas web.
 - [google-deepmind/mujoco](2026-11-30/google-deepmind_mujoco.md) (2026-11-30) — MuJoco, un simulador de física de Google DeepMind, ahora permite contacto pasivo de objetos deformables con cuerpos móviles y mocap, y corrige la copia de modelos en Python.
 - [NVIDIA/personaplex](2026-11-30/NVIDIA_personaplex.md) (2026-11-30) — PersonaPlex es un modelo de voz a voz en tiempo real que permite controlar la personalidad y la voz de una conversación con IA.
@@ -65,6 +69,10 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 
 ## Utilidad baja
 
+- [google/elephant-goldfish-model](2026-12-01/google_elephant-goldfish-model.md) (2026-12-01) — Google actualizó su plugin de código abierto para revisar software con agentes, añadiendo controles de acuerdos de contribuyente y afirmación humana en las solicitudes de extracción.
+- [google/filament](2026-12-01/google_filament.md) (2026-12-01) — Google simplificó la validación de claves de materiales en Filament, su motor de gráficos 3D en tiempo real.
+- [google-deepmind/mujoco](2026-12-01/google-deepmind_mujoco.md) (2026-12-01) — MuJoCo es un simulador de física para objetos con articulaciones y contacto entre ellos, y esta versión agrega una caché de pesos de contacto y cambios en cómo se crea el contexto de renderizado Filament.
+- [NVIDIA/Megatron-LM](2026-12-01/NVIDIA_Megatron-LM.md) (2026-12-01) — Megatron-LM de NVIDIA es una biblioteca para entrenar modelos transformer muy grandes en múltiples GPUs, con mejoras recientes en pruebas y eficiencia de inferencia.
 - [google/langextract](2026-11-30/google_langextract.md) (2026-11-30) — Se ajustaron y mejoraron las pruebas automáticas internas del repositorio en GitHub, incluyendo la verificación de Ollama y permisos de colaboradores.
 - [google/skills](2026-11-30/google_skills.md) (2026-11-30) — Google actualizó la documentación de sus habilidades para configurar el agente Cloud Operator en Google Cloud, agregando cómo corregir el error "URL not found" al crear un agente en la consola.
 - [NVIDIA/TensorRT-LLM](2026-11-30/NVIDIA_TensorRT-LLM.md) (2026-11-30) — TensorRT-LLM es una herramienta de NVIDIA para ejecutar modelos de lenguaje grandes rápido en tarjetas gráficas NVIDIA.
