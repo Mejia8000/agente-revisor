@@ -1,43 +1,45 @@
 # google-gemini/cookbook
 
-_Se revisaron los cambios: 3 commits, 5 archivos._
+_Se revisaron los cambios: 2 commits, 127 archivos._
 
-EN UNA LÍNEA: Este repositorio contiene ejemplos y guías para usar la API de Gemini con código listo para reutilizar.
+EN UNA LÍNEA: El repositorio de ejemplos de Google Gemini actualizó sus códigos para dejar de usar modelos antiguos y pasar a usar el modelo gemini-3.8-flash y otros modelos actuales.
 
 UTILIDAD: alta
 
 ## Qué es
-Hecho: Es una colección de ejemplos y guías para usar la API de Gemini.
-Hecho: Tiene 18 097 estrellas en GitHub.
-Suposición: Pertenece a Google (sin confirmar).
+Es una colección de ejemplos y guías para usar la API de Gemini de Google. Incluye cuadernos de Colab, scripts y código listos para copiar y adaptar en proyectos propios con inteligencia artificial.
 
 ## Qué cambió
-Hecho: Se corrigieron 7 errores de ortografía y mayúsculas en 4 archivos.
-Hecho: Se eliminaron modelos antiguos de la salida de un archivo llamado Models_REST.
-Hecho: En un ejemplo de audio con Gradio, ahora se puede pasar la clave de la API como parámetro en lugar de solo leerla de una variable de entorno.
-Hecho: Ese ejemplo de audio menciona el modelo "models/gemini-3.8-live".
-Hecho: Se corrigieron errores de escritura en guías de LangChain y en ejemplos de JavaScript para imágenes.
-Hecho: Se aclaró que algunos modelos 2.5 son de tipo "thinking" y tardan un poco más en responder.
-Suposición: Los cambios son menores y no rompen el funcionamiento existente (sin confirmar).
+Hechos (lo que muestra el material):
+- Se eliminaron referencias al modelo gemini-3.7-flash y a gemini-3.5-flash porque están dejados de usar o desactivados.
+- Se reemplazaron por gemini-3.8-flash en decenas de ejemplos: análisis de video, agentes, extracción de datos, bots, búsqueda y más.
+- Se actualizó el agente autónomo de la versión antigravity-preview-05-2026 a antigravity-preview-09-2026.
+- Se cambiaron nombres de modelos de imagen; por ejemplo, gemini-3-pro-image-preview pasó a llamarse gemini-3-pro-image.
+- Se actualizó la guía de estilo y las reglas para contribuir, para que los ejemplos seleccionen modelos con un menú desplegable en Colab y no escriban datos fijos del modelo en el texto.
+- Se removieron modelos antiguos de la lista de pruebas automáticas (herramienta nb_tester).
+- En ejemplos de conexión en tiempo real (Live API) se cambió el modelo a gemini-3.1-flash-live-preview o gemini-3.8-live y se ajustó el código de manejo de audio y herramientas.
+- Se eliminaron salidas de ejemplo que mostraban errores de cuota (429) y errores de sintaxis, quedando las celdas de código vacías para que el usuario las ejecute.
+
+Suposiciones (sin confirmar):
+- Que gemini-3.8-flash está disponible y funciona en todos esos casos.
+- Que los cambios rompen código antiguo que usaba gemini-3.7-flash.
 
 ## Cosas útiles
-Hecho: Ejemplos de código para conectar con la API de Gemini.
-Hecho: Ejemplo de chat de audio con Gradio y WebRTC.
-Hecho: Ejemplos con LangChain para resumir documentos, consultar bases de datos SQL, analizar código y responder preguntas con Chroma y Pinecone.
-Hecho: Ejemplos en JavaScript para contar tokens, generar imágenes, editar imágenes y mezclar varias imágenes.
-Hecho: El material menciona mezclar hasta 3 imágenes con "nano-banana" y hasta 14 con "pro".
-Suposición: Todos los ejemplos se pueden usar gratis (sin confirmar).
-Suposición: "nano-banana" y "pro" son modelos reales disponibles (sin confirmar).
+- Cuadernos de Colab listos para usar con ejemplos de texto, imagen, audio, video y búsqueda.
+- Ejemplos de código para conectores a la API de Gemini (Python, JavaScript/Google Apps Script, Arduino/ESP32, REST con curl).
+- Ejemplos con LangChain, LlamaIndex, Haystack y Weaviate.
+- Ejemplos de agentes autónomos, función calling (llamar a funciones), búsqueda en Google y ejecución de código.
+- Selector de modelos en Colab para cambiar fácilmente entre modelos como gemini-4-hydrogen, gemini-3.8-flash, gemini-3.6-flash y gemini-3.5-flash-lite.
+- Código de ejemplo para generación de imágenes (Nano Banana), resumen de documentos, extracción de entidades y análisis de sentimientos.
 
 ## Avisos
-Hecho: Se necesita una clave de API para usar los ejemplos.
-Hecho: Algunos ejemplos dependen de herramientas externas como LangChain, Gradio, Chroma o Pinecone.
-Hecho: El material no menciona costos ni límites de la API de Gemini.
-Suposición: Usar la API de Gemini puede tener costos o límites (sin confirmar).
-Suposición: Algunos servicios externos, como Pinecone, pueden no ser gratuitos (sin confirmar).
+- Se necesita una clave de API de Google Gemini (GEMINI_API_KEY) para ejecutar los ejemplos.
+- Algunos modelos o funciones pueden tener costos o límites de uso (cuota); el material muestra precios de ejemplo para ciertos modelos, pero no confirma los precios oficiales actuales (sin confirmar).
+- Varios modelos mencionados son versiones de prueba (preview) y podrían cambiar o dejar de estar disponibles.
+- Los ejemplos están en inglés y usan librerías como google-genai, LangChain, etc.; se requiere instalar dependencias.
+- No se menciona la licencia en el material revisado (sin confirmar).
 
 ## ¿Sirve para sus proyectos?
-Sí. Porque ofrece ejemplos de código reutilizables para conectarse a APIs de IA, crear apps web con audio e imágenes, y hacer automatizaciones con LangChain, lo que encaja con proyectos personales y apps web.
-Suposición: Se puede usar sin pagar porque el código es de acceso abierto (sin confirmar).
+Sí. Sirve para proyectos personales con IA gratis o de bajo costo, apps web y automatizaciones, porque ofrece ejemplos reutilizables de conexión a la API de Gemini, uso de modelos propios o de Google, y automatizaciones con agentes y herramientas. Se debe verificar que los modelos usados tengan nivel gratuito o se ajusten al presupuesto.
 
 _(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_

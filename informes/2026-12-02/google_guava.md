@@ -1,49 +1,37 @@
 # google/guava
 
-_Se revisaron los cambios: 2 commits, 4 archivos._
+_Se revisaron los cambios: 3 commits, 9 archivos._
 
-EN UNA LÍNEA: Guava actualizó su código para Android y sus herramientas de prueba automática en GitHub.
+EN UNA LÍNEA: Google actualizó su librería Java Guava para dejar de acceder a partes internas de Thread en Android y simplificar cómo se verifica si una colección Multiset está vacía.
 
 UTILIDAD: media
 
 ## Qué es
-Hechos:
-- Guava es una colección de librerías básicas de Google para el lenguaje de programación Java.
-- El repositorio tiene 51,930 estrellas en GitHub.
-- Sirve para trabajar con colecciones de datos, caché, hilos de ejecución y otras tareas comunes en Java.
-
-Suposiciones:
-- Ninguna confirmada en el material.
+Guava es un conjunto de librerías básicas de Google para el lenguaje Java. Tiene 51 926 estrellas en su repositorio. Sirve para tareas comunes de programación, como manejar colecciones de datos, cadenas de texto, caché y entrada/salida.
 
 ## Qué cambió
-Hechos:
-- En la versión para Android (rama java7), el método para crear conjuntos seguros para hilos ahora usa `ConcurrentHashMap.newKeySet()`, igual que ya hacía la versión estándar de Java.
-- Se agregó un método nuevo en la clase `Platform` para devolver ese tipo de conjunto.
-- Se actualizaron tres acciones de GitHub en los archivos de integración continua: `setup-java` pasó de la versión 6.1.0 a 6.3.0, `setup-gradle` de 6.4.0 a 6.4.1, y `codeql-action/upload-sarif` de 4.39.1 a 4.39.3.
+Hechos (lo que muestra el material):
+- En la versión para Android, se eliminó el acceso a un campo privado de la clase Thread mediante reflexión. Ahora se usa un constructor de Thread disponible desde Java 9 y Android API 33 que controla si se heredan los valores de hilos locales.
+- Se borraron restos de un conflicto de combinación en un comentario de documentación de la clase RegularImmutableMap.
+- Varias clases de Multiset ya no definen su propio método isEmpty(); ahora usan el que heredan, que verifica si el tamaño es cero.
+- En dos vistas internas de Multisets se agregó un método isEmpty() que consulta si el conjunto de elementos está vacío.
 
-Suposiciones:
-- Que estos cambios mejoran el rendimiento o la seguridad (sin confirmar).
-- Que las versiones nuevas de las acciones funcionan sin problemas (sin confirmar).
+Suposiciones (sin confirmar):
+- Que estos cambios corrigen un problema real en dispositivos Android.
+- Que el constructor de Thread funciona correctamente en todas las versiones de Android API 33 en adelante.
 
 ## Cosas útiles
-Hechos:
-- Ejemplo de código reutilizable en Java para crear un conjunto seguro para hilos: usar `ConcurrentHashMap.newKeySet()`.
-- Guava es gratuita y se puede descargar desde su repositorio.
-
-Suposiciones:
-- Que este código se puede copiar y usar en otros proyectos Java (sin confirmar).
+- Librería gratuita y de código abierto para Java.
+- Clases reutilizables para colecciones (como Multiset), referencias y finalizadores.
+- Código de ejemplo en el repositorio para usar estructuras inmutables y colecciones.
 
 ## Avisos
-Hechos:
-- Es una librería solo para Java; no sirve directamente para otros lenguajes.
-- Requiere saber usar Java y herramientas como Gradle o Maven.
-- El material no menciona costos, licencia ni límites específicos.
-
-Suposiciones:
-- Que no hay costo por usarla (sin confirmar).
-- Que se puede usar en proyectos comerciales (sin confirmar).
+- Requiere saber programar en Java.
+- Es una librería de propósito general, no está enfocada en inteligencia artificial ni en conectores a APIs web.
+- Algunos cambios solo aplican a Java 9 o superior, y a Android API 33 o superior. En versiones anteriores el comportamiento puede ser distinto.
+- No se menciona el costo ni la licencia en el material proporcionado.
 
 ## ¿Sirve para sus proyectos?
-No, a menos que sus proyectos usen Java. Guava es una librería de propósito general para Java y no incluye modelos de IA ni conectores listos para servicios de inteligencia artificial. Si sus apps web o automatizaciones están escritas en Java, puede ser útil como apoyo general, pero no es una herramienta específica para IA.
+Sí, si sus apps web o automatizaciones están escritas en Java, porque ofrece utilidades listas para usar. No, si usan otro lenguaje, porque Guava es solo para Java. No es una herramienta específica para IA gratis ni para conectores a APIs, aunque puede ayudar en la lógica general de una app web Java.
 
 _(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_
