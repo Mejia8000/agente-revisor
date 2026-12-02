@@ -1,45 +1,37 @@
 # google/elephant-goldfish-model
 
-_Se revisaron los cambios: 2 commits, 3 archivos._
+_Se revisaron los cambios: 8 commits, 17 archivos._
 
-EN UNA LÍNEA: Es un complemento de código abierto para diseñar y revisar software usando agentes de inteligencia artificial.
+EN UNA LÍNEA: Google publicó la versión 0.2.0 de un plugin gratuito y de código abierto que ayuda a diseñar y revisar software usando agentes de IA.
 UTILIDAD: media
-
 ## Qué es
-Hechos:
-- Es un complemento de código abierto (open-source) para diseñar y revisar software con agentes.
-- Tiene 24 458 estrellas en su repositorio.
-- Incluye comandos como `/egm-brainstorm`, `/egm-draft`, `/egm-review`, `/egm-resolve` y `/egm-drift-report`.
-- Divide el trabajo en dos partes: "Elephant" (agente con mucho contexto que escribe borradores de diseño) y "Goldfish" (revisores aislados que evalúan los borradores sin sesgo).
-- Guarda diseños y revisiones como archivos en el repositorio, por ejemplo en `docs/designs/`.
-
-Suposición sin confirmar:
-- Que es gratuito para uso personal (el material dice que es de código abierto, pero no muestra la licencia ni los costos de los modelos de inteligencia artificial que pueda necesitar).
-
+[Hecho] Es un plugin de código abierto creado por Google para diseñar y revisar software con agentes de IA.
+[Hecho] Tiene más de 24 000 estrellas en GitHub.
+[Hecho] Los archivos de configuración muestran que la versión pasó de 0.1.1 a 0.2.0.
+[Hecho] Incluye habilidades para lluvia de ideas, borrado de documentos, revisión independiente y otras tareas de ingeniería de software.
+[Suposición - sin confirmar] Que la versión 0.2.0 ya está disponible para instalar públicamente.
 ## Qué cambió
-Hechos:
-- Se agregaron resultados de prueba de Muse 1.4.15 (probado el 21 de noviembre de 2026 en la versión `8414530`): se validaron siete habilidades y diez definiciones de agente confiables, pero la revisión sin interrupción quedó incompleta y los revisores genéricos fallaron con error HTTP 400.
-- Se documentó que en Muse 1.4.15 y 1.4.24 los revisores con nombre son rechazados (`agent_definition_unavailable`) y los revisores genéricos fallan con "Recursive JSON schemas are not currently supported".
-- Se actualizó la guía de arquitectura: se simplificó el diagrama de flujo, se quitó la etapa de "descubrimiento de límites semánticos" y se aclaró cómo se asignan las tareas de revisión.
-- Se actualizó la documentación para Muse con instrucciones sobre qué hacer cuando un revisor con nombre no está disponible.
-
+[Hecho] Se actualizó la versión a 0.2.0 en varios archivos de plugin (plugin.json, .claude-plugin/plugin.json, .codex-plugin/plugin.json, .plugin/plugin.json).
+[Hecho] Se agregaron dos diseños propuestos: "egm-in-chat" para usar el plugin en ChatGPT web y escritorio, y "egm_router" para crear un punto de entrada único con el comando /egm.
+[Hecho] Se agregó una entrada de instalación reportada (no probada de forma independiente) para ZCode.
+[Hecho] Se actualizaron dependencias del sitio web del proyecto (Astro, Starlight y otras librerías).
+[Suposición - sin confirmar] Que los diseños propuestos se implementarán exactamente como se describen.
+[Suposición - sin confirmar] Que ZCode funciona con este plugin.
 ## Cosas útiles
-- Comandos reutilizables: `/egm-brainstorm`, `/egm-draft`, `/egm-review`, `/egm-resolve`, `/egm-drift-report`.
-- Plantillas de archivo: `concepts_brief.md`, `docs/designs/<característica>.md`, `SITEMAP.md`.
-- Estándares de revisión mencionados: `zoom-out-standard.md`, `feature-spec-standard.md`, `implementation-readiness-standard.md`.
-- Un flujo de cinco fases para pasar de una idea a un diseño revisado.
-- Compatibilidad con un archivo de configuración tipo Claude (manifiesto compatible con Claude) en Muse.
-
+[Hecho] Es de código abierto y gratuito; el código está en el repositorio google/elephant-goldfish-model.
+[Hecho] Incluye ejemplos de habilidades y agentes que se pueden revisar y reutilizar, como egm-lite, egm-brainstorm, egm-review y egm-resolve.
+[Hecho] Tiene documentación de diseño y pruebas en la carpeta docs/designs y tests/unit.
+[Hecho] Puede instalarse en varios entornos: Claude Code, Codex, Cursor, ChatGPT, omp y Muse, según la documentación del repositorio.
+[Suposición - sin confirmar] Que los ejemplos de código se pueden copiar directamente en proyectos personales sin cambios mayores.
 ## Avisos
-- Requiere un programa anfitrión (como Muse, omp o Codex) para ejecutar los agentes; no funciona por sí solo.
-- En Muse 1.4.15 los revisores genéricos fallan con error HTTP 400 y el envío con nombre es rechazado.
-- El acceso a archivos del proyecto, memoria e instrucciones depende del programa anfitrión y no está garantizado.
-- Las fases 1 a 4 solo deben escribir documentos de diseño, pero nada lo impide técnicamente; es una convención que depende de los permisos del programa anfitrión.
-- No se probaron las puertas de aprobación interactivas ni la invocación interactiva de habilidades en la prueba más reciente.
-- El contexto de conversación fresco no aísla el sistema de archivos, los servicios de memoria ni las instrucciones del proyecto.
-- No se menciona la licencia ni los costos en el material revisado (sin confirmar si hay costos ocultos).
-
+[Hecho] Es un plugin para hosts de agentes, no un modelo de IA ni una API independiente; se necesita un host compatible (como Claude, Codex o Cursor) para usarlo.
+[Hecho] Algunas funciones, como la revisión independiente con contexto nuevo, dependen de herramientas que no están disponibles en todos los chats o hosts.
+[Hecho] El diseño de egm-in-chat está marcado como "propuesto" y pendiente de aprobación; no es una función final confirmada.
+[Hecho] La evaluación de egm-in-chat es de un prototipo y no fue verificada de forma independiente.
+[Hecho] La instalación en ZCode solo está reportada, no probada por los mantenedores.
+[Hecho] El plugin no guarda documentos ni ofrece servicio alojado; depende de las reglas de privacidad y retención de cada host.
+[Suposición - sin confirmar] Que no hay costos ocultos más allá de los que cobre el host de IA (por ejemplo, ChatGPT Plus o Work).
 ## ¿Sirve para sus proyectos?
-Sí. Es de código abierto y sus comandos y plantillas pueden ayudar a planificar y revisar apps web y automatizaciones en proyectos personales con inteligencia artificial gratis. Sin embargo, necesita un programa anfitrión compatible y tiene fallos conocidos en versiones recientes de Muse, por lo que conviene probarlo antes de usarlo en algo importante.
+Sí. Es gratuito y de código abierto, puede ayudar a revisar documentos y diseños en proyectos personales, y sus habilidades pueden reutilizarse en automatizaciones con IA. Sin embargo, no es un conector de API listo para usar ni un modelo propio; requiere instalarlo en un host compatible y configurarlo, por lo que no es una solución inmediata sin configuración.
 
 _(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_

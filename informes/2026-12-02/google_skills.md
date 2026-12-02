@@ -1,34 +1,56 @@
 # google/skills
 
-_Se revisaron los cambios: 3 commits, 8 archivos._
+_Se revisaron los cambios: 1 commits, 17 archivos._
 
-EN UNA LÍNEA: Google actualizó tres guías de uso ("skills") para sus servicios en la nube y teléfonos Pixel, cambiando nombres de seguridad, quitando una forma de instalar y agregando pruebas en teléfonos remotos.
+EN UNA LÍNEA: El repositorio google/skills actualizó datos de autor y versión en guías para agentes de IA de Google Ads y Google Analytics.
 
 UTILIDAD: media
 
 ## Qué es
-El repositorio google/skills contiene guías llamadas "skills" para usar productos de Google. Esta revisión cubre tres: una para revisar cumplimiento y seguridad en Google Cloud, una para traducir consultas SQL a BigQuery y una para compilar y probar modelos de inteligencia artificial en teléfonos Pixel con chip Google Tensor.
+Hechos:
+- Es un repositorio público llamado google/skills con 25.466 estrellas.
+- Contiene archivos SKILL.md con instrucciones para agentes de IA que usan productos de Google.
+- Las skills cubren Google Ads (Data Manager API, Google Ads API, Google Mobile Ads, IMA SDK) y Google Analytics (Admin API y Data API).
+- Cada archivo incluye metadatos como nombre, versión, categoría, autor y descripción.
+
+Suposiciones:
+- Que es un repositorio oficial de Google (sin confirmar).
+- Que las skills están hechas para usarse con un agente o asistente de IA específico (sin confirmar).
 
 ## Qué cambió
-- En la skill de seguridad (assuredworkloads-environment-assessor): se reemplazó el término interno "Continuous Evaluation Service (CES)" por "Assured Workloads Monitoring". La versión subió de 1.0.3 a 1.0.4. (Hecho)
-- En la skill de BigQuery (bigquery-migration-sql-translator): se quitaron las instrucciones automáticas de instalación con la herramienta `add-mcp` y se dejó solo la configuración manual. La versión subió de 1.0.2 a 1.0.3. (Hecho)
-- En la skill de LiteRT para Google Tensor (litert-google-tensor): ahora permite hacer pruebas en teléfonos Pixel remotos a través de "Developer Device Platform" (DDP) de Google Cloud, sin tener el teléfono conectado por USB. La versión subió de 1.0.0 a 1.1.0. Se agregó el archivo references/remote-devices-ddp.md. (Hecho)
+Hechos:
+- En un commit reciente se agregó el campo `publisher: google` al metadata de múltiples skills.
+- Se subieron las versiones de parche (por ejemplo, de 1.2.0 a 1.2.1) en varias skills de publicidad y analítica.
+- En la skill de inicio rápido de Google Ads API se corrigieron espacios en blanco en bloques de comando.
+- Los cambios solo se ven en archivos de metadata y ejemplos de texto.
+
+Suposiciones:
+- Que estos cambios no afectan el funcionamiento de las skills (sin confirmar).
 
 ## Cosas útiles
-- Script de Python para revisar políticas de organización en Google Cloud antes de desplegar (scripts/evaluate_control_rules.py).
-- Ejemplos de configuración JSON para conectar clientes de inteligencia artificial al servicio de migración de BigQuery (MCP).
-- Scripts de Python para compilar modelos .tflite, medir su rendimiento en el chip TPU de Pixel y empaquetarlos para apps Android (compile_model.py, benchmark_on_device.py, install_and_verify.py).
-- Guía para usar teléfonos Pixel remotos en Google Cloud sin comprarlos (references/remote-devices-ddp.md).
+Hechos:
+- Hay guías paso a paso para configurar Google Ads API y Google Analytics.
+- Se incluyen ejemplos de comandos, como `gcloud auth application-default login`.
+- Algunas skills indican licencia Apache-2.0.
+- Una skill menciona compatibilidad con Python 3.10+ y pipx.
+- Se requiere conectividad HTTPS de salida para usar la Google Ads API.
+
+Suposiciones:
+- Que estos ejemplos se pueden copiar y reutilizar en otros proyectos (sin confirmar).
 
 ## Avisos
-- La skill de seguridad y la de BigQuery requieren una cuenta y proyecto de Google Cloud (hecho según el material).
-- El uso de teléfonos remotos en DDP se factura al proyecto de Google Cloud del usuario (hecho según el material).
-- La skill de LiteRT necesita un Pixel 10 o Pixel 11 (o uno remoto en DDP), Linux x86_64 o Google Colab, Android SDK, JDK y Gradle (hecho según el material).
-- No sirve para chips Qualcomm, MediaTek o Samsung, ni para modelos de lenguaje grandes (.litertlm) (hecho según el material).
-- Algunos cambios son solo de nombres o documentación, no agregan funciones nuevas (hecho).
-- No se mencionan precios ni licencias específicas en el material revisado (sin confirmar si hay costos ocultos o restricciones de licencia más allá de lo dicho).
+Hechos:
+- Varias skills piden credenciales de Google Cloud o Google Ads.
+- Algunas requieren habilitar APIs con Google Cloud CLI.
+- Se necesita conexión HTTPS de salida para acceder a la Google Ads API.
+- Una skill requiere Python 3.10+ y pipx.
+- Al menos dos skills de IMA SDK tienen licencia Apache-2.0.
+
+Suposiciones:
+- Que usar las APIs de Google puede tener costos o límites de uso (sin confirmar).
+- Que el contenido está en inglés (sin confirmar).
 
 ## ¿Sirve para sus proyectos?
-Sí, parcialmente. Puede servir si desarrollan apps web o automatizaciones que usen BigQuery mediante APIs, o si tienen modelos propios de IA para teléfonos Pixel. No es muy útil para proyectos personales con IA totalmente gratis si no tienen cuenta de Google Cloud con facturación ni un Pixel compatible.
+No. Porque son guías de instrucción para agentes de IA, no código listo para ejecutar; requieren cuentas de Google y posiblemente pago por el uso de las APIs; además, el material está en inglés, lo que dificulta su uso directo para alguien que no sabe ese idioma.
 
 _(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_

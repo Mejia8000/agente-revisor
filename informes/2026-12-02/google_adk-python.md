@@ -1,42 +1,41 @@
 # google/adk-python
 
-_Se revisaron los cambios: 12 commits, 215 archivos._
+_Se revisaron los cambios: 1 commits, 51 archivos._
 
-EN UNA LÍNEA: Google ADK es una herramienta gratuita de código abierto en Python para crear, evaluar y desplegar agentes de inteligencia artificial con conectores a APIs.
-UTILIDAD: alta
+EN UNA LÍNEA: Google agregó a su herramienta ADK para Python el registro del identificador de ejecución en los seguimientos de flujos y nodos de agentes.
+
+UTILIDAD: media
 
 ## Qué es
-Hecho: Es un kit de herramientas de código abierto escrito en Python.
-Hecho: Sirve para construir, evaluar y desplegar agentes de IA sofisticados.
-Hecho: Tiene más de 22.000 estrellas en GitHub.
-Hecho: Permite conectar herramientas y APIs a los agentes.
-Suposición: Es fácil de usar para alguien que no sabe programar. sin confirmar
+ADK (Agent Development Kit) es una herramienta gratuita y de código abierto de Google, escrita en Python, para crear, evaluar y desplegar agentes de inteligencia artificial con control sobre el código.
 
 ## Qué cambió
-Hecho: Se corrigieron errores de tipo (mypy) en autenticación y herramientas OpenAPI.
-Hecho: Cada imagen de una respuesta de ejecución de código se guarda como su propio archivo.
-Hecho: EventarcToolset y EventarcToolConfig pasaron de experimental a estable.
-Hecho: Se cambió el nombre de _NodePathBuilder a NodePathBuilder.
-Hecho: Se añadió validación para rechazar rutas de archivo que escapen del área de trabajo remota.
-Hecho: Muchas anotaciones de tipo usan ahora X | None en lugar de Optional[X].
-Suposición: La biblioteca es más rápida después de estos cambios. sin confirmar
-Suposición: El cambio de nombre rompe todo el código existente que usaba _NodePathBuilder. sin confirmar
+Hechos (lo que muestra el material):
+- Se agregó el dato `gcp.vertex.agent.invocation_id` a los registros de seguimiento (spans) de flujos (`invoke_workflow`) y nodos (`invoke_node`).
+- Se creó la función `set_invocation_id` en `src/google/adk/telemetry/_instrumentation.py` para escribir ese identificador en el registro correspondiente.
+- Se modificaron `runners.py` y `_node_runner_utils.py` para llamar a esa función al iniciar o retomar una ejecución.
+- Se actualizaron muchos archivos de prueba para verificar que el identificador aparece en los registros.
+- El cambio se describe como una corrección de telemetría.
+
+Suposiciones (sin confirmar):
+- Que esto facilita encontrar errores al seguir una conversación completa de principio a fin.
+- Que el identificador es diferente para cada ejecución.
 
 ## Cosas útiles
-Hecho: Es de código abierto y gratuito para descargar y usar.
-Hecho: Incluye conectores para BigQuery, Google Search, MCP, OpenAPI y otros servicios.
-Hecho: Hay ejemplos de código reutilizables en las pruebas y documentación.
-Hecho: Soporta entornos de sandbox remotos como Daytona, E2B y VMaaS.
-Suposición: Todos los conectores funcionan sin costo alguno. sin confirmar
+- Ejemplos de código en los archivos de prueba que muestran cómo se registra el identificador en flujos y nodos; se pueden revisar para entender la telemetría.
+- La función `set_invocation_id` ya está escrita y lista para usarse dentro del kit.
+- El repositorio es de código abierto y gratuito según su descripción.
+
+Suposiciones (sin confirmar):
+- Que esos ejemplos de prueba se pueden copiar y adaptar en otros proyectos.
 
 ## Avisos
-Hecho: Algunos servicios integrados (BigQuery, Vertex AI, Google Cloud) pueden tener costos.
-Hecho: Requiere saber programar en Python.
-Hecho: Algunas funciones siguen marcadas como experimentales y pueden cambiar.
-Hecho: Los nombres internos con guion bajo (_) son privados y pueden cambiar sin aviso.
-Suposición: Es completamente gratis para uso comercial. sin confirmar
+- Se necesita instalar el paquete de Python de ADK de Google.
+- El nombre del dato incluye `gcp.vertex`, lo que sugiere relación con Google Cloud Vertex AI, pero el material no explica si es obligatorio usar esa plataforma (sin confirmar).
+- Este cambio solo afecta al seguimiento y registro de ejecución; no agrega nuevas capacidades de inteligencia artificial por sí mismo.
+- El material no menciona licencia, costos ni límites de uso.
 
 ## ¿Sirve para sus proyectos?
-Sí. Hecho: Está diseñado para crear agentes de IA que se conectan a APIs y hacer automatizaciones, lo que coincide con sus proyectos personales y apps web. Aviso: Algunas funciones avanzadas requieren servicios de Google que pueden cobrarse.
+Sí, si desarrollan agentes con Python y necesitan rastrear cada ejecución para depurar conectores a APIs, modelos propios o automatizaciones web. No, si solo buscan un modelo de lenguaje listo para usar sin flujos de trabajo complejos ni seguimiento detallado.
 
 _(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_

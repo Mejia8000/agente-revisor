@@ -12,3 +12,16 @@
 - **baja** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — MuJoCo 4.1.1 es un simulador de física de Google DeepMind con mejoras de rendimiento, tendones tipo carrete y sensores de colisión para sitios.
 - **baja** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — NVIDIA actualizó Megatron-LM a la versión 0.22.0 con mejoras en entrenamiento distribuido de modelos grandes, soporte para cuDNN en atención y cambios en la gestión de memoria y gradientes.
 - **alta** · [google-gemini/cookbook](google-gemini_cookbook.md) — Este repositorio contiene ejemplos y guías para usar la API de Gemini con código listo para reutilizar.
+- **media** · [google/guava](google_guava.md) — Google actualizó su librería Java Guava para dejar de acceder a partes internas de Thread en Android y simplificar cómo se verifica si una colección Multiset está vacía.
+- **baja** · [google/comprehensive-rust](google_comprehensive-rust.md) — Google ajustó un ejercicio de su curso de Rust para llamar correctamente "árbol de búsqueda binaria" a lo que antes se llamaba árbol binario.
+- **media** · [google/skills](google_skills.md) — El repositorio google/skills actualizó datos de autor y versión en guías para agentes de IA de Google Ads y Google Analytics.
+- **media** · [google/elephant-goldfish-model](google_elephant-goldfish-model.md) — Google publicó la versión 0.2.0 de un plugin gratuito y de código abierto que ayuda a diseñar y revisar software usando agentes de IA.
+- **baja** · [NVIDIA/NemoClaw](NVIDIA_NemoClaw.md) — NVIDIA agregó verificaciones de seguridad para archivos de bloqueo de npm de los agentes OpenClaw en su repositorio NemoClaw.
+- **media** · [google/adk-python](google_adk-python.md) — Google agregó a su herramienta ADK para Python el registro del identificador de ejecución en los seguimientos de flujos y nodos de agentes.
+- **media** · [google/fonts](google_fonts.md) — El repositorio de Google Fonts cambió nombres de archivos de fuentes y activó cuatro familias tipográficas en su lista de pruebas.
+- **baja** · [google/magika](google_magika.md) — Google mejoró la detección de archivos SEG-Y (datos sísmicos) en su herramienta Magika.
+- **media** · [NVIDIA/auto-ontology](NVIDIA_auto-ontology.md) — NVIDIA/auto-ontology es un framework de Python para crear capas de razonamiento semántico con grafos sobre datos, enfocado en flujos de trabajo con modelos de lenguaje y agentes.
+- **media** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — MuJoCo agregó soporte para ver muchas simulaciones a la vez en su visor Studio, cámaras personalizadas en USD y mejoras en su optimizador de ajuste de parámetros.
+- **baja** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — NVIDIA actualizó su código para entrenar modelos de lenguaje en muchas GPUs, corrigiendo cómo se guarda y restaura el progreso del entrenamiento.
+- **alta** · [google/libphonenumber](google_libphonenumber.md) — Google actualizó su librería gratuita para validar y formatear números de teléfono de muchos países.
+- **alta** · [google-gemini/cookbook](google-gemini_cookbook.md) — El repositorio de ejemplos de Google Gemini actualizó sus códigos para dejar de usar modelos antiguos y pasar a usar el modelo gemini-3.8-flash y otros modelos actuales.
