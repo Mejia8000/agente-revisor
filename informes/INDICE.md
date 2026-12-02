@@ -5,6 +5,8 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 
 ## Utilidad alta
 
+- [google/adk-python](2026-12-02/google_adk-python.md) (2026-12-02) — Google ADK es una herramienta gratuita de código abierto en Python para crear, evaluar y desplegar agentes de inteligencia artificial con conectores a APIs.
+- [google-gemini/cookbook](2026-12-02/google-gemini_cookbook.md) (2026-12-02) — Este repositorio contiene ejemplos y guías para usar la API de Gemini con código listo para reutilizar.
 - [google/langextract](2026-12-01/google_langextract.md) (2026-12-01) — Esta librería de Python extrae datos organizados de textos comunes usando inteligencia artificial y corrige un error donde varias copias compartían la misma configuración por defecto.
 - [google-gemini/cookbook](2026-11-30/google-gemini_cookbook.md) (2026-11-30) — El repositorio oficial de ejemplos de la API de Gemini se actualizó para dejar de usar modelos antiguos, agregar modelos nuevos y ajustar varios notebooks a la versión de prueba v1beta de la API.
 - [NVIDIA/SkillSpector](2026-11-29/NVIDIA_SkillSpector.md) (2026-11-29) — SkillSpector es un escáner de seguridad que revisa habilidades de agentes de IA antes de instalarlas para detectar vulnerabilidades y riesgos.
@@ -18,6 +20,13 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 
 ## Utilidad media
 
+- [google-gemini/gemini-cli](2026-12-02/google-gemini_gemini-cli.md) (2026-12-02) — Gemini CLI mejora el control de cancelaciones y tiempos de espera en búsquedas web, permite cerrar sesiones en su protocolo de agentes y amplía la compatibilidad con nombres de variables de Google Cloud.
+- [google/guava](2026-12-02/google_guava.md) (2026-12-02) — Guava actualizó su código para Android y sus herramientas de prueba automática en GitHub.
+- [google/comprehensive-rust](2026-12-02/google_comprehensive-rust.md) (2026-12-02) — Google mantiene un curso público de Rust para su equipo de Android, con ejemplos y ejercicios que se actualizan seguido.
+- [NVIDIA/SkillSpector](2026-12-02/NVIDIA_SkillSpector.md) (2026-12-02) — SkillSpector es un escáner de seguridad de NVIDIA que revisa habilidades de agentes de IA antes de instalarlas.
+- [google/skills](2026-12-02/google_skills.md) (2026-12-02) — Google actualizó tres guías de uso ("skills") para sus servicios en la nube y teléfonos Pixel, cambiando nombres de seguridad, quitando una forma de instalar y agregando pruebas en teléfonos remotos.
+- [google/elephant-goldfish-model](2026-12-02/google_elephant-goldfish-model.md) (2026-12-02) — Es un complemento de código abierto para diseñar y revisar software usando agentes de inteligencia artificial.
+- [google/fonts](2026-12-02/google_fonts.md) (2026-12-02) — El repositorio google/fonts cambió las direcciones de origen y los metadatos de muchas fuentes gratuitas para que apunten a copias bajo la organización googlefonts en GitHub.
 - [google/skills](2026-12-01/google_skills.md) (2026-12-01) — El repositorio de Google agregó guías para actualizar anuncios web y para revisar redes privadas y enrutadores en Google Cloud.
 - [google/adk-python](2026-12-01/google_adk-python.md) (2026-12-01) — El repositorio google/adk-python actualizó la organización interna de sus clases de Python para agentes de IA sin cambiar su función principal.
 - [NVIDIA/auto-ontology](2026-12-01/NVIDIA_auto-ontology.md) (2026-12-01) — NVIDIA/auto-ontology es un framework Python que agrega capas de razonamiento semántico sobre bases de datos para mejorar consultas y explicabilidad con IA.
@@ -69,6 +78,11 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 
 ## Utilidad baja
 
+- [google/googletest](2026-12-02/google_googletest.md) (2026-12-02) — GoogleTest es una herramienta de pruebas para C++ que ahora tiene mejor soporte para el sistema VxWorks.
+- [NVIDIA/NemoClaw](2026-12-02/NVIDIA_NemoClaw.md) (2026-12-02) — NVIDIA actualizó NemoClaw para parchar una biblioteca (cross-spawn), mejorar la seguridad de auditoría de paquetes y no afirmar que un entorno de agente se creó sin comprobarlo.
+- [google/filament](2026-12-02/google_filament.md) (2026-12-02) — Filament es un motor de renderizado 3D en tiempo real de Google que ahora gestiona mejor la memoria de pipelines en Vulkan y organiza los shaders de forma más eficiente.
+- [google-deepmind/mujoco](2026-12-02/google-deepmind_mujoco.md) (2026-12-02) — MuJoCo 4.1.1 es un simulador de física de Google DeepMind con mejoras de rendimiento, tendones tipo carrete y sensores de colisión para sitios.
+- [NVIDIA/Megatron-LM](2026-12-02/NVIDIA_Megatron-LM.md) (2026-12-02) — NVIDIA actualizó Megatron-LM a la versión 0.22.0 con mejoras en entrenamiento distribuido de modelos grandes, soporte para cuDNN en atención y cambios en la gestión de memoria y gradientes.
 - [google/elephant-goldfish-model](2026-12-01/google_elephant-goldfish-model.md) (2026-12-01) — Google actualizó su plugin de código abierto para revisar software con agentes, añadiendo controles de acuerdos de contribuyente y afirmación humana en las solicitudes de extracción.
 - [google/filament](2026-12-01/google_filament.md) (2026-12-01) — Google simplificó la validación de claves de materiales en Filament, su motor de gráficos 3D en tiempo real.
 - [google-deepmind/mujoco](2026-12-01/google-deepmind_mujoco.md) (2026-12-01) — MuJoCo es un simulador de física para objetos con articulaciones y contacto entre ellos, y esta versión agrega una caché de pesos de contacto y cambios en cómo se crea el contexto de renderizado Filament.

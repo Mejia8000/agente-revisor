@@ -1,0 +1,14 @@
+- **media** · [google-gemini/gemini-cli](google-gemini_gemini-cli.md) — Gemini CLI mejora el control de cancelaciones y tiempos de espera en búsquedas web, permite cerrar sesiones en su protocolo de agentes y amplía la compatibilidad con nombres de variables de Google Cloud.
+- **media** · [google/guava](google_guava.md) — Guava actualizó su código para Android y sus herramientas de prueba automática en GitHub.
+- **baja** · [google/googletest](google_googletest.md) — GoogleTest es una herramienta de pruebas para C++ que ahora tiene mejor soporte para el sistema VxWorks.
+- **media** · [google/comprehensive-rust](google_comprehensive-rust.md) — Google mantiene un curso público de Rust para su equipo de Android, con ejemplos y ejercicios que se actualizan seguido.
+- **media** · [NVIDIA/SkillSpector](NVIDIA_SkillSpector.md) — SkillSpector es un escáner de seguridad de NVIDIA que revisa habilidades de agentes de IA antes de instalarlas.
+- **media** · [google/skills](google_skills.md) — Google actualizó tres guías de uso ("skills") para sus servicios en la nube y teléfonos Pixel, cambiando nombres de seguridad, quitando una forma de instalar y agregando pruebas en teléfonos remotos.
+- **media** · [google/elephant-goldfish-model](google_elephant-goldfish-model.md) — Es un complemento de código abierto para diseñar y revisar software usando agentes de inteligencia artificial.
+- **baja** · [NVIDIA/NemoClaw](NVIDIA_NemoClaw.md) — NVIDIA actualizó NemoClaw para parchar una biblioteca (cross-spawn), mejorar la seguridad de auditoría de paquetes y no afirmar que un entorno de agente se creó sin comprobarlo.
+- **alta** · [google/adk-python](google_adk-python.md) — Google ADK es una herramienta gratuita de código abierto en Python para crear, evaluar y desplegar agentes de inteligencia artificial con conectores a APIs.
+- **media** · [google/fonts](google_fonts.md) — El repositorio google/fonts cambió las direcciones de origen y los metadatos de muchas fuentes gratuitas para que apunten a copias bajo la organización googlefonts en GitHub.
+- **baja** · [google/filament](google_filament.md) — Filament es un motor de renderizado 3D en tiempo real de Google que ahora gestiona mejor la memoria de pipelines en Vulkan y organiza los shaders de forma más eficiente.
+- **baja** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — MuJoCo 4.1.1 es un simulador de física de Google DeepMind con mejoras de rendimiento, tendones tipo carrete y sensores de colisión para sitios.
+- **baja** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — NVIDIA actualizó Megatron-LM a la versión 0.22.0 con mejoras en entrenamiento distribuido de modelos grandes, soporte para cuDNN en atención y cambios en la gestión de memoria y gradientes.
+- **alta** · [google-gemini/cookbook](google-gemini_cookbook.md) — Este repositorio contiene ejemplos y guías para usar la API de Gemini con código listo para reutilizar.
