@@ -1,30 +1,39 @@
 # google/styleguide
 
-_Se revisaron los cambios: 1 commits, 3 archivos._
+_Se revisaron los cambios: 1 commits, 1 archivos._
 
-EN UNA LÍNEA: Google actualizó sus guías públicas de estilo para C#, Java y Rust, cambiando principalmente enlaces internos y reglas de comentarios y código inseguro.
-UTILIDAD: media
+EN UNA LÍNEA: Google actualizó su guía de estilo de Python para recomendar el uso de la nueva sintaxis `type` al crear alias de tipos en el código.
+
+UTILIDAD: Baja
 
 ## Qué es
-Hechos: Es un repositorio público de Google con guías de estilo para proyectos de código abierto. Tiene 39,901 estrellas. El último cambio fue una exportación automática de guías internas. Se modificaron los archivos de estilo para C#, Java y Rust.
-Sin confirmar: Ninguna.
+Es el repositorio de Google que contiene las guías y reglas oficiales de estilo de código para sus proyectos de código abierto.
 
 ## Qué cambió
-Hechos:
-- csharpguide.md: Los enlaces a la guía de Java y C++ ahora apuntan a archivos dentro del mismo repositorio en lugar de páginas web externas. Se ajustaron saltos de línea en el texto.
-- javaguide.md: Para comentarios Javadoc nuevos se prefiere Markdown Javadoc, aunque el tradicional sigue siendo aceptable. No se deben mezclar ambos estilos en un mismo archivo; al editar uno existente, usar el estilo que ya tiene.
-- rustguide.md: Para código inseguro (unsafe), ahora se pide escribir un comentario de documento `# Safety` que explique cómo usar la abstracción de forma segura, y un comentario `SAFETY:` sobre bloques e implementaciones inseguras que explique por qué el código es correcto. Se eliminó una sección que permitía excepciones para usar `panic::catch_unwind` como defensa en profundidad.
-Sin confirmar: Que estos cambios hacen las guías más claras o consistentes. Que "exportación automática de guías internas" significa que Google copió reglas que usaba dentro de la empresa.
+En la guía de estilo de Python (`pyguide.md`):
+* Se actualizó la regla para declarar alias de tipos (darle un nombre simplificado a tipos de datos complejos).
+* Ahora se recomienda usar la palabra clave moderna `type` (por ejemplo, `type _Nombre = ...`) para código nuevo, en lugar de importar y usar `typing.TypeAlias`.
+* Se explica que la nueva sintaxis no necesita importar módulos adicionales, permite parámetros de tipos directamente (como `type Matriz[T] = ...`) y se evalúa bajo demanda.
+* Se añade una nota: si quieres usar un alias creado con `type` dentro de una comprobación con `isinstance()`, debes usar su propiedad `.__value__`.
 
 ## Cosas útiles
-Hechos: El repositorio contiene guías de estilo escritas que se pueden leer gratis. Hay ejemplos de código en los archivos, como un ejemplo de Javadoc en Markdown para Java y reglas para escribir código inseguro en Rust. No se mencionan modelos de IA, APIs ni herramientas ejecutables en los cambios mostrados.
-Sin confirmar: Ninguna.
+* **Ejemplos de código reutilizables:**
+  Nueva sintaxis recomendada para definir tipos:
+  ```python
+  type _LossAndGradient = tuple[tf.Tensor, tf.Tensor]
+  type ComplexMap[K] = Mapping[K, _LossAndGradient]
+  ```
+  Forma para acortar nombres largos de otros módulos:
+  ```python
+  type _ShortName = otro_modulo.NombreMuyLargo
+  ```
 
 ## Avisos
-Hechos: Son documentos de reglas de escritura de código, no software para instalar. No se menciona costo ni licencia en el material mostrado. Los cambios mostrados son solo fragmentos de archivos largos; no se muestra el contenido completo.
-Sin confirmar: Que seguir estas guías es obligatorio para usar el repositorio.
+* **Requisitos:** La sintaxis de declaración con la sentencia `type` solo funciona en versiones modernas de Python (Python 3.12 en adelante, *sin confirmar en el texto del commit, pero requerido por el lenguaje Python*).
+* **Riesgos y límites:**
+  * Si usas `isinstance(objeto, MiTipo)` con estos nuevos alias, fallará a menos que uses `isinstance(objeto, MiTipo.__value__)`.
+  * La guía prohíbe explícitamente definir alias con asignaciones simples como `MiTipo = tuple[...]` porque confunde a los analizadores de código.
+  * No se permite usar estos alias para esquivar las reglas de importación de Google.
 
 ## ¿Sirve para sus proyectos?
-No. Sus proyectos son personales con IA gratis, apps web y automatizaciones. Este repositorio solo ofrece reglas de estilo para escribir código (C#, Java, Rust), no conectores a APIs, modelos de IA ni herramientas de automatización. Puede servir como referencia si escribe código en esos lenguajes y quiere que se vea ordenado, pero no aporta funcionalidad directa para IA o apps web.
-
-_(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_
+No. Es solo un documento con normas y sugerencias para escribir código limpio en Python. No contiene modelos de inteligencia artificial, conectores de APIs, librerías descargables ni código ejecutable para aplicaciones web o automatizaciones.

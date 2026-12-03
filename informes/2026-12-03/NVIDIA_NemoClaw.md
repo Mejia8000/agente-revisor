@@ -1,57 +1,57 @@
 # NVIDIA/NemoClaw
 
-_Se revisaron los cambios: 4 commits, 45 archivos._
+_Se revisaron los cambios: 4 commits, 76 archivos._
 
-EN UNA LÍNEA: NVIDIA actualizó NemoClaw para usar la librería ws 8.23.0, agregar verificaciones de copias de seguridad y aceptar riesgos temporales del paquete tar.
-UTILIDAD: media
+EN UNA LÍNEA: NVIDIA actualizó NemoClaw para validar archivos tar antes de abrirlos y agregó documentación para configurar enrutamiento Switchyard en Hermes.
+UTILIDAD: baja
 
 ## Qué es
 Hechos:
-- NemoClaw es un repositorio de NVIDIA con 23,142 estrellas.
-- Su descripción dice que permite ejecutar agentes como Hermes, LangChain Deep Agents y OpenClaw de forma más segura dentro de NVIDIA OpenShell con inferencia gestionada.
-- Incluye archivos Dockerfile, configuración de dependencias de Node.js y pruebas de seguridad.
+- NemoClaw es un repositorio con 23 145 estrellas.
+- Su descripción dice que sirve para ejecutar agentes como Hermes, LangChain Deep Agents y OpenClaw de forma más segura dentro de NVIDIA OpenShell, con inferencia administrada.
+- Contiene scripts, archivos Docker, flujos de integración continua y documentación.
 
 Suposiciones (sin confirmar):
-- Que es gratuito para uso personal.
-- Que se puede usar sin hardware de NVIDIA.
+- Que es un producto oficial de NVIDIA.
+- Que los agentes mencionados son gratuitos.
 
 ## Qué cambió
 Hechos:
-- Se actualizó la librería `ws` de las versiones 8.21.3 y 8.22.0 a la 8.23.0 en varios archivos de dependencias y Dockerfile.
-- Se agregaron scripts nuevos en `scripts/lib/openclaw-backup/` para validar copias de seguridad antes de restaurar archivos.
-- Se agregó WhatsApp a la lista de complementos revisados de OpenClaw, junto con Discord, Google Chat y Slack.
-- Se aceptaron temporalmente riesgos de seguridad del paquete `tar` (varias alertas GHSA de gravedad alta) hasta el 4 de diciembre de 2026, con controles compensatorios.
-- Se actualizaron los resúmenes de imágenes de contenedor para el agente Pi en linux/amd64 y linux/arm64.
-- Se agregaron pruebas automáticas para el reemplazo de WebSocket y la remediación de dependencias.
+- Se agregaron scripts para revisar archivos tar y otros archivos comprimidos antes de que programas como node-tar los lean (por ejemplo: `managed-archive.mts`, `validate-managed-archive.py`, `managed-worker-archive.mts`, `patch-npm-archive-ingress.mts`).
+- Se agregó un script para verificar imágenes Docker administradas (`verify-managed-archive-image.mts`).
+- Se modificaron varios Dockerfiles para incluir esas revisiones de seguridad.
+- Se agregó documentación paso a paso para configurar "Switchyard" en Hermes (`docs/inference/set-up-switchyard.mdx`).
+- Se agregó un archivo Python para Hermes que conserva configuraciones HTTP revisadas durante instalaciones de mensajería (`agents/hermes/messaging-constraints.py`).
+- Se actualizaron flujos de GitHub Actions para ejecutar las nuevas validaciones.
+- El código de validación establece límites como: hasta 64 GiB de entrada, 100 000 entradas, rutas de hasta 4 KiB, 64 componentes de ruta, 40 saltos de enlaces, 120 segundos de CPU y 512 MiB de memoria en Linux.
 
 Suposiciones (sin confirmar):
-- Que la versión 8.23.0 de `ws` corrige un problema de seguridad específico.
-- Que los cambios no rompen proyectos existentes.
+- Que estos cambios corrigen vulnerabilidades de seguridad específicas.
+- Que la documentación de Switchyard está lista para uso general.
 
 ## Cosas útiles
-Hechos:
-- Código para validar y restaurar copias de seguridad en `scripts/lib/openclaw-backup/`.
-- Pruebas reutilizables en la carpeta `test/`.
-- Archivos de configuración con versiones fijadas de dependencias (package.json y package-lock.json).
-- Encabezados de licencia Apache-2.0 en los archivos nuevos.
+- Código de ejemplo para validar archivos tar antes de extraerlos (`validate-managed-archive.py`, `managed-archive.mts`).
+- Ejemplos de cómo agregar validaciones en Dockerfiles y en flujos de CI.
+- Guía escrita para configurar Switchyard en Hermes.
+- Pruebas automatizadas para archivos de respaldo y archivos de worker.
+- Los archivos nuevos tienen encabezado de licencia Apache-2.0.
 
 Suposiciones (sin confirmar):
-- Que todo el repositorio está bajo licencia Apache-2.0.
-- Que las APIs de NVIDIA OpenShell son gratuitas.
+- Que ese código se puede copiar y usar libremente en otros proyectos.
 
 ## Avisos
 Hechos:
-- Se aceptan riesgos temporales de seguridad para el paquete `tar` hasta el 4 de diciembre de 2026.
-- Algunos componentes requieren Node.js versión 24.16.0 a 25 (excluida) o 26.1.0 en adelante.
-- El repositorio está enfocado en NVIDIA OpenShell, no es una librería general independiente.
-- Hay muchos cambios en archivos de configuración de seguridad y auditoría.
+- El material menciona requisitos como Docker, Node.js, Python 3 y sistemas Linux (amd64 o arm64).
+- La documentación de Switchyard advierte que la ruta adaptativa completa está pendiente de calificación en un issue de GitHub (#13866).
+- La documentación menciona que configurar Switchyard puede generar solicitudes facturables a proveedores de IA.
+- Los límites de validación pueden rechazar archivos si superan los tamaños o cantidades permitidos.
+- El repositorio está enfocado en NVIDIA OpenShell y agentes específicos, no es una herramienta de propósito general.
 
 Suposiciones (sin confirmar):
-- Que los riesgos del paquete `tar` no afectan a proyectos personales que no usen NemoClaw directamente.
-- Que no hay costos ocultos en NVIDIA OpenShell.
+- Que usar ciertos proveedores de IA a través de Switchyard tiene costo real para el usuario.
+- Que la licencia Apache-2.0 aplica a todo el repositorio.
 
 ## ¿Sirve para sus proyectos?
-No.
-Por qué: Está diseñado para NVIDIA OpenShell y la ejecución segura de agentes con inferencia gestionada, no es una herramienta sencilla para conectores a APIs, modelos propios o automatizaciones web genéricas. Además, acepta riesgos de seguridad temporales del paquete `tar` y requiere versiones específicas de Node.js. Si sus proyectos no usan NVIDIA OpenShell ni OpenClaw, su utilidad es limitada.
+No. Los proyectos personales con IA gratis, conectores a APIs, apps web y automatizaciones no parecen ser el objetivo de este repositorio. Está diseñado para NVIDIA OpenShell y agentes como Hermes, LangChain Deep Agents y OpenClaw. El código de validación de archivos puede servir como referencia, pero no es una herramienta lista para usar en apps web o automatizaciones genéricas.
 
 _(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_
