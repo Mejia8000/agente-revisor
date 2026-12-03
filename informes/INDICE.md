@@ -5,6 +5,9 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 
 ## Utilidad alta
 
+- [NVIDIA/SkillSpector](2026-12-03/NVIDIA_SkillSpector.md) (2026-12-03) — SkillSpector es un escáner de seguridad de NVIDIA que revisa habilidades de agentes de IA (como MCP, Claude Code y Codex) en busca de riesgos antes de instalarlas, y esta versión actualiza sus modelos de IA predeterminados y refuerza la detección de archivos y rutas peligrosas.
+- [google/adk-python](2026-12-03/google_adk-python.md) (2026-12-03) — Google lanzó actualizaciones de su herramienta gratuita de Python para crear y evaluar agentes de IA, con mejoras en la verificación de respuestas y en los clasificadores de decisiones.
+- [google-deepmind/mujoco](2026-12-03/google-deepmind_mujoco.md) (2026-12-03) — MuJoCo es un simulador de física que se actualizó con mejoras en colisiones de objetos flexibles, cámaras USD, modo sueño y su visor web.
 - [google/adk-python](2026-12-02/google_adk-python.md) (2026-12-02) — Google ADK es una herramienta gratuita de código abierto en Python para crear, evaluar y desplegar agentes de inteligencia artificial con conectores a APIs.
 - [google-gemini/cookbook](2026-12-02/google-gemini_cookbook.md) (2026-12-02) — Este repositorio contiene ejemplos y guías para usar la API de Gemini con código listo para reutilizar.
 - [google/libphonenumber](2026-12-02/google_libphonenumber.md) (2026-12-02) — Google actualizó su librería gratuita para validar y formatear números de teléfono de muchos países.
@@ -22,6 +25,13 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 
 ## Utilidad media
 
+- [google/guava](2026-12-03/google_guava.md) (2026-12-03) — Google actualizó su librería Guava para Java, cambiando cómo revisa la compatibilidad con versiones antiguas de Java y Android.
+- [google/styleguide](2026-12-03/google_styleguide.md) (2026-12-03) — Google actualizó sus guías públicas de estilo para C#, Java y Rust, cambiando principalmente enlaces internos y reglas de comentarios y código inseguro.
+- [google/comprehensive-rust](2026-12-03/google_comprehensive-rust.md) (2026-12-03) — El repositorio google/comprehensive-rust es un curso gratuito de Rust usado por el equipo de Android de Google para enseñar el lenguaje rápidamente.
+- [google/skills](2026-12-03/google_skills.md) (2026-12-03) — El repositorio google/skills contiene guías y plantillas para configurar y optimizar servicios de Google Cloud como BigQuery, máquinas virtuales y Kubernetes (GKE), con énfasis en automatización y control de costos.
+- [google/elephant-goldfish-model](2026-12-03/google_elephant-goldfish-model.md) (2026-12-03) — El repositorio google/elephant-goldfish-model es un complemento de código abierto para diseñar y revisar software con agentes, y sus cambios recientes unifican pruebas de herramientas externas y evitan dejar archivos incompletos si falla una instalación.
+- [NVIDIA/NemoClaw](2026-12-03/NVIDIA_NemoClaw.md) (2026-12-03) — NVIDIA actualizó NemoClaw para usar la librería ws 8.23.0, agregar verificaciones de copias de seguridad y aceptar riesgos temporales del paquete tar.
+- [google/fonts](2026-12-03/google_fonts.md) (2026-12-03) — El repositorio de Google Fonts cambió nombres de archivos de fuentes y actualizó muchos archivos tipográficos.
 - [google-gemini/gemini-cli](2026-12-02/google-gemini_gemini-cli.md) (2026-12-02) — Gemini CLI mejora el control de cancelaciones y tiempos de espera en búsquedas web, permite cerrar sesiones en su protocolo de agentes y amplía la compatibilidad con nombres de variables de Google Cloud.
 - [google/guava](2026-12-02/google_guava.md) (2026-12-02) — Guava actualizó su código para Android y sus herramientas de prueba automática en GitHub.
 - [google/comprehensive-rust](2026-12-02/google_comprehensive-rust.md) (2026-12-02) — Google mantiene un curso público de Rust para su equipo de Android, con ejemplos y ejercicios que se actualizan seguido.
@@ -87,6 +97,9 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 
 ## Utilidad baja
 
+- [google/filament](2026-12-03/google_filament.md) (2026-12-03) — Google actualizó Filament, su motor de renderizado 3D, con cambios en el backend Vulkan y nuevas pruebas de concurrencia.
+- [NVIDIA/auto-ontology](2026-12-03/NVIDIA_auto-ontology.md) (2026-12-03) — Auto Ontology es un framework de NVIDIA para crear capas semánticas basadas en grafos sobre datos, con muchas actualizaciones en banderas de características, consultas SQL y citas de respuestas.
+- [NVIDIA/Megatron-LM](2026-12-03/NVIDIA_Megatron-LM.md) (2026-12-03) — El repositorio NVIDIA/Megatron-LM recibió 33 commits con cambios en entrenamiento distribuido de modelos transformer, flujos de CI/CD, documentación y nuevas herramientas de recopilación de parámetros e inferencia.
 - [google/googletest](2026-12-02/google_googletest.md) (2026-12-02) — GoogleTest es una herramienta de pruebas para C++ que ahora tiene mejor soporte para el sistema VxWorks.
 - [NVIDIA/NemoClaw](2026-12-02/NVIDIA_NemoClaw.md) (2026-12-02) — NVIDIA actualizó NemoClaw para parchar una biblioteca (cross-spawn), mejorar la seguridad de auditoría de paquetes y no afirmar que un entorno de agente se creó sin comprobarlo.
 - [google/filament](2026-12-02/google_filament.md) (2026-12-02) — Filament es un motor de renderizado 3D en tiempo real de Google que ahora gestiona mejor la memoria de pipelines en Vulkan y organiza los shaders de forma más eficiente.
