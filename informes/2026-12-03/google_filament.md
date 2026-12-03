@@ -1,40 +1,39 @@
 # google/filament
 
-_Se revisaron los cambios: 3 commits, 17 archivos._
+_Se revisaron los cambios: 1 commits, 5 archivos._
 
-EN UNA LÍNEA: Google actualizó Filament, su motor de renderizado 3D, con cambios en el backend Vulkan y nuevas pruebas de concurrencia.
+EN UNA LÍNEA: Google actualizó su motor de renderizado 3D Filament para que revise que los materiales usen correctamente los espacios de textura y memoria.
 UTILIDAD: baja
-
 ## Qué es
-Filament es un motor de renderizado en tiempo real basado en reglas físicas (PBR). Funciona en Android, iOS, Windows, Linux, macOS, WebGPU y WebGL2. El repositorio google/filament tiene 20 832 estrellas.
+Filament es un motor de renderizado en tiempo real. Dibuja gráficos 3D con iluminación realista. Funciona en Android, iOS, Windows, Linux, macOS, WebGPU y WebGL2. El repositorio tiene más de 20 mil estrellas en GitHub.
 
 ## Qué cambió
 Hechos (lo que muestra el material):
-- Se agregó seguimiento de uso de buffers en Vulkan para saber cuándo la GPU aún está leyendo un buffer y evitar sobrescribir datos.
-- Se cambió la forma de subir datos a buffers de Vulkan: a veces se copia directo a memoria y otras veces se usa un buffer intermedio (staging) con barreras de sincronización.
-- Se modificó el caché de conjuntos de descriptores (descriptor sets) de Vulkan para recordar qué está vinculado en cada command buffer y evitar enlaces innecesarios.
-- Se agregó detección de cambio de command buffer en el caché de pipelines de Vulkan.
-- Se agregó un archivo nuevo de pruebas para el bypass de buffer de staging en Vulkan y se hicieron pruebas más estables para ThreadMap (hilos concurrentes).
-- Se hizo un cambio pequeño en PostProcessManager para el orden de uso de materiales en depuración.
-- Los tres commits mencionados son: vinculación de material por capa en array blit, corrección de pruebas inestables de ThreadMap, y seguimiento de uso de buffers para bypass de staging en Vulkan.
+- Se agregó validación en el código que lee materiales (MaterialDefinition.cpp): ahora rechaza materiales si el bloque de interfaz de sampler (SIB) no existe o si sus enlaces (bindings) no coinciden con el diseño del conjunto de descriptores.
+- Se agregaron funciones para validar tipos y formatos de sampler (MaterialParser.cpp): revisa que el tipo sea válido (2D, cubemap, 3D, externo, etc.), que el formato sea válido (entero, sin signo, flotante, sombra) y que tipo y formato combinen correctamente.
+- Se agregaron controles de límites en DescriptorSet.cpp: al asignar un buffer o un sampler, el programa verifica que el número de enlace no se pase del tamaño permitido.
+- Se agregaron pruebas automáticas que intentan cargar materiales con enlaces inválidos, nombres vacíos, demasiados campos o tipos incorrectos, y verifican que el motor los rechace.
 
 Suposiciones (sin confirmar):
-- Estos cambios mejoran el rendimiento en Vulkan.
-- Las pruebas nuevas detectan errores que ocurrían en dispositivos reales.
+- Estos cambios evitan que el programa se cierre o falle al leer materiales mal hechos.
+- El impacto en la velocidad del motor es muy pequeño.
 
 ## Cosas útiles
-- Código de ejemplo en C++ para pruebas de renderizado Vulkan (archivo test_VulkanStagingBufferBypass.cpp).
-- Ejemplos de cómo crear triángulos, texturas, render targets, programas y descriptor sets en Vulkan dentro del repositorio.
-- No se ven modelos de IA, APIs de IA ni herramientas gratis de IA en este material.
+(modelos, APIs o herramientas gratis, ejemplos de código que se puedan reutilizar)
+- Código de ejemplo en C++ para validar enlaces de texturas y materiales antes de usarlos.
+- Pruebas listas para copiar (usando Google Test) que detectan materiales con enlaces duplicados o fuera de rango.
+- Motor de renderizado multiplataforma con código abierto en GitHub (se puede descargar y usar, según lo visible en el repositorio).
 
 ## Avisos
-- Requisitos: se necesita conocimiento de C++ y Vulkan; es un motor de gráficos 3D, no una librería de IA.
-- Licencia: el archivo de prueba nuevo muestra encabezado de Licencia Apache 2.0; la licencia completa del repositorio no está en el material (sin confirmar).
-- Costos: no se mencionan costos en el material.
-- Límites: está enfocado en renderizado 3D nativo; no es un conector a APIs de IA ni sirve directamente para automatizaciones web.
-- Riesgos: cambios en el backend Vulkan pueden afectar estabilidad si se integran sin probar (sin confirmar).
+(requisitos, licencia, costos, límites, riesgos)
+- Requisitos: se necesita saber programar en C++ y tener conocimientos de gráficos 3D para integrarlo (esto se infiere por ser un motor de renderizado, no está escrito explícitamente en el cambio).
+- Licencia: no se menciona la licencia en este material (sin confirmar si es gratis sin restricciones).
+- Costos: no se mencionan costos en este material.
+- Límites: este cambio solo agrega validaciones; no agrega nuevas funciones de renderizado para el usuario final.
+- Riesgos: al ser solo un commit de un proyecto grande, no se sabe si todos los tests pasan en todas las plataformas (sin confirmar).
 
 ## ¿Sirve para sus proyectos?
-No. Sus proyectos son de IA gratis, conectores a APIs, modelos propios, apps web y automatizaciones. Filament es un motor de renderizado 3D para aplicaciones nativas y gráficos avanzados; no tiene relación con IA ni con automatizaciones web según el material.
+(sus proyectos: proyectos personales con IA gratis (conectores a APIs, modelos propios), apps web y automatizaciones). Di sí o no y por qué.
+No. Sus proyectos se centran en IA gratis, conectores a APIs, modelos propios, apps web y automatizaciones. Filament es un motor de gráficos 3D, no una herramienta para inteligencia artificial ni para conectar APIs. Aunque soporta Web y WebGPU, no está diseñado para crear conectores, automatizaciones ni ejecutar modelos de IA.
 
 _(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_

@@ -1,60 +1,61 @@
 # NVIDIA/auto-ontology
 
-_Se revisaron los cambios: 19 commits, 300 archivos._
+_Se revisaron los cambios: 3 commits, 10 archivos._
 
-EN UNA LÍNEA: Auto Ontology es un framework de NVIDIA para crear capas semánticas basadas en grafos sobre datos, con muchas actualizaciones en banderas de características, consultas SQL y citas de respuestas.
+EN UNA LÍNEA: El proyecto NVIDIA/auto-ontology pasó de la versión 1.3.0 a la 1.4.0 con actualizaciones en su programa, su página web y sus archivos de instalación.
 
-UTILIDAD: baja
+UTILIDAD: media
 
 ## Qué es
 Hechos:
-- Es un framework Python para construir capas de razonamiento semántico basadas en grafos sobre datos.
-- Permite generación determinística de consultas, mejor recuperación de contexto y IA más explicable para flujos de trabajo con LLM y agentes.
-- Tiene 18 985 estrellas en el repositorio.
-- El código usa PostgreSQL, SQLAlchemy, psycopg y modelos de lenguaje (LLM).
-- Los archivos nuevos llevan licencia Apache-2.0.
-Suposiciones:
-- Que el framework está listo para usar en producción tras estos cambios: sin confirmar.
-- Que todas las funciones descritas en la documentación funcionan juntas sin errores: sin confirmar.
+- Es un conjunto de herramientas escrito en Python creado por NVIDIA.
+- Sirve para crear capas de razonamiento basadas en grafos sobre datos.
+- Permite generar consultas de forma fija y predecible.
+- Mejora cómo se recupera el contexto para la inteligencia artificial.
+- Hace más explicable el funcionamiento de los modelos de lenguaje y los agentes automáticos.
+- El repositorio tiene 19 040 estrellas.
+- La versión más reciente es la 1.4.0.
+
+Suposiciones: Ninguna confirmada en el material.
 
 ## Qué cambió
 Hechos:
-- Se añadió un registro de banderas de características (feature_flags.json) con 18 banderas y sus valores por defecto.
-- Se añadió feature_flags.py para leer banderas desde Postgres, variables de entorno o el registro.
-- Se eliminó ingestion_service/config.py; ahora las banderas se leen desde infra/feature_flags.py.
-- Se cambiaron nombres de configuración: por ejemplo, PREVENT_SEMANTIC_FK_DB_QUERIES ya no se lee y fue reemplazado por SEMANTIC_FK_VALIDATION_ENABLED (con significado opuesto).
-- Se añadieron migraciones de base de datos para columnas is_not_useful en catalog_column y created en catalog_schema.
-- Se añadió el módulo retrieval/evidence para manejar referencias y citas de evidencia.
-- Se añadió requirements.py para retener consultas que no muestran lo que la pregunta pide.
-- Se modificó compile.py para que etapas de compilación dependan de banderas (familias de términos, atributos SQL, tablas puente, descripciones, etc.).
-- Se modificó el frontend: ahora hay una página "Management" con todas las banderas, en lugar de páginas separadas para Agent Settings, PII Settings y Semantic Compilation.
-- Se añadió un script para generar el registro de banderas del frontend desde el registro de Python.
+- Se subió la versión de 1.3.0 a 1.4.0 en la API, el programa principal, el servidor MCP, el frente visual y los archivos de instalación Helm.
+- Se actualizó una herramienta llamada conversor Ossie a una versión nueva de apache/ossie-converters.
+- Se actualizaron otros programas necesarios para el programa principal, el servidor MCP y el frente visual por un componente llamado nSpect.
+- En el frente visual se actualizaron librerías como cross-spawn (de la versión 7.0.6 a la 7.1.2) y effect (de la 3.20.0 a la 3.22.6).
+- En el programa principal se actualizaron librerías de Python como databricks-sql-connector (de 4.4.0 a 4.10.0), thrift (de 0.24.0 a 0.25.0) y mcp (de 1.29.0 a 1.30.0).
+- Las imágenes listas para usar ahora llevan la versión 1.4.0.
+
 Suposiciones:
-- Que los cambios no rompen instalaciones existentes que usaban los nombres antiguos de configuración: sin confirmar.
-- Que el frontend generado está sincronizado con el registro de Python: sin confirmar.
+- Que nSpect es parte de este proyecto o está relacionado con él (sin confirmar).
+- Que estas actualizaciones corrigen problemas o añaden mejoras (sin confirmar).
 
 ## Cosas útiles
 Hechos:
-- Código Python reutilizable para conectores a bases de datos, generación de SQL y gestión de ontologías.
-- Ejemplos de pruebas (tests) que muestran cómo usar las funciones.
-- Banderas de características para encender o apagar funciones sin cambiar código.
-- API de configuración para cambiar banderas desde el frontend.
-- Ejemplos de código para citas de evidencia y respuestas basadas en turnos de conversación.
+- Hay una API pública HTTP que sigue el estándar OpenAPI 3.1.0.
+- Hay un servidor MCP para conectar la capa semántica con agentes automáticos.
+- Hay archivos de instalación para poner en marcha el programa, un trabajador de carga de datos, el frente visual, una base de datos Postgres con pgvector y una herramienta llamada pgAdmin.
+- El código está disponible para copiar y reutilizar.
+
 Suposiciones:
-- Que estos ejemplos se pueden copiar directamente a otros proyectos sin adaptarlos mucho: sin confirmar.
+- Que se puede usar sin pagar (sin confirmar).
+- Que los ejemplos de código sirven para otros proyectos sin cambios (sin confirmar).
 
 ## Avisos
 Hechos:
-- Requiere PostgreSQL (se menciona psycopg, catálogos, esquemas, etc.).
-- Requiere modelos de lenguaje y posiblemente endpoints de inferencia (por ejemplo, NVIDIA NIM).
-- Algunas funciones dependen de servicios externos como KumoRFM para predicciones.
-- Licencia Apache-2.0.
-- Cambios importantes: nombres de configuración cambiaron y algunas variables de entorno antiguas ya no se leen.
+- Se necesita Python versión 3.12 o superior, pero menor a 3.14.
+- Se necesita Node.js y el programa pnpm para el frente visual.
+- Se necesita una base de datos Postgres con el complemento pgvector.
+- Algunas librerías se descargan directamente desde GitHub, no desde una tienda oficial de paquetes.
+- El material no menciona el tipo de licencia ni los costos.
+
 Suposiciones:
-- Que no hay costos ocultos más allá de la infraestructura (base de datos, modelos LLM, servicios externos): sin confirmar.
-- Que el framework es fácil de instalar y mantener para una sola persona: sin confirmar.
+- Que usar este programa puede tener costos por la infraestructura necesaria, como servidores o bases de datos (sin confirmar).
+- Que la licencia permite uso personal o comercial (sin confirmar).
+- Que es estable para usar en proyectos reales (sin confirmar).
 
 ## ¿Sirve para sus proyectos?
-No. Es un framework empresarial pesado que necesita PostgreSQL y está diseñado para equipos con bases de datos y modelos LLM, no para proyectos personales ligeros con IA gratis o automatizaciones simples de apps web.
+No. Este programa es complejo porque requiere instalar varios servicios al mismo tiempo, como una base de datos especial y un servidor backend, y no parece diseñado para conectores simples a APIs gratuitas ni para modelos propios en proyectos personales. Además, no se confirma que sea gratuito ni que tenga ejemplos fáciles para apps web y automatizaciones sencillas.
 
 _(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_

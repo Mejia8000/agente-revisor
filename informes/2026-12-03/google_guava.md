@@ -1,36 +1,45 @@
 # google/guava
 
-_Se revisaron los cambios: 8 commits, 156 archivos._
+_Se revisaron los cambios: 5 commits, 27 archivos._
 
-EN UNA LÍNEA: Google actualizó su librería Guava para Java, cambiando cómo revisa la compatibilidad con versiones antiguas de Java y Android.
+EN UNA LÍNEA: Guava es una librería gratuita de Java de Google con herramientas básicas para programar, y esta revisión muestra cambios pequeños de limpieza y compatibilidad.
 UTILIDAD: media
 
 ## Qué es
-Guava es una librería de utilidades básica de Google para programas escritos en Java. Se usa para trabajar con colecciones, caché, entrada y salida de datos, y tareas que se ejecutan al mismo tiempo. El repositorio tiene 51 923 estrellas.
+- Es el repositorio google/guava, descrito como "librerías básicas de Google para Java".
+- Tiene 51.923 estrellas en GitHub.
+- El código visible está bajo la Licencia Apache 2.0 (se lee en los archivos borrados).
 
 ## Qué cambió
-- Se actualizó la herramienta Animal Sniffer de la versión 1.28 a la 1.29.2.
-- Se eliminó el complemento maven-enforcer-plugin.
-- Se borraron muchas anotaciones llamadas @IgnoreJRERequirement. En su lugar se crearon dos nuevas: @SuppressMinJavaVersionCheck (para Java) y @SuppressMinSdkVersionCheck (para Android).
-- Se actualizó la lista de sufijos de dominios públicos (Public Suffix List).
-- En una prueba se cambió disabled.set(null, true) por disabled.setBoolean(null, true).
-- Se eliminó una referencia a una clase llamada Striped64 que ya no existe.
-- Se separó una anotación antigua en una para Java y otra para Android.
-- Se usa Field.setBoolean en lugar de set en una parte del código.
+Hechos (lo que muestra el material):
+- Se unificaron diferencias menores entre la versión para Java y la versión para Android en 5 paquetes.
+- Se deshizo un cambio anterior (commit 2f1ebdd...).
+- Se borraron clases relacionadas con GWT que ya no se usan.
+- Se corrigieron advertencias de la herramienta Error Prone sobre el método hashCode.
+- Se borraron tres clases sin usar: ForwardingImmutableList, ForwardingImmutableMap y ForwardingImmutableSet (en las carpetas android y guava).
+- Se agregó la anotación @FunctionalInterface a varias interfaces (por ejemplo TearDown, RemovalListener, Weigher, AsyncCallable, AsyncFunction y varias dentro de ClosingFuture).
+- Se actualizó documentación y ejemplos en CacheLoader y ComparisonChain.
+- Se hicieron cambios menores en pruebas y pruebas de rendimiento.
 
-Suposición: estos cambios hacen que la librería sea más fácil de usar en Android. (sin confirmar)
+Suposiciones (sin confirmar):
+- Que las clases borradas no se usaban en ningún otro lugar.
+- Que el cambio de Objects.hash a Objects.hashCode corrige un problema real.
 
 ## Cosas útiles
-- Es gratuita y de código abierto bajo la licencia Apache 2.0.
-- Incluye utilidades listas para reutilizar en proyectos Java, como manejar listas, mapas, conjuntos, temporizadores y tareas simultáneas.
+- Código bajo licencia Apache 2.0, que permite uso gratuito.
+- Ejemplo de cómo crear un cargador de caché (CacheLoader) con una expresión lambda en Java.
+- Ejemplo de cómo usar Booleans.trueFirst() y Booleans.falseFirst() para ordenar valores verdadero/falso.
+- Varias interfaces ahora se pueden usar con expresiones lambda en Java 8 o superior.
 
 ## Avisos
-- Es solo para el lenguaje Java.
-- Requiere saber programar en Java para usarla.
-- La licencia Apache 2.0 permite uso gratuito, pero si se redistribuye el código se deben incluir los avisos de licencia.
-- Los cambios mostrados son principalmente internos: revisan la compatibilidad del código y no agregan funciones nuevas para el usuario final.
+- Es una librería para Java. Si sus proyectos no usan Java, no sirve directamente.
+- Requiere agregar Guava como dependencia en un proyecto Java (por ejemplo con Maven o Gradle).
+- Algunos cambios son solo en pruebas internas y no afectan al uso diario.
+- Se borraron clases; si alguien las usaba, su código podría dejar de funcionar (sin confirmar si alguien las usaba).
+- Licencia Apache 2.0: permite uso gratuito y comercial, pero obliga a incluir avisos de licencia (sin confirmar detalles legales completos).
 
 ## ¿Sirve para sus proyectos?
-Sí, si sus proyectos usan Java. Es útil para apps web y automatizaciones porque ofrece herramientas generales de programación. No es una librería específica de inteligencia artificial ni de conectores a APIs, aunque puede servir como soporte general.
+No, salvo que usen Java.
+Por qué: Sus proyectos (IA gratis, conectores a APIs, apps web y automatizaciones) no indican el lenguaje de programación. Guava solo funciona en Java. Si sus apps web o automatizaciones están escritas en Java, sí sirve como librería de utilidades generales. Si usan otro lenguaje (por ejemplo Python o JavaScript), no sirve directamente.
 
 _(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_
