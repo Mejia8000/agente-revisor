@@ -1,33 +1,36 @@
 # google/skills
 
-_Se revisaron los cambios: 3 commits, 11 archivos._
+_Se revisaron los cambios: 4 commits, 27 archivos._
 
-EN UNA LÍNEA: Actualización de guías para agentes de IA sobre cómo configurar Google Cloud Operator y desplegar servicios en Cloud Run.
-UTILIDAD: Media
+EN UNA LÍNEA: Actualización del catálogo de habilidades para agentes con soporte para Gemini 4, diagnóstico de logs en VMs y arquitectura de datos de seguridad.
+
+UTILIDAD: Media (la actualización de Gemini Interactions API tiene código reutilizable útil para automatizaciones e IA, mientras que las otras habilidades son muy específicas de Google Cloud de pago).
 
 ## Qué es
-Es un repositorio de Google que contiene guías de instrucciones en formato texto (llamadas "habilidades" o *skills*). Están diseñadas para que asistentes o agentes de inteligencia artificial aprendan a interactuar, configurar y solucionar problemas con herramientas de Google Cloud (como Cloud Run o Google Cloud Operator).
+Es un repositorio de Google (`google/skills`) que contiene definiciones, guías e instrucciones estructuradas ("skills") para que agentes de inteligencia artificial interactúen con servicios y tecnologías de Google Cloud Platform y modelos Gemini.
 
 ## Qué cambió
-- **Manejo de esperas en Cloud Operator:** Ahora la IA sabe que al crear un nuevo agente en una organización puede tardar hasta 15 minutos en estar listo, por lo que debe reintentar cada 30-60 segundos en vez de mostrar un fallo de permisos al usuario inmediatamente.
-- **Acceso público en Cloud Run:** Se cambió la recomendación para hacer servicios web públicos; ahora se usa la opción `--no-invoker-iam-check` en la consola y `invoker_iam_disabled = true` en Terraform (reemplazando el método antiguo que daba problemas con ciertas políticas).
-- **Límites de tareas con GPU:** Se actualizó el tiempo máximo de ejecución para trabajos con procesadores gráficos (GPU), que pasa de 1 hora a 12 horas (en fase preliminar).
-- **Aclaración sobre el servidor MCP de Cloud Run:** Se especifica que el servidor remoto MCP (`https://run.googleapis.com/mcp`) solo gestiona "servicios" web; no permite controlar tareas por lotes (*jobs*), procesos en segundo plano (*worker pools*) ni consultar registros (*logs*).
-- **Comandos y ejemplos corregidos:** Se añadieron comandos de limpieza (para borrar servicios y no gastar de más), pasos de autenticación local (`application-default login`) y correcciones en archivos de configuración para Java, Go y Python.
+- **Actualización de `gemini-interactions-api`**: Se actualizó para soportar los modelos Gemini 4 (`gemini-4-hydrogen`, `gemini-4-neon`, `gemini-4-carbon`), orquestación entre planificador y ejecutor, streaming, respuestas estructuradas y decodificación larga ("Long Decode"). Requiere el SDK unificado `google-genai >= 3.5.0, < 4`.
+- **Nueva habilidad `compute-log-troubleshooting`**: Guía paso a paso y comandos para que un agente diagnostique fallos en máquinas virtuales de Google Compute Engine (falta de memoria RAM/OOM, disco lleno `ENOSPC`, errores de arranque y problemas de permisos IAM/OAuth).
+- **Nueva habilidad `secops-siem-data-architecture`**: Instrucciones, plantillas OpenTelemetry y un validador en Python (`scripts/validate_ottl.py`) para diseñar tuberías de datos de seguridad, replicación y cumplimiento normativo en Google SecOps y Cloud Storage.
+- **Ajustes en `cloud-operator`**: Instrucciones para manejar casos donde el agente operador tiene la memoria desactivada en la consola de Google Cloud.
 
 ## Cosas útiles
-- **Código reutilizable para conectar apps:** Bloques de código listos para copiar y pegar en Python, Node.js, Go y Java que muestran cómo listar y gestionar servicios de Cloud Run desde tus programas.
-- **Plantillas de infraestructura:** Ejemplos listos para Terraform para crear servicios, tareas y procesos en Cloud Run.
-- **Servidor MCP oficial:** La dirección del servidor MCP remoto de Google (`https://run.googleapis.com/mcp`) para conectar herramientas de IA compatibles con el protocolo MCP directamente a Cloud Run.
-- **Despliegues rápidos:** Comandos para desplegar aplicaciones web directamente desde el código fuente (`gcloud run deploy --source .`) sin necesidad de armar contenedores Docker en tu computadora.
+- **Ejemplos de código para Gemini**:
+  - Código en Python y TypeScript para la API de interacciones con memoria entre turnos (`previous_interaction_id`).
+  - Extracción de JSON estructurado usando esquemas de Pydantic (`TextResponseFormat` con `response_format`).
+  - Invocación de funciones locales (Function Calling / Tool Use) dentro de la conversación.
+  - Tareas en segundo plano con agentes gestionados (`deep-research-preview-04-2026`).
+- **Herramienta independiente**:
+  - `scripts/validate_ottl.py`: Un script en Python sin dependencias externas para validar la sintaxis y reglas de OTTL (OpenTelemetry Transformation Language).
 
 ## Avisos
-- **Requiere tarjeta de pago:** Para usar Cloud Run se necesita una cuenta de Google Cloud con facturación activa (tarjeta de crédito/débito vinculada), aunque no se supere la cuota gratuita mensual.
-- **Incompatible con cuentas personales comunes:** Google Cloud Operator indica explícitamente que no funciona con cuentas personales de Google (como correos terminados en `@gmail.com`); exige una cuenta corporativa o institucional.
-- **Límites de MCP:** El conector remoto MCP no admite claves de API simples (*API Keys*); requiere autenticación mediante cuentas de Google (OAuth 2.0 / IAM) y el rol `roles/mcp.toolUser`.
-- **Riesgo de cobros:** Si despliegas servicios y no usas los comandos de borrado (*teardown*) incluidos en la guía, los recursos que mantengan instancias encendidas generarán cobros continuos.
+- **Costos y Facturación**: El material indica explícitamente que se requiere una cuenta de facturación activa de Google Cloud (Cloud Billing) y habilitar APIs de pago (`aiplatform.googleapis.com`, `compute.googleapis.com`, etc.).
+- **Riesgos de ejecución**: Las instrucciones advierten que comandos que alteran recursos (como apagar o redimensionar VMs, borrar discos o modificar políticas IAM) requieren confirmación humana explícita.
+- **Modelos descontinuados**: Se indica que los modelos anteriores (`gemini-1.5-*`, `gemini-2.0-*`, `gemini-2.5-*`) están obsoletos para la API de interacciones.
+- **Licencia**: Apache-2.0 (indicada en la habilidad de SecOps).
 
 ## ¿Sirve para sus proyectos?
-**Sí.** Para la creación de tus aplicaciones web y automatizaciones, te sirve como un manual técnico muy claro para poner a funcionar tus contenedores o scripts en internet mediante Cloud Run (incluso controlándolos con scripts de Python o Node.js). 
-
-Sin embargo, para la parte de "proyectos con IA gratis", su utilidad es limitada: Cloud Run exige ingresar un método de pago obligatorio para activarse (sin confirmar si podrías mantenerte siempre en el consumo cero/gratis) y las funciones de Google Cloud Operator rechazan cuentas personales gratuitas de Gmail.
+**Sí, de forma parcial.**
+- **Para qué sí sirve**: Los ejemplos de código de la habilidad `gemini-interactions-api` son directamente aplicables a tus proyectos de automatización y aplicaciones web si decides conectar la API oficial de Gemini mediante el SDK `google-genai` (soporta modo Express con API Key). Te permite implementar llamadas a herramientas (function calling) y salidas en formato JSON validado con Pydantic.
+- **Para qué no sirve**: Las habilidades añadidas de Compute Engine y SecOps SIEM están dirigidas a infraestructura corporativa de pago y entornos empresariales de Google Cloud, por lo que no aportan valor si trabajas únicamente con modelos propios o servicios gratuitos.
