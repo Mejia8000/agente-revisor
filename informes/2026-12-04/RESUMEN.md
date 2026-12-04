@@ -1,0 +1,10 @@
+- **baja** · [google/guava](google_guava.md) — Google hizo cambios menores en su librería Guava para Java, principalmente en pruebas, documentación y una lista inmutable.
+- **media** · [NVIDIA/SkillSpector](NVIDIA_SkillSpector.md) — ver informe
+- **media** · [google/skills](google_skills.md) — Actualización de guías para agentes de IA sobre cómo configurar Google Cloud Operator y desplegar servicios en Cloud Run.
+- **media** · [google/elephant-goldfish-model](google_elephant-goldfish-model.md) — El repositorio google/elephant-goldfish-model es un complemento gratuito de código abierto para diseñar y revisar software con agentes de IA, que ahora suma soporte para ChatGPT web y escritorio.
+- **baja** · [NVIDIA/NemoClaw](NVIDIA_NemoClaw.md) — Actualización interna de seguridad que renueva librerías de OpenSSL y ajusta las revisiones automáticas de dependencias en NemoClaw.
+- **media** · [google/adk-python](google_adk-python.md) — Actualización 2.16.0 de la librería de Google en Python para crear agentes de IA, con mejoras de seguridad, validación de respuestas y control de reintentos.
+- **media** · [NVIDIA/auto-ontology](NVIDIA_auto-ontology.md) — El repositorio Auto Ontology de NVIDIA recibió cambios de seguridad en su archivo Docker del frontend para actualizar paquetes con problemas conocidos.
+- **baja** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — Actualización del simulador físico MuJoCo que añade cámaras ojo de pez en su renderizador por GPU y optimiza el rendimiento de objetos deformables.
+- **baja** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — Megatron-LM de NVIDIA es un framework para entrenamiento distribuido de modelos transformer a gran escala con nuevas conversiones de modelos y opciones de cuantificación.
+- **baja** · [NVIDIA/TensorRT-LLM](NVIDIA_TensorRT-LLM.md) — Actualización del motor de NVIDIA para acelerar modelos de inteligencia artificial en sus tarjetas gráficas, sumando compatibilidad con modelos recientes y optimizaciones avanzadas de memoria.

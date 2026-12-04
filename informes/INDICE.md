@@ -25,6 +25,11 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 
 ## Utilidad media
 
+- [NVIDIA/SkillSpector](2026-12-04/NVIDIA_SkillSpector.md) (2026-12-04) — ver informe
+- [google/skills](2026-12-04/google_skills.md) (2026-12-04) — Actualización de guías para agentes de IA sobre cómo configurar Google Cloud Operator y desplegar servicios en Cloud Run.
+- [google/elephant-goldfish-model](2026-12-04/google_elephant-goldfish-model.md) (2026-12-04) — El repositorio google/elephant-goldfish-model es un complemento gratuito de código abierto para diseñar y revisar software con agentes de IA, que ahora suma soporte para ChatGPT web y escritorio.
+- [google/adk-python](2026-12-04/google_adk-python.md) (2026-12-04) — Actualización 2.16.0 de la librería de Google en Python para crear agentes de IA, con mejoras de seguridad, validación de respuestas y control de reintentos.
+- [NVIDIA/auto-ontology](2026-12-04/NVIDIA_auto-ontology.md) (2026-12-04) — El repositorio Auto Ontology de NVIDIA recibió cambios de seguridad en su archivo Docker del frontend para actualizar paquetes con problemas conocidos.
 - [google/guava](2026-12-03/google_guava.md) (2026-12-03) — Google actualizó su librería Guava para Java, cambiando cómo revisa la compatibilidad con versiones antiguas de Java y Android.
 - [google/styleguide](2026-12-03/google_styleguide.md) (2026-12-03) — Google actualizó sus guías públicas de estilo para C#, Java y Rust, cambiando principalmente enlaces internos y reglas de comentarios y código inseguro.
 - [google/comprehensive-rust](2026-12-03/google_comprehensive-rust.md) (2026-12-03) — El repositorio google/comprehensive-rust es un curso gratuito de Rust usado por el equipo de Android de Google para enseñar el lenguaje rápidamente.
@@ -102,6 +107,11 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 
 ## Utilidad baja
 
+- [google/guava](2026-12-04/google_guava.md) (2026-12-04) — Google hizo cambios menores en su librería Guava para Java, principalmente en pruebas, documentación y una lista inmutable.
+- [NVIDIA/NemoClaw](2026-12-04/NVIDIA_NemoClaw.md) (2026-12-04) — Actualización interna de seguridad que renueva librerías de OpenSSL y ajusta las revisiones automáticas de dependencias en NemoClaw.
+- [google-deepmind/mujoco](2026-12-04/google-deepmind_mujoco.md) (2026-12-04) — Actualización del simulador físico MuJoCo que añade cámaras ojo de pez en su renderizador por GPU y optimiza el rendimiento de objetos deformables.
+- [NVIDIA/Megatron-LM](2026-12-04/NVIDIA_Megatron-LM.md) (2026-12-04) — Megatron-LM de NVIDIA es un framework para entrenamiento distribuido de modelos transformer a gran escala con nuevas conversiones de modelos y opciones de cuantificación.
+- [NVIDIA/TensorRT-LLM](2026-12-04/NVIDIA_TensorRT-LLM.md) (2026-12-04) — Actualización del motor de NVIDIA para acelerar modelos de inteligencia artificial en sus tarjetas gráficas, sumando compatibilidad con modelos recientes y optimizaciones avanzadas de memoria.
 - [google/filament](2026-12-03/google_filament.md) (2026-12-03) — Google actualizó Filament, su motor de renderizado 3D, con cambios en el backend Vulkan y nuevas pruebas de concurrencia.
 - [NVIDIA/auto-ontology](2026-12-03/NVIDIA_auto-ontology.md) (2026-12-03) — Auto Ontology es un framework de NVIDIA para crear capas semánticas basadas en grafos sobre datos, con muchas actualizaciones en banderas de características, consultas SQL y citas de respuestas.
 - [NVIDIA/Megatron-LM](2026-12-03/NVIDIA_Megatron-LM.md) (2026-12-03) — El repositorio NVIDIA/Megatron-LM recibió 33 commits con cambios en entrenamiento distribuido de modelos transformer, flujos de CI/CD, documentación y nuevas herramientas de recopilación de parámetros e inferencia.
