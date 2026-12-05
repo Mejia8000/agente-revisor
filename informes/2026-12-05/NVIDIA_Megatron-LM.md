@@ -1,59 +1,36 @@
 # NVIDIA/Megatron-LM
 
-_Se revisaron los cambios: 14 commits, 113 archivos._
+_Se revisaron los cambios: 13 commits, 155 archivos._
 
-EN UNA LÍNEA: El repositorio NVIDIA/Megatron-LM agregó puentes para convertir modelos de Hugging Face, mejoras de entrenamiento determinista y exportación de modelos cuantificados.
-UTILIDAD: baja
+EN UNA LÍNEA: Actualización masiva de Megatron-LM que añade soporte de conversión y entrenamiento para nuevos modelos (DeepSeek-V4, Qwen4-Exp, EXAONE 4.5, MiniMax-M3) y optimizaciones en MoE con Transformer Engine.
+
+UTILIDAD: Baja
 
 ## Qué es
-Hechos:
-- Repositorio de NVIDIA para investigación de entrenamiento de modelos transformer a gran escala.
-- Tiene 18,619 estrellas en GitHub.
-- Megatron Bridge se fusionará en este repositorio (noticia fechada 2026/11 en el README).
-- Permite exportar modelos a formato Hugging Face para usarlos con vLLM, TensorRT-LLM y SGLang.
-
-Suposiciones (sin confirmar):
-- Que la fusión de Megatron Bridge ocurrirá exactamente en noviembre de 2026.
-- Que todas las nuevas conversiones de modelos funcionan correctamente.
+NVIDIA Megatron-LM es una biblioteca de investigación y código abierto diseñada para entrenar modelos de lenguaje gigantes (LLMs) distribuyendo el trabajo a través de miles de GPUs en centros de datos.
 
 ## Qué cambió
-Hechos:
-- 14 commits desde la última revisión.
-- Nuevos puentes de conversión: Ling 2.0 (Bailing MoE V2), Gemma 4 (texto y visión-lenguaje, denso y MoE), GLM-5 (MoE con atención dispersa), MiniCPM-o 4.5, Qwen3, Sarvam (MoE y MLA).
-- Exportación actualizada: Megatron-Bridge exporta en cualquier TP, EP y PP; el exportador antiguo de ModelOpt solo se usa para casos que Bridge no soporta.
-- Modo determinista para kernels de Triton y cuDNN (cuTile) para que todos los procesos calculen lo mismo.
-- Optimización en la construcción de punteros de datasets indexados y lectura del tokenizer.
-- torch.jit.script solo se usa en PyTorch menor a 2.2; en versiones nuevas se usa torch.compile.
-- Valores esperados de pruebas actualizados.
-
-Suposiciones (sin confirmar):
-- Que los cambios mejoran la velocidad real de entrenamiento.
-- Que el modo determinista no reduce mucho el rendimiento.
+- **Nuevos puentes de conversión de modelos (Bridges):** Se integró la capacidad de convertir y entrenar arquitecturas recientes o experimentales desde Hugging Face hacia Megatron:
+  - **DeepSeek-V4:** Soporte para capas híbridas de atención comprimida (CSA/HCA), MoE con enrutamiento hash y cuantización mixta FP8/MXFP4.
+  - **Qwen4-Exp (Qwen3.8-Flash-Next):** Soporte para capas Gated DeltaNet, conexiones residuales con compuertas (Gated Residuals) y atención dispersa QSA.
+  - **EXAONE 4.5:** Modelo multimodal de visión y lenguaje (VLM) con decodificador Post-LN y mecanismo de atención por ventanas.
+  - **MiniMax-M3:** Modelo multimodal con codificador de visión tipo CLIP y arquitectura de texto MoE dispersa.
+  - **Nemotron Omni:** Soporte para variantes multimodales con audio mediante el codificador Parakeet.
+- **Integración de MegaMOE con Transformer Engine:** Se añadió el motor `--moe-megakernel-backend te` para ejecutar operaciones de expertos (MoE) fusionadas con comunicación NCCL EP.
+- **Balanceo de cuantiles en espacio logit:** Nueva opción `--moe-router-qb-bias-space logit` para evitar el desbalanceo en el enrutamiento de expertos MoE sin deformar los histogramas en funciones sigmoidales.
+- **Plantillas y recetas compartidas:** Se añadieron configuraciones estándar de preentrenamiento y utilidades de optimizadores (incluyendo el optimizador Muon y Adam fusionado con decaimiento de coseno).
+- **Mejoras en inferencia MTP (Multi-Token Prediction):** Paso de confirmación de tokens con formas fijas y sin sincronización de host bajo grafos de CUDA.
 
 ## Cosas útiles
-- Puentes de conversión para Gemma 4, Qwen3, Ling 2.0, GLM-5, MiniCPM-o 4.5 y Sarvam.
-- Scripts export.py y export.sh para convertir checkpoints a Hugging Face.
-- Código de ejemplo en export.py que elige automáticamente el exportador correcto.
-- Documentación: manual de entrenamiento MoE de Hugging Face y guía de entrenamiento determinista.
-- Código abierto (muchos archivos nuevos bajo licencia Apache-2.0).
-
-Suposiciones (sin confirmar):
-- Que los ejemplos se pueden reutilizar en proyectos personales sin cambios importantes.
+- **Código reutilizable de optimizadores:** En `megatron/bridge/recipes/utils/optimizer_utils.py` hay implementaciones de configuración listas para usar con algoritmos avanzados como **Muon** (`distributed_muon_with_cosine_annealing`) y **Fused Adam** con cosine annealing.
+- **Esquemas de conversión:** Los archivos en `megatron/bridge/models/` contienen la lógica matemática para mapear pesos y capas entre implementaciones de Hugging Face y modelos paralelos.
 
 ## Avisos
-Hechos:
-- Requiere GPUs de NVIDIA y configuración distribuida (TP, EP, PP).
-- Algunos archivos tienen licencia Apache-2.0.
-- Exportación con ModelOpt antiguo requiere TP=1 (y a veces PP=1).
-- Algunas arquitecturas no son soportadas por Megatron-Bridge (por ejemplo Qwen3 y Llama 4).
-- ModelOpt debe ser versión 0.49 o más nueva para exportación cuantificada con Bridge.
-- Entrenar modelos grandes tiene costos altos de hardware y electricidad.
-
-Suposiciones (sin confirmar):
-- Que es fácil de instalar sin experiencia en entrenamiento distribuido.
-- Que no hay costos ocultos más allá del hardware.
+- **Requisitos de hardware extremos:** Megatron-LM requiere hardware NVIDIA empresarial (múltiples GPUs como A100, H100 o Blackwell) y entornos Linux con librerías complejas (CUDA, Transformer Engine, NCCL, Triton).
+- **Licencia:** Código bajo licencia permisiva Apache-2.0.
+- **Costos:** El software es gratuito, pero ejecutar o entrenar estos modelos requiere servidores de computación de alto rendimiento con costos elevados.
+- **Modelos experimentales:** Arquitecturas como "DeepSeek-V4" o "Qwen4-Exp" hacen referencia a esquemas internos o experimentales en el código de investigación de NVIDIA (sin confirmar disponibilidad de pesos públicos en todas estas variantes).
 
 ## ¿Sirve para sus proyectos?
-No. Megatron-LM está diseñado para entrenamiento a gran escala con muchas GPUs. Para proyectos personales con IA gratis, conectores a APIs, modelos propios pequeños, apps web y automatizaciones, es demasiado complejo y requiere hardware potente que probablemente no esté disponible gratis. Las utilidades de exportación podrían servir si ya se tiene un modelo entrenado, pero el repositorio en general no está enfocado en esos casos de uso.
-
-_(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_
+**No.** 
+Megatron-LM no está diseñado para aplicaciones web, automatizaciones ni proyectos personales con APIs gratuitas. Es una herramienta de infraestructura pesada para entrenar modelos desde cero o realizar ajustes distribuidos en supercomputadoras o clústeres de GPUs. Para sus proyectos con APIs y apps web, herramientas como bibliotecas de inferencia local ligera (Ollama, vLLM) o clientes HTTP para APIs gratuitas son las opciones adecuadas.
