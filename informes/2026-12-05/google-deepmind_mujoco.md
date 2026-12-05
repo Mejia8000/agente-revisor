@@ -1,41 +1,36 @@
 # google-deepmind/mujoco
 
-_Se revisaron los cambios: 7 commits, 34 archivos._
+_Se revisaron los cambios: 3 commits, 49 archivos._
 
-EN UNA LÍNEA: MuJoCo, un simulador de física gratuito de Google DeepMind, agregó modelos de conectores reales, mejoró su consola de depuración y optimizó el cálculo de colisiones.
+EN UNA LÍNEA: MuJoCo actualiza su motor de simulación física con un método más rápido para calcular contactos con fricción y corrige varios fallos numéricos en tendones y colisiones.
 
-UTILIDAD: media
+UTILIDAD: Baja
 
 ## Qué es
-MuJoCo es un programa libre que simula cómo se mueven y chocan objetos con muchas partes unidas, como robots o estructuras. Lo desarrolla Google DeepMind y se puede usar sin pagar bajo la licencia Apache 2.0. Tiene versión en lenguaje C y también se puede usar desde Python.
+MuJoCo es un simulador de física avanzada desarrollado por Google DeepMind, diseñado principalmente para robótica, biomecánica y entrenamiento de inteligencia artificial mediante aprendizaje por refuerzo.
 
 ## Qué cambió
-Hechos (lo que muestra el material):
-- Se agregaron tres modelos de conectores a escala real: OSFP-800G, USB-C y RJ45, con sus archivos XML y mallas 3D.
-- La consola de Studio ahora permite filtrar mensajes, ajustar líneas largas, seleccionar texto, navegar entre advertencias y errores, y tiene una barra de herramientas nueva.
-- El código de colisiones continuas fue optimizado: hace menos cálculos repetidos, recorre más rápido las estructuras de búsqueda y filtra mejor los pares de objetos deformables.
-- El modo de contacto sin intersecciones (IPC) ahora evita trabajo innecesario cuando no hay fuerza de contacto.
-- Se relajó una revisión de distancia en la autocolisión de almohadas presionadas.
-- En Python, la parte de renderizado se separó del módulo de Studio.
-
-Suposiciones (sin confirmar):
-- Que los modelos de conectores sirven para probar ensamblaje de hardware real.
-- Que las optimizaciones hacen que las simulaciones corran más rápido en cualquier computadora.
+* **Nuevo modo para resolver la fricción (`primalnoslip`):** Se agregó una opción (`<flag primalnoslip="enable"/>`) para los métodos de cálculo Newton y CG. En lugar de ajustar la fricción en un paso separado al final, ahora se calcula dentro del proceso principal. Esto hace que modelos con muchos contactos (como arcos de piedra o castillos de naipes) simulen entre 1.2 y 2.1 veces más rápido.
+* **Corrección en contactos con fricción elíptica:** Se arregló un problema matemático (en el algoritmo QCQP) que hacía que el simulador se congelara o diera fuerzas incorrectas cuando las escalas de fricción de rodadura eran extremadamente pequeñas.
+* **Correcciones en la inercia de tendones:**
+  * Se corrigió el cálculo de fuerzas cuando un segmento de tendón tiene longitud cero.
+  * Ahora el compilador muestra una advertencia si la inercia de un tendón cruza varias ramas independientes del cuerpo del robot.
+  * Se bloquea con un mensaje de error claro el uso de inercia de motor en tendones que se enrollan alrededor de figuras geométricas (caso no soportado).
 
 ## Cosas útiles
-- Modelos gratis para reutilizar: model/flex/osfp.xml, model/flex/usbc.xml, model/flex/rj45.xml y sus archivos .obj.
-- Ejemplos de código XML de MuJoCo para simular contacto físico con resortes y piezas rígidas.
-- Visualizador en vivo: live.mujoco.org (mencionado en la documentación de los modelos).
-- Código de la consola de Studio en C++ (studio/ux/console.cc y console.h) con filtrado, selección y copia al portapapeles.
-- Bindings de Python para usar MuJoCo desde Python.
+* **Configuración en XML:** Si usas MuJoCo en Python o C++, puedes activar la nueva optimización de fricción en la definición de tu modelo así:
+  ```xml
+  <option integrator="discrete" solver="Newton" noslip_iterations="2">
+    <flag primalnoslip="enable"/>
+  </option>
+  ```
+* No incluye modelos de lenguaje, APIs externas ni conectores web listos para usar.
 
 ## Avisos
-- Licencia: Apache 2.0 (se lee al inicio de los archivos XML y C).
-- Requisitos: hay que compilar MuJoCo o instalar sus bindings de Python; no es un programa listo para usar sin configuración.
-- Límites: el modo IPC está marcado como experimental en la documentación. Algunos modelos exigen un paso de tiempo de 2 milisegundos y ajustes específicos.
-- Riesgos: no es una API de inteligencia artificial ni una herramienta para crear páginas web; es solo un simulador de física.
+* **Límites de compatibilidad:** La nueva opción `primalnoslip` funciona en la versión estándar de C/Python y en MuJoCo Warp, pero no está implementada en MJX (la versión para aceleradores en JAX).
+* **Comportamiento en fricción:** No retiene tan bien la fricción de torsión o rodadura fina como el método anterior; por eso viene desactivada de forma predeterminada.
+* **Licencia y costo:** El código de MuJoCo es de código abierto y gratuito *(licencia Apache 2.0, sin confirmar en este texto pero estándar del repositorio)*.
+* **Requisitos:** Requiere conocimientos de programación en C++, Python y física de articulaciones/robótica.
 
 ## ¿Sirve para sus proyectos?
-No, salvo que necesiten simular física. Sus proyectos son personales con IA gratis, conectores a APIs, modelos propios, apps web y automatizaciones. MuJoCo no es una API de IA ni sirve para hacer apps web. Solo sería útil si sus modelos propios o automatizaciones necesitan probar cómo se mueven o chocan objetos físicos, por ejemplo un robot o un mecanismo. Si no necesitan simulación física, no les será útil.
-
-_(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_
+**No.** Tus proyectos están enfocados en aplicaciones web, automatizaciones y conectores para APIs de inteligencia artificial (como modelos de lenguaje). MuJoCo es un software especializado en cálculo numérico y física para robótica o gráficos 3D; no ofrece funciones que te ayuden a crear páginas web, conectar APIs ni automatizar tareas de oficina.

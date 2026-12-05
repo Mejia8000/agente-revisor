@@ -11,3 +11,16 @@
 - **baja** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — El repositorio NVIDIA/Megatron-LM agregó puentes para convertir modelos de Hugging Face, mejoras de entrenamiento determinista y exportación de modelos cuantificados.
 - **media** · [NVIDIA/TensorRT-LLM](NVIDIA_TensorRT-LLM.md) — TensorRT-LLM de NVIDIA actualizó su documentación y código con un ciclo de puntos de control experimental, soporte para más GPUs y cambios en LoRA y modelos de visión.
 - **baja** · [google/ax](google_ax.md) — Google actualizó ax, su programa gratuito para organizar tareas de agentes de IA, con cambios en la instalación, reglas de GitHub y búsquedas más rápidas.
+- **baja** · [google/styleguide](google_styleguide.md) — Actualización de la guía de estilo de TypeScript de Google con nuevas reglas para escribir tipos explícitos en código que se comparte o exporta.
+- **baja** · [google/elephant-goldfish-model](google_elephant-goldfish-model.md) — Un complemento (plugin) para asistentes de programación con IA que ayuda a diseñar y revisar código mediante agentes especializados.
+- **sin dato** · [NVIDIA/NemoClaw](NVIDIA_NemoClaw.md) — ver informe
+- **baja** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — MuJoCo actualiza su motor de simulación física con un método más rápido para calcular contactos con fricción y corrige varios fallos numéricos en tendones y colisiones.
+- **baja** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — Actualización masiva de Megatron-LM que añade soporte de conversión y entrenamiento para nuevos modelos (DeepSeek-V4, Qwen4-Exp, EXAONE 4.5, MiniMax-M3) y optimizaciones en MoE con Transformer Engine.
+- **baja** · [NVIDIA/TensorRT-LLM](NVIDIA_TensorRT-LLM.md) — Actualización técnica que añade un nuevo protocolo de comunicación interna y soporte para el modelo Qwen3.8-27B en tarjetas gráficas NVIDIA de última generación.
+- **baja** · [google/ax](google_ax.md) — Google AX redujo los permisos necesarios en Kubernetes al eliminar un rol que ya no usaba para leer secretos del sistema.
+- **baja** · [google/or-tools](google_or-tools.md) — Actualización hacia la versión 10.0 (RC2) de la biblioteca de optimización de Google, con múltiples correcciones en el motor CP-SAT, mejoras de velocidad y adopción de C++20.
+- **baja** · [NVIDIA/TensorRT](NVIDIA_TensorRT.md) — Correcciones técnicas en herramientas de NVIDIA para depurar y editar modelos de inteligencia artificial en formato ONNX.
+- **baja** · [google/oss-fuzz](google_oss-fuzz.md) — Actualización de la infraestructura de OSS-Fuzz para usar Ubuntu 24.04 por defecto y eliminación de herramientas obsoletas de indexado.
+- **media** · [google/sentencepiece](google_sentencepiece.md) — Biblioteca para dividir texto en piezas (tokens) para modelos de lenguaje, que ahora añade soporte para tuplas y más formatos de memoria en Python.
+- **media** · [google/osv-scanner](google_osv-scanner.md) — Herramienta de Google para detectar fallos de seguridad en las dependencias de tus proyectos usando la base de datos abierta osv.dev.
+- **media** · [google/go-github](google_go-github.md) — Librería en lenguaje Go para conectar aplicaciones y automatizaciones con la API de GitHub.
