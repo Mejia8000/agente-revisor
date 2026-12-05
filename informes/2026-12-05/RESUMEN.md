@@ -1,0 +1,13 @@
+- **baja** · [google-gemini/gemini-cli](google-gemini_gemini-cli.md) — Se actualizó el contenedor Docker a Node.js 22 con empaquetado directo y se actualizaron dependencias internas.
+- **baja** · [google/guava](google_guava.md) — Optimizaciones internas en la librería Java de Google para ahorrar memoria en mapas de datos y reducir el tamaño de código web compilado.
+- **baja** · [google/googletest](google_googletest.md) — GoogleTest mejoró su función para comprobar si una lista o colección en C++ está vacía, permitiendo usarla aunque no tenga medidor de tamaño (`size()`).
+- **baja** · [google/skills](google_skills.md) — El repositorio google/skills agregó dos soluciones de Google Cloud (machine learning de grafos y preparación de datos para gemelos digitales de redes telco) y actualizó guías de arquitectura.
+- **media** · [google/elephant-goldfish-model](google_elephant-goldfish-model.md) — Este repositorio es un complemento de código abierto para diseñar y revisar software con agentes.
+- **media** · [google/gson](google_gson.md) — Gson es una biblioteca de Java que convierte objetos Java a texto JSON y viceversa.
+- **baja** · [NVIDIA/NemoClaw](NVIDIA_NemoClaw.md) — NVIDIA actualizó NemoClaw para reforzar la seguridad de npm, registrar eventos de enrutamiento en Hermes y crear un flujo automático de documentación para la rama v1.
+- **sin dato** · [google/adk-python](google_adk-python.md) — ver informe
+- **baja** · [google/filament](google_filament.md) — Filament es un motor gratuito de gráficos 3D en tiempo real para móviles, escritorio y web.
+- **media** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — MuJoCo, un simulador de física gratuito de Google DeepMind, agregó modelos de conectores reales, mejoró su consola de depuración y optimizó el cálculo de colisiones.
+- **baja** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — El repositorio NVIDIA/Megatron-LM agregó puentes para convertir modelos de Hugging Face, mejoras de entrenamiento determinista y exportación de modelos cuantificados.
+- **media** · [NVIDIA/TensorRT-LLM](NVIDIA_TensorRT-LLM.md) — TensorRT-LLM de NVIDIA actualizó su documentación y código con un ciclo de puntos de control experimental, soporte para más GPUs y cambios en LoRA y modelos de visión.
+- **baja** · [google/ax](google_ax.md) — Google actualizó ax, su programa gratuito para organizar tareas de agentes de IA, con cambios en la instalación, reglas de GitHub y búsquedas más rápidas.
