@@ -8,3 +8,15 @@
 - **baja** · [google/auto](google_auto.md) — Colección de herramientas para Java que generan código de forma automática y que ahora corrige un error al manejar excepciones en tipos genéricos.
 - **baja** · [google/benchmark](google_benchmark.md) — Una biblioteca en C++ desarrollada por Google para medir con precisión el tiempo y rendimiento de pequeñas funciones de código.
 - **alta** · [NVIDIA/garak](NVIDIA_garak.md) — garak es un escáner gratuito de vulnerabilidades para modelos de lenguaje grande (LLM) que prueba si se pueden hacer fallar de formas no deseadas.
+- **baja** · [google/skills](google_skills.md) — Es un conjunto de guías y comandos para diagnosticar y solucionar problemas de redes en Google Cloud.
+- **baja** · [google/elephant-goldfish-model](google_elephant-goldfish-model.md) — Actualización menor de dependencias técnicas en el sitio web de documentación del proyecto.
+- **baja** · [NVIDIA/NemoClaw](NVIDIA_NemoClaw.md) — Sistema de NVIDIA para ejecutar agentes de IA de forma aislada y segura, que en este cambio solo actualizó una imagen técnica de Docker.
+- **media** · [NVIDIA/auto-ontology](NVIDIA_auto-ontology.md) — Actualización centrada en evitar que la IA genere consultas SQL vacías sin tablas reales, mejoras al analizar alias de SQL y rediseño visual de la interfaz.
+- **baja** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — Actualización del motor de física MuJoCo que acelera la detección de colisiones con SIMD, corrige contactos duplicados en mallas deformables y ajusta sensores de contacto.
+- **baja** · [NVIDIA/TensorRT-LLM](NVIDIA_TensorRT-LLM.md) — Actualización interna de mantenimiento que pone al día librerías secundarias y desactiva dos pruebas automatizadas que estaban fallando.
+- **baja** · [google/sentencepiece](google_sentencepiece.md) — Se actualizaron las ayudas de tipo en Python para que las funciones que abren archivos acepten rutas modernas (como `pathlib.Path`) sin mostrar advertencias.
+- **media** · [google/osv-scanner](google_osv-scanner.md) — Es una herramienta en Go que revisa las librerías de tus programas para avisarte si tienen fallos de seguridad conocidos.
+- **baja** · [google/skia](google_skia.md) — Actualización interna de pruebas y de las dependencias de gráficos Vulkan en el motor gráfico Skia.
+- **baja** · [google/go-cloud](google_go-cloud.md) — Actualización a la versión 0.50.0 que añade control de transporte HTTP en almacenamiento, nuevas opciones por llamada en cifrado y correcciones en bases de datos y colas.
+- **baja** · [NVIDIA/cudf](NVIDIA_cudf.md) — Librería para manipular tablas de datos a gran escala aprovechando la aceleración por tarjetas gráficas NVIDIA (GPU).
+- **baja** · [google/pprof](google_pprof.md) — Herramienta y librería en Go para analizar, visualizar y comparar datos de consumo de CPU, memoria y rendimiento de programas.

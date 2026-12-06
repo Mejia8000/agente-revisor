@@ -1,30 +1,25 @@
 # NVIDIA/NemoClaw
 
-_Se revisaron los cambios: 1 commits, 7 archivos._
+_Se revisaron los cambios: 1 commits, 1 archivos._
 
-EN UNA LÍNEA: Se corrigieron los scripts internos de publicación para que solo tomen en cuenta versiones anteriores que pertenezcan a la rama principal (`main`).
-
+EN UNA LÍNEA: Sistema de NVIDIA para ejecutar agentes de IA de forma aislada y segura, que en este cambio solo actualizó una imagen técnica de Docker.
 UTILIDAD: Baja
 
 ## Qué es
-NVIDIA NemoClaw es una herramienta diseñada para ejecutar agentes de inteligencia artificial (como Hermes, OpenClaw o agentes de LangChain) de forma segura dentro de un entorno llamado NVIDIA OpenShell con inferencia gestionada.
+Es un proyecto de NVIDIA llamado NemoClaw diseñado para ejecutar agentes de inteligencia artificial (como Hermes, agentes de LangChain y OpenClaw) dentro de un entorno seguro y aislado (OpenShell) con servicios de inferencia administrada.
 
 ## Qué cambió
-Es un cambio de mantenimiento técnico interno en el proceso de publicación del proyecto:
-* Se actualizaron los scripts (`release-cut-tag.sh`, `release-latest-tag.sh`, `release-plan.mts`) y las instrucciones para que, al calcular la versión anterior, solo se consideren las etiquetas de versión (tags) que formen parte del historial de la rama `origin/main`.
-* Se descartan las etiquetas que pertenezcan a ramas o historiales no relacionados para evitar que alteren el orden de las versiones.
-* Se añadieron validaciones para asegurar que la rama `main` no cambie de commit mientras se están leyendo las versiones.
-* Se actualizaron las pruebas automatizadas para comprobar este comportamiento.
+Hubo un único cambio técnico: se actualizó el identificador exacto (el código o "hash" sha256) de la imagen base de Docker para el agente Hermes en el archivo `agents/hermes/Dockerfile`, con el fin de corregir problemas en su inicio.
 
 ## Cosas útiles
-* No se incluyen modelos de IA ni APIs gratuitas en este cambio.
-* Para quien construya automatizaciones de Git: los scripts contienen ejemplos en Bash y Node.js que muestran cómo filtrar etiquetas remotas (`git ls-remote`) y verificar si sus commits descienden de una rama específica usando `git rev-list`.
+En esta actualización no se incluyen modelos gratis, APIs de libre acceso ni ejemplos de código listos para copiar y reutilizar en otros proyectos.
 
 ## Avisos
-* **Requisitos:** Los scripts modificados necesitan Git, Bash y Node.js para ejecutarse.
-* **Costos y licencias:** El material no muestra la licencia ni los costos del servicio de inferencia gestionada de NVIDIA (sin confirmar).
-* **Riesgos:** Ninguno para los usuarios, ya que este cambio no modifica el funcionamiento de la herramienta ni rompe la compatibilidad; solo afecta a los mantenedores al empaquetar una nueva versión.
+- **Requisitos:** Requiere el uso de Docker y del entorno de ejecución de NVIDIA.
+- **Riesgos y límites (sin confirmar):** Al depender de tecnologías de NVIDIA y hablar de "inferencia administrada", es muy probable que requiera hardware especializado (tarjetas gráficas NVIDIA) o cuentas con costos asociados en su plataforma.
+- **Licencia / Costos:** El texto proporcionado no detalla los términos de la licencia ni las tarifas de la inferencia administrada.
 
 ## ¿Sirve para sus proyectos?
-No.
-Por qué: Esta actualización no incluye conectores a APIs, no ofrece modelos de IA propios ni herramientas útiles para aplicaciones web. Es únicamente una corrección técnica en los scripts internos que usan los desarrolladores de NemoClaw para organizar sus versiones en GitHub.
+No. Por dos motivos principales:
+1. El cambio actual es solo un ajuste de mantenimiento interno (actualización de una imagen Docker).
+2. El proyecto en general apunta a entornos cerrados y especializados de NVIDIA, lo cual se aleja de la meta de construir proyectos personales con APIs gratuitas, modelos propios ligeros o automatizaciones web estándar.
