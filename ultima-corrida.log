@@ -2,23 +2,32 @@
   inicio_corrida = dt.datetime.utcnow().isoformat() + "Z"
 /home/runner/work/agente-revisor/agente-revisor/revisor.py:183: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   limite = (dt.datetime.utcnow() - dt.timedelta(days=14)).isoformat() + "Z"
-Por revisar: 15 | en cola total: 379
-→ google/styleguide
+Por revisar: 15 | en cola total: 375
+→ google-gemini/gemini-cli
+→ google/gson
   503: espero 60s y reintento
-→ google/elephant-goldfish-model
 → NVIDIA/NemoClaw
+→ google/fonts
 → google-deepmind/mujoco
-→ NVIDIA/Megatron-LM
-→ NVIDIA/TensorRT-LLM
   503: espero 60s y reintento
-  503: espero 120s y reintento
+→ NVIDIA/Megatron-LM
+  503: espero 60s y reintento
+→ NVIDIA/TensorRT-LLM
 → google/ax
-→ google/or-tools
-→ NVIDIA/TensorRT
-→ google/oss-fuzz
-→ google/guice
-→ NVIDIA/cosmos
-→ google/sentencepiece
 → google/osv-scanner
-→ google/go-github
-Pendientes en cola: 364
+→ google/skia
+  429: espero 60s y reintento
+  429: espero 120s y reintento
+  Gemini falló: HTTP Error 429: Too Many Requests
+→ NVIDIA/cutlass
+  503: espero 60s y reintento
+  429: espero 120s y reintento
+  Gemini falló: HTTP Error 429: Too Many Requests
+→ google/adk-recipes
+→ google/auto
+→ google/benchmark
+→ NVIDIA/garak
+  429: espero 60s y reintento
+  429: espero 120s y reintento
+  Gemini falló: HTTP Error 429: Too Many Requests
+Pendientes en cola: 360

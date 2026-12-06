@@ -5,6 +5,7 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 
 ## Utilidad alta
 
+- [NVIDIA/garak](2026-12-06/NVIDIA_garak.md) (2026-12-06) — garak es un escáner gratuito de vulnerabilidades para modelos de lenguaje grande (LLM) que prueba si se pueden hacer fallar de formas no deseadas.
 - [NVIDIA/SkillSpector](2026-12-03/NVIDIA_SkillSpector.md) (2026-12-03) — SkillSpector es un escáner de seguridad de NVIDIA que revisa habilidades de agentes de IA (como MCP, Claude Code y Codex) en busca de riesgos antes de instalarlas, y esta versión actualiza sus modelos de IA predeterminados y refuerza la detección de archivos y rutas peligrosas.
 - [google/adk-python](2026-12-03/google_adk-python.md) (2026-12-03) — Google lanzó actualizaciones de su herramienta gratuita de Python para crear y evaluar agentes de IA, con mejoras en la verificación de respuestas y en los clasificadores de decisiones.
 - [google-deepmind/mujoco](2026-12-03/google-deepmind_mujoco.md) (2026-12-03) — MuJoCo es un simulador de física que se actualizó con mejoras en colisiones de objetos flexibles, cámaras USD, modo sueño y su visor web.
@@ -25,6 +26,8 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 
 ## Utilidad media
 
+- [google/skia](2026-12-06/google_skia.md) (2026-12-06) — Skia es una biblioteca de gráficos 2D de Google para dibujar texto, formas e imágenes.
+- [google/adk-recipes](2026-12-06/google_adk-recipes.md) (2026-12-06) — Actualización que mitiga fallos de seguridad (SSRF) al descargar documentos e introduce la versión 0.5.0 del agente AQuA con soporte para analizar archivos de trayectorias (formato ATIF).
 - [google/elephant-goldfish-model](2026-12-05/google_elephant-goldfish-model.md) (2026-12-05) — Este repositorio es un complemento de código abierto para diseñar y revisar software con agentes.
 - [google/gson](2026-12-05/google_gson.md) (2026-12-05) — Gson es una biblioteca de Java que convierte objetos Java a texto JSON y viceversa.
 - [google-deepmind/mujoco](2026-12-05/google-deepmind_mujoco.md) (2026-12-05) — MuJoCo, un simulador de física gratuito de Google DeepMind, agregó modelos de conectores reales, mejoró su consola de depuración y optimizó el cálculo de colisiones.
@@ -120,6 +123,13 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 
 ## Utilidad baja
 
+- [google/gson](2026-12-06/google_gson.md) (2026-12-06) — Actualización rutinaria de varias dependencias internas y herramientas de desarrollo dentro de la biblioteca Java Gson.
+- [NVIDIA/NemoClaw](2026-12-06/NVIDIA_NemoClaw.md) (2026-12-06) — Se corrigieron los scripts internos de publicación para que solo tomen en cuenta versiones anteriores que pertenezcan a la rama principal (`main`).
+- [google-deepmind/mujoco](2026-12-06/google-deepmind_mujoco.md) (2026-12-06) — Se corrigió el formato de un comentario en el código para que no falle al generar la documentación.
+- [NVIDIA/Megatron-LM](2026-12-06/NVIDIA_Megatron-LM.md) (2026-12-06) — Actualización profunda del motor de inferencia y entrenamiento distribuido de NVIDIA, sumando soporte para modelos gigantes K-EXAONE MoE y refinando el muestreo de texto.
+- [NVIDIA/cutlass](2026-12-06/NVIDIA_cutlass.md) (2026-12-06) — CUTLASS 4.9.0 es una herramienta de NVIDIA para crear programas rápidos de álgebra lineal en tarjetas gráficas NVIDIA, especialmente multiplicación de matrices.
+- [google/auto](2026-12-06/google_auto.md) (2026-12-06) — Colección de herramientas para Java que generan código de forma automática y que ahora corrige un error al manejar excepciones en tipos genéricos.
+- [google/benchmark](2026-12-06/google_benchmark.md) (2026-12-06) — Una biblioteca en C++ desarrollada por Google para medir con precisión el tiempo y rendimiento de pequeñas funciones de código.
 - [google-gemini/gemini-cli](2026-12-05/google-gemini_gemini-cli.md) (2026-12-05) — Se actualizó el contenedor Docker a Node.js 22 con empaquetado directo y se actualizaron dependencias internas.
 - [google/guava](2026-12-05/google_guava.md) (2026-12-05) — Optimizaciones internas en la librería Java de Google para ahorrar memoria en mapas de datos y reducir el tamaño de código web compilado.
 - [google/googletest](2026-12-05/google_googletest.md) (2026-12-05) — GoogleTest mejoró su función para comprobar si una lista o colección en C++ está vacía, permitiendo usarla aunque no tenga medidor de tamaño (`size()`).
