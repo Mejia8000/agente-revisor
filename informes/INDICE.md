@@ -28,6 +28,8 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 
 - [google/skia](2026-12-06/google_skia.md) (2026-12-06) — Skia es una biblioteca de gráficos 2D de Google para dibujar texto, formas e imágenes.
 - [google/adk-recipes](2026-12-06/google_adk-recipes.md) (2026-12-06) — Actualización que mitiga fallos de seguridad (SSRF) al descargar documentos e introduce la versión 0.5.0 del agente AQuA con soporte para analizar archivos de trayectorias (formato ATIF).
+- [NVIDIA/auto-ontology](2026-12-06/NVIDIA_auto-ontology.md) (2026-12-06) — Actualización centrada en evitar que la IA genere consultas SQL vacías sin tablas reales, mejoras al analizar alias de SQL y rediseño visual de la interfaz.
+- [google/osv-scanner](2026-12-06/google_osv-scanner.md) (2026-12-06) — Es una herramienta en Go que revisa las librerías de tus programas para avisarte si tienen fallos de seguridad conocidos.
 - [google/elephant-goldfish-model](2026-12-05/google_elephant-goldfish-model.md) (2026-12-05) — Este repositorio es un complemento de código abierto para diseñar y revisar software con agentes.
 - [google/gson](2026-12-05/google_gson.md) (2026-12-05) — Gson es una biblioteca de Java que convierte objetos Java a texto JSON y viceversa.
 - [google-deepmind/mujoco](2026-12-05/google-deepmind_mujoco.md) (2026-12-05) — MuJoCo, un simulador de física gratuito de Google DeepMind, agregó modelos de conectores reales, mejoró su consola de depuración y optimizó el cálculo de colisiones.
@@ -130,6 +132,16 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 - [NVIDIA/cutlass](2026-12-06/NVIDIA_cutlass.md) (2026-12-06) — CUTLASS 4.9.0 es una herramienta de NVIDIA para crear programas rápidos de álgebra lineal en tarjetas gráficas NVIDIA, especialmente multiplicación de matrices.
 - [google/auto](2026-12-06/google_auto.md) (2026-12-06) — Colección de herramientas para Java que generan código de forma automática y que ahora corrige un error al manejar excepciones en tipos genéricos.
 - [google/benchmark](2026-12-06/google_benchmark.md) (2026-12-06) — Una biblioteca en C++ desarrollada por Google para medir con precisión el tiempo y rendimiento de pequeñas funciones de código.
+- [google/skills](2026-12-06/google_skills.md) (2026-12-06) — Es un conjunto de guías y comandos para diagnosticar y solucionar problemas de redes en Google Cloud.
+- [google/elephant-goldfish-model](2026-12-06/google_elephant-goldfish-model.md) (2026-12-06) — Actualización menor de dependencias técnicas en el sitio web de documentación del proyecto.
+- [NVIDIA/NemoClaw](2026-12-06/NVIDIA_NemoClaw.md) (2026-12-06) — Sistema de NVIDIA para ejecutar agentes de IA de forma aislada y segura, que en este cambio solo actualizó una imagen técnica de Docker.
+- [google-deepmind/mujoco](2026-12-06/google-deepmind_mujoco.md) (2026-12-06) — Actualización del motor de física MuJoCo que acelera la detección de colisiones con SIMD, corrige contactos duplicados en mallas deformables y ajusta sensores de contacto.
+- [NVIDIA/TensorRT-LLM](2026-12-06/NVIDIA_TensorRT-LLM.md) (2026-12-06) — Actualización interna de mantenimiento que pone al día librerías secundarias y desactiva dos pruebas automatizadas que estaban fallando.
+- [google/sentencepiece](2026-12-06/google_sentencepiece.md) (2026-12-06) — Se actualizaron las ayudas de tipo en Python para que las funciones que abren archivos acepten rutas modernas (como `pathlib.Path`) sin mostrar advertencias.
+- [google/skia](2026-12-06/google_skia.md) (2026-12-06) — Actualización interna de pruebas y de las dependencias de gráficos Vulkan en el motor gráfico Skia.
+- [google/go-cloud](2026-12-06/google_go-cloud.md) (2026-12-06) — Actualización a la versión 0.50.0 que añade control de transporte HTTP en almacenamiento, nuevas opciones por llamada en cifrado y correcciones en bases de datos y colas.
+- [NVIDIA/cudf](2026-12-06/NVIDIA_cudf.md) (2026-12-06) — Librería para manipular tablas de datos a gran escala aprovechando la aceleración por tarjetas gráficas NVIDIA (GPU).
+- [google/pprof](2026-12-06/google_pprof.md) (2026-12-06) — Herramienta y librería en Go para analizar, visualizar y comparar datos de consumo de CPU, memoria y rendimiento de programas.
 - [google-gemini/gemini-cli](2026-12-05/google-gemini_gemini-cli.md) (2026-12-05) — Se actualizó el contenedor Docker a Node.js 22 con empaquetado directo y se actualizaron dependencias internas.
 - [google/guava](2026-12-05/google_guava.md) (2026-12-05) — Optimizaciones internas en la librería Java de Google para ahorrar memoria en mapas de datos y reducir el tamaño de código web compilado.
 - [google/googletest](2026-12-05/google_googletest.md) (2026-12-05) — GoogleTest mejoró su función para comprobar si una lista o colección en C++ está vacía, permitiendo usarla aunque no tenga medidor de tamaño (`size()`).
