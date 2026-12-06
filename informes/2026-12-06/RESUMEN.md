@@ -1,0 +1,10 @@
+- **baja** · [google/gson](google_gson.md) — Actualización rutinaria de varias dependencias internas y herramientas de desarrollo dentro de la biblioteca Java Gson.
+- **baja** · [NVIDIA/NemoClaw](NVIDIA_NemoClaw.md) — Se corrigieron los scripts internos de publicación para que solo tomen en cuenta versiones anteriores que pertenezcan a la rama principal (`main`).
+- **baja** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — Se corrigió el formato de un comentario en el código para que no falle al generar la documentación.
+- **baja** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — Actualización profunda del motor de inferencia y entrenamiento distribuido de NVIDIA, sumando soporte para modelos gigantes K-EXAONE MoE y refinando el muestreo de texto.
+- **media** · [google/skia](google_skia.md) — Skia es una biblioteca de gráficos 2D de Google para dibujar texto, formas e imágenes.
+- **baja** · [NVIDIA/cutlass](NVIDIA_cutlass.md) — CUTLASS 4.9.0 es una herramienta de NVIDIA para crear programas rápidos de álgebra lineal en tarjetas gráficas NVIDIA, especialmente multiplicación de matrices.
+- **media** · [google/adk-recipes](google_adk-recipes.md) — Actualización que mitiga fallos de seguridad (SSRF) al descargar documentos e introduce la versión 0.5.0 del agente AQuA con soporte para analizar archivos de trayectorias (formato ATIF).
+- **baja** · [google/auto](google_auto.md) — Colección de herramientas para Java que generan código de forma automática y que ahora corrige un error al manejar excepciones en tipos genéricos.
+- **baja** · [google/benchmark](google_benchmark.md) — Una biblioteca en C++ desarrollada por Google para medir con precisión el tiempo y rendimiento de pequeñas funciones de código.
+- **alta** · [NVIDIA/garak](NVIDIA_garak.md) — garak es un escáner gratuito de vulnerabilidades para modelos de lenguaje grande (LLM) que prueba si se pueden hacer fallar de formas no deseadas.
