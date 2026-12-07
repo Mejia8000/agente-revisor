@@ -26,6 +26,12 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 
 ## Utilidad media
 
+- [google/styleguide](2026-12-07/google_styleguide.md) (2026-12-07) — Google actualizó su guía de estilo para el lenguaje Go con reglas y ejemplos sobre cómo escribir pruebas correctamente.
+- [google-deepmind/mujoco](2026-12-07/google-deepmind_mujoco.md) (2026-12-07) — MuJoCo es un simulador de física de propósito general de Google DeepMind que se actualizó con correcciones de errores, mejoras de velocidad y cambios internos que rompen compatibilidad con código antiguo.
+- [google/osv-scanner](2026-12-07/google_osv-scanner.md) (2026-12-07) — osv-scanner es un escáner de vulnerabilidades escrito en Go que consulta la base de datos pública de osv.dev.
+- [google/skia](2026-12-07/google_skia.md) (2026-12-07) — Skia es una librería gratuita de Google para dibujar gráficos 2D como texto, formas e imágenes, y esta revisión solo actualiza dependencias internas y elimina pruebas de desenfoque.
+- [NVIDIA/cudf](2026-12-07/NVIDIA_cudf.md) (2026-12-07) — cuDF-polars ahora configura por defecto 16 hilos de kvikio para leer archivos Parquet locales en el backend MULTI_POLL.
+- [google/adk-go](2026-12-07/google_adk-go.md) (2026-12-07) — El kit de herramientas google/adk-go, escrito en Go para crear agentes de IA, se actualizó de la versión 2.8.0 a la 2.9.0.
 - [google/skia](2026-12-06/google_skia.md) (2026-12-06) — Skia es una biblioteca de gráficos 2D de Google para dibujar texto, formas e imágenes.
 - [google/adk-recipes](2026-12-06/google_adk-recipes.md) (2026-12-06) — Actualización que mitiga fallos de seguridad (SSRF) al descargar documentos e introduce la versión 0.5.0 del agente AQuA con soporte para analizar archivos de trayectorias (formato ATIF).
 - [NVIDIA/auto-ontology](2026-12-06/NVIDIA_auto-ontology.md) (2026-12-06) — Actualización centrada en evitar que la IA genere consultas SQL vacías sin tablas reales, mejoras al analizar alias de SQL y rediseño visual de la interfaz.
@@ -125,6 +131,8 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 
 ## Utilidad baja
 
+- [NVIDIA/NemoClaw](2026-12-07/NVIDIA_NemoClaw.md) (2026-12-07) — NVIDIA/NemoClaw eliminó su infraestructura de pruebas para Jetson y actualizó imágenes y límites de pruebas automáticas.
+- [NVIDIA/TensorRT-LLM](2026-12-07/NVIDIA_TensorRT-LLM.md) (2026-12-07) — TensorRT-LLM es una herramienta de NVIDIA para ejecutar modelos de lenguaje grandes de forma eficiente en tarjetas gráficas NVIDIA mediante una API de Python.
 - [google/gson](2026-12-06/google_gson.md) (2026-12-06) — Actualización rutinaria de varias dependencias internas y herramientas de desarrollo dentro de la biblioteca Java Gson.
 - [NVIDIA/NemoClaw](2026-12-06/NVIDIA_NemoClaw.md) (2026-12-06) — Se corrigieron los scripts internos de publicación para que solo tomen en cuenta versiones anteriores que pertenezcan a la rama principal (`main`).
 - [google-deepmind/mujoco](2026-12-06/google-deepmind_mujoco.md) (2026-12-06) — Se corrigió el formato de un comentario en el código para que no falle al generar la documentación.

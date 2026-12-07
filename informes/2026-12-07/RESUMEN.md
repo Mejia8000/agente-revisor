@@ -1,0 +1,8 @@
+- **media** · [google/styleguide](google_styleguide.md) — Google actualizó su guía de estilo para el lenguaje Go con reglas y ejemplos sobre cómo escribir pruebas correctamente.
+- **baja** · [NVIDIA/NemoClaw](NVIDIA_NemoClaw.md) — NVIDIA/NemoClaw eliminó su infraestructura de pruebas para Jetson y actualizó imágenes y límites de pruebas automáticas.
+- **media** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — MuJoCo es un simulador de física de propósito general de Google DeepMind que se actualizó con correcciones de errores, mejoras de velocidad y cambios internos que rompen compatibilidad con código antiguo.
+- **baja** · [NVIDIA/TensorRT-LLM](NVIDIA_TensorRT-LLM.md) — TensorRT-LLM es una herramienta de NVIDIA para ejecutar modelos de lenguaje grandes de forma eficiente en tarjetas gráficas NVIDIA mediante una API de Python.
+- **media** · [google/osv-scanner](google_osv-scanner.md) — osv-scanner es un escáner de vulnerabilidades escrito en Go que consulta la base de datos pública de osv.dev.
+- **media** · [google/skia](google_skia.md) — Skia es una librería gratuita de Google para dibujar gráficos 2D como texto, formas e imágenes, y esta revisión solo actualiza dependencias internas y elimina pruebas de desenfoque.
+- **media** · [NVIDIA/cudf](NVIDIA_cudf.md) — cuDF-polars ahora configura por defecto 16 hilos de kvikio para leer archivos Parquet locales en el backend MULTI_POLL.
+- **media** · [google/adk-go](google_adk-go.md) — El kit de herramientas google/adk-go, escrito en Go para crear agentes de IA, se actualizó de la versión 2.8.0 a la 2.9.0.
