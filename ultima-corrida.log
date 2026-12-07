@@ -2,27 +2,37 @@
   inicio_corrida = dt.datetime.utcnow().isoformat() + "Z"
 /home/runner/work/agente-revisor/agente-revisor/revisor.py:183: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   limite = (dt.datetime.utcnow() - dt.timedelta(days=14)).isoformat() + "Z"
-Por revisar: 15 | en cola total: 370
-→ google/skills
-  503: espero 60s y reintento
-  503: espero 120s y reintento
-  Gemini falló: HTTP Error 503: Service Unavailable
+Por revisar: 15 | en cola total: 366
+→ google-gemini/gemini-cli
+→ google/styleguide
+  Gemini falló: The read operation timed out
 → google/elephant-goldfish-model
 → NVIDIA/NemoClaw
-  503: espero 60s y reintento
-  503: espero 120s y reintento
+  Gemini falló: The read operation timed out
+→ google/fonts
+→ google/filament
 → NVIDIA/auto-ontology
 → google-deepmind/mujoco
+  503: espero 60s y reintento
+  429: espero 120s y reintento
+  Gemini falló: HTTP Error 503: Service Unavailable
 → NVIDIA/Megatron-LM
 → NVIDIA/TensorRT-LLM
-→ google/ax
-→ google/or-tools
+  429: espero 60s y reintento
+  429: espero 120s y reintento
+  Gemini falló: The read operation timed out
 → google/sentencepiece
 → google/osv-scanner
-→ google/skia
-→ google/go-cloud
-→ NVIDIA/cudf
   503: espero 60s y reintento
+  429: espero 120s y reintento
+  Gemini falló: HTTP Error 429: Too Many Requests
+→ google/skia
+  Gemini falló: The read operation timed out
+→ NVIDIA/cudf
+  429: espero 60s y reintento
+  Gemini falló: The read operation timed out
+→ google/adk-go
+  429: espero 60s y reintento
   503: espero 120s y reintento
-→ google/pprof
-Pendientes en cola: 355
+  Gemini falló: HTTP Error 429: Too Many Requests
+Pendientes en cola: 351
