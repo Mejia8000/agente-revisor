@@ -1,42 +1,32 @@
 # NVIDIA/NemoClaw
 
-_Se revisaron los cambios: 2 commits, 43 archivos._
+_Repositorio muy grande: se leyó solo el README._
 
-EN UNA LÍNEA: NVIDIA/NemoClaw eliminó su infraestructura de pruebas para Jetson y actualizó imágenes y límites de pruebas automáticas.
-UTILIDAD: baja
+EN UNA LÍNEA: Herramienta de NVIDIA para configurar y ejecutar agentes de inteligencia artificial de forma segura y aislada mediante archivos YAML.
+
+UTILIDAD: Media
 
 ## Qué es
-Hechos:
-- Repositorio de NVIDIA con 23,163 estrellas.
-- Su descripción dice que sirve para ejecutar agentes como Hermes, LangChain Deep Agents y OpenClaw dentro de NVIDIA OpenShell con inferencia administrada.
-- Contiene flujos de trabajo automáticos (GitHub Actions) para pruebas de extremo a extremo.
+Es un programa creado por NVIDIA que permite desplegar agentes de inteligencia artificial (como OpenClaw o Hermes) dentro de entornos protegidos y aislados (llamados *sandboxes* en OpenShell). Toda la configuración (modelos, permisos de red y herramientas) se define en un único archivo de texto (YAML) y se administra desde la terminal o mediante código en Rust.
 
-## Qué cambió
-Hechos:
-- Se borró la infraestructura de pruebas para el hardware Jetson (llamada jetson-nvmap-gpu): pruebas, documentación, contratos de despacho, clientes de despacho y jobs del flujo de trabajo principal.
-- Se eliminó la opción allow_jetson_dispatch del flujo de trabajo e2e.yaml.
-- Se eliminó el job jetson-nvmap-gpu de la lista de trabajos y de la selección automática de pruebas.
-- Se renombraron archivos de despacho: de jetson-dispatch-client.mts y jetson-dispatch-contract.mts a dispatch-client.mts y dispatch-contract.mts.
-- Se actualizaron los identificadores de versión (digests) de las imágenes pi-sandbox para linux/amd64 y linux/arm64.
-- Se redujeron los límites máximos de conteo de pruebas y aserciones en ci/e2e-assertion-budget.json.
-- Se eliminaron referencias a JETSON_DISPATCH_URL; se conserva DGX_STATION_DISPATCH_URL.
-Suposiciones (sin confirmar):
-- Que NVIDIA dejó de ejecutar pruebas automáticas en dispositivos Jetson desde este repositorio.
+## Qué hay nuevo
+* **Flujo de trabajo basado en archivos YAML:** Sustituye los comandos anteriores; ahora se describe cómo se quiere el sistema, se previsualizan los cambios con `nemoclaw plan` y se aplican con `nemoclaw apply`.
+* **Modificaciones en vivo:** Permite corregir ciertos ajustes (como puertos de red) y actualizar el contenedor activo sin tener que recrearlo todo desde cero.
+* **Reinicio de agentes:** Posibilidad de volver a iniciar un agente detenido en su mismo entorno sin borrar sus archivos.
+* **Múltiples agentes a la vez:** Capacidad de definir varios agentes distintos en un mismo archivo YAML, cada uno en su propio espacio aislado.
+* **Soporte para Kubernetes y OpenShift:** Permite desplegar los contenedores de los agentes como *pods* en clústeres empresariales.
 
 ## Cosas útiles
-Hechos:
-- El material muestra ejemplos de código TypeScript y Bash para flujos de despacho y pruebas, pero están enfocados en la infraestructura interna de NVIDIA.
-- No se muestran modelos, APIs ni herramientas gratis listos para usar en proyectos externos.
+* **Conexión con modelos gratuitos y locales:** Es compatible con herramientas locales como Ollama, llama.cpp y vLLM, además de puntos de acceso remotos.
+* **Ampliación con herramientas:** Permite conectar servidores de herramientas estándar (MCP) y carpetas de habilidades (*skills*).
+* **Ejemplos listos para usar:** Cuenta con recetas comunitarias de ejemplo, como un asistente técnico de NVIDIA (*NV Tech Assistant*) y un agente de investigación profunda (*Deep Research Worker*).
+* **Herramientas de desarrollo:** Ofrece una herramienta de terminal (CLI) y una librería de código (SDK) en lenguaje Rust.
 
 ## Avisos
-Hechos:
-- El repositorio parece ser una herramienta interna de NVIDIA para validar sus propios agentes y OpenShell, no una biblioteca pública para desarrolladores externos.
-- Algunos archivos eliminados tenían encabezado de licencia Apache-2.0.
-- El material no muestra información de costos.
-Suposiciones (sin confirmar):
-- Que usar este repositorio en proyectos propios puede requerir claves de NVIDIA, cuentas de NVIDIA o hardware específico, pero eso no está confirmado en el material.
+* **Licencia:** Utiliza la licencia de código abierto Apache-2.0.
+* **Requisitos y plataformas:** En ordenadores Mac con chips Apple Silicon o equipos Windows con procesador ARM64, no hay instalador directo y es necesario compilar el programa manualmente desde el código fuente (en Windows requiere usar WSL2).
+* **Riesgo de pérdida de datos:** Si un despliegue falla y se reintenta, el sistema puede borrar los archivos del entorno anterior al crear uno nuevo. Además, guardar archivos no recupera automáticamente una conversación anterior.
+* **Costos:** El programa es gratuito y permite usar modelos locales sin costo, pero si se conecta a modelos o servicios en la nube de pago, habrá costos asociados *(el costo del uso de infraestructura OpenShell fuera del entorno local queda sin confirmar)*.
 
 ## ¿Sirve para sus proyectos?
-No. El material muestra que es un sistema de pruebas y validación interno de NVIDIA para sus propios agentes y OpenShell. No incluye modelos, APIs ni conectores listos para integrar en proyectos personales con IA gratis, apps web o automatizaciones. Además, los cambios recientes eliminan soporte para pruebas en hardware Jetson.
-
-_(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_
+**Sí.** Sirve porque permite conectar agentes a modelos locales gratuitos mediante Ollama o llama.cpp y enlazar APIs externas de manera ordenada. Sin embargo, para proyectos personales pequeños o apps web sencillas puede ser demasiado complejo, ya que está pensado para gestionar entornos aislados y contenedores avanzados en lugar de ser un simple conector de scripts.

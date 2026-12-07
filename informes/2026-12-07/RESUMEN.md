@@ -6,3 +6,18 @@
 - **media** · [google/skia](google_skia.md) — Skia es una librería gratuita de Google para dibujar gráficos 2D como texto, formas e imágenes, y esta revisión solo actualiza dependencias internas y elimina pruebas de desenfoque.
 - **media** · [NVIDIA/cudf](NVIDIA_cudf.md) — cuDF-polars ahora configura por defecto 16 hilos de kvikio para leer archivos Parquet locales en el backend MULTI_POLL.
 - **media** · [google/adk-go](google_adk-go.md) — El kit de herramientas google/adk-go, escrito en Go para crear agentes de IA, se actualizó de la versión 2.8.0 a la 2.9.0.
+- **baja** · [google-gemini/gemini-cli](google-gemini_gemini-cli.md) — Se añadió un script interno de mantenimiento para marcar contenedores antiguos en el registro de Google Cloud.
+- **baja** · [google/guava](google_guava.md) — Corrección de errores de bloqueo en la memoria caché concurrente de Java y optimizaciones internas en la librería Guava de Google.
+- **baja** · [google/styleguide](google_styleguide.md) — Google corrigió un ejemplo en su guía de estilo de TypeScript sobre cómo nombrar archivos e importar elementos.
+- **baja** · [google/langextract](google_langextract.md) — Librería de Python para extraer datos estructurados de textos mediante IA, que actualizó una prueba interna de la API de OpenAI.
+- **baja** · [google/elephant-goldfish-model](google_elephant-goldfish-model.md) — Herramienta de agentes para documentar y revisar software que ahora reporta con exactitud si un agente no logró leer parte del código.
+- **media** · [google/skills](google_skills.md) — El repositorio google/skills agregó skills nuevas para Google Cloud ML Diagnostics, soporte de Amazon Redshift en migración de datos, mejoras en Cloud Run y actualizaciones de Genkit y logging de seguridad.
+- **media** · [NVIDIA/NemoClaw](NVIDIA_NemoClaw.md) — Herramienta de NVIDIA para configurar y ejecutar agentes de inteligencia artificial de forma segura y aislada mediante archivos YAML.
+- **media** · [google/adk-python](google_adk-python.md) — ver informe
+- **baja** · [google/fonts](google_fonts.md) — Corrección de caracteres invisibles en un archivo interno de mantenimiento del catálogo de Google Fonts.
+- **baja** · [google/filament](google_filament.md) — Actualización del motor de gráficos 3D Filament que optimiza el manejo de sombras en materiales, ajusta formatos en OpenGL y repara pruebas automáticas.
+- **baja** · [NVIDIA/auto-ontology](NVIDIA_auto-ontology.md) — Plataforma de NVIDIA que conecta agentes de inteligencia artificial a bases de datos empresariales mediante grafos y reglas semánticas, evitando que el modelo use consultas desactualizadas.
+- **baja** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — Actualización del simulador de física MuJoCo que optimiza la velocidad del motor matemático y mejora la precisión en materiales deformables y renderizado 3D.
+- **baja** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — Megatron-LM incorpora correcciones clave de seguridad en su servidor de inferencia y optimiza el consumo de memoria en el entrenamiento de modelos a gran escala.
+- **baja** · [NVIDIA/TensorRT-LLM](NVIDIA_TensorRT-LLM.md) — Actualización del motor de inferencia de NVIDIA con mejoras para arquitecturas Blackwell/GB300, optimizaciones en modelos MoE (como DeepSeek-V4.1) y ajustes internos de atención rápida.
+- **baja** · [google/ax](google_ax.md) — Google actualizó su runtime de agentes AX a la versión 0.4.0 y agregó un script para publicar versiones de forma automática.
