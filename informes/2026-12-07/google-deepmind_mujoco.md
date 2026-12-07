@@ -1,42 +1,30 @@
 # google-deepmind/mujoco
 
-_Se revisaron los cambios: 5 commits, 44 archivos._
+_Se revisaron los cambios: 6 commits, 25 archivos._
 
-EN UNA LÍNEA: MuJoCo es un simulador de física de propósito general de Google DeepMind que se actualizó con correcciones de errores, mejoras de velocidad y cambios internos que rompen compatibilidad con código antiguo.
-UTILIDAD: media
+EN UNA LÍNEA: Actualización del simulador de física MuJoCo que optimiza la velocidad del motor matemático y mejora la precisión en materiales deformables y renderizado 3D.
+
+UTILIDAD: Baja
 
 ## Qué es
-- MuJoCo simula el movimiento y el contacto de cuerpos con múltiples articulaciones. (Hecho)
-- Es un proyecto de Google DeepMind con más de 18 000 estrellas en GitHub. (Hecho)
-- Incluye una versión para GPU llamada MuJoCo Warp. (Hecho)
-- Tiene enlaces para programar en C, C++, Python, C#, Unity y WebAssembly. (Hecho)
+MuJoCo es un motor de simulación física de código abierto (desarrollado por Google DeepMind) diseñado principalmente para robótica, biomecánica y entrenamiento de inteligencia artificial mediante aprendizaje por refuerzo.
 
 ## Qué cambió
-- Se eliminaron campos internos llamados `efm0_*` y `nefm0*` de la estructura del modelo y de MuJoCo Warp. Quien los usaba directamente debe cambiar a los campos `mjData.efm_K_*`. Esto rompe la compatibilidad con versiones anteriores. (Hecho)
-- Se agregó una opción nueva llamada `primalnoslip` para el motor de física. (Hecho)
-- Se corrigió un error: la compensación de gravedad de los actuadores ahora se aplica incluso si el modelo no tiene actuadores. (Hecho)
-- Se corrigió el sensor `e_kinetic`, que mostraba la energía cinética del paso anterior en lugar de la actual. (Hecho)
-- Se mejoró el solucionador de fricción para contactos con escalas muy diferentes. (Hecho)
-- Para telas 2D con solo curvatura, la métrica efectiva ahora se arma en una matriz estándar por paso, lo que acelera el solucionador CG entre 1.8 y 2.1 veces. (Hecho)
-- Se agregaron datos de casco a las mallas para hacer más rápidas las colisiones en GPU. (Hecho)
-- Se agregaron pruebas nuevas para gravedad sin actuadores, temporizadores de métrica discreta, IPC y energía cinética. (Hecho)
+- **Aceleración de cálculos (entre 5% y 23% más rápido en ciertas escenas con deformables):** Al usar el método de resolución "Newton" en tiempo discreto, el motor ahora se salta por defecto el cálculo de aceleraciones sin restricciones (`qacc_smooth`) y términos intermedios (`efc_b`), ahorrando operaciones innecesarias.
+- **Mejoras en varillas elásticas y deformables (1D flex):** Ahora se calcula y suma la energía de torsión y flexión en `mj_energyPos` tanto en la versión normal para procesador (CPU) como en la versión acelerada por tarjeta gráfica (MuJoCo Warp).
+- **Corrección en el renderizado gráfico (Filament):** Los campos de elevación (*heightfields*) ahora se dibujan usando los mismos dos triángulos por celda que usa el motor de colisiones físicas, evitando discrepancias entre lo que se ve y lo que choca.
+- **Mayor precisión numérica:** Se añadió un paso de ajuste final en la conversión de matrices de rotación a cuaterniones (`mju_mat2Rot`) para evitar saltos o impurezas numéricas microscópicas, y se corrigió el manejo de cuaterniones no normalizados en articulaciones esféricas/libres.
+- **Estabilidad en contactos (IPC):** Se ajustó la rigidez de contacto en mallas interpoladas para que la física no cambie de comportamiento simplemente por hacer la malla visual o geométrica más fina.
 
 ## Cosas útiles
-- Código fuente gratuito y público en GitHub (google-deepmind/mujoco). (Hecho)
-- Ejemplos de código en C y Python para gravedad de actuadores y medición de temporizadores. (Hecho)
-- Enlaces para usar MuJoCo en C#, Unity y navegadores web mediante WebAssembly. (Hecho)
-- Documentación de cambios en `doc/changelog.rst`. (Hecho)
+- **Código de física y matemáticas:** Rutinas optimizadas en C y Python (Warp) para cálculo de matrices y dinámica deformable.
+- **Instrucción de migración de código:** Si usas la API en C o Python y necesitas el valor `qacc_smooth`, debes invocar la función `mj_fwdAcceleration` justo después de `mj_forward`.
+- No ofrece modelos de lenguaje, ni APIs web de texto/visión gratuitas.
 
 ## Avisos
-- Cambio rompedor: los campos `efm0_*` ya no existen. Si su código los lee directamente, dejará de funcionar y debe usar `mjData.efm_K_*`. (Hecho)
-- Se necesita saber programar en C, C++ o Python para integrarlo en un proyecto. (Hecho)
-- La aceleración en GPU requiere NVIDIA CUDA y MuJoCo Warp. (Hecho)
-- El material revisado no muestra la licencia, por lo tanto no se confirma si hay costos o restricciones de uso (sin confirmar).
-- Algunos cambios pertenecen a una versión que aún no se ha lanzado. (Hecho)
+- **Riesgo de compatibilidad (Breaking change):** Si un programa existente dependía de leer directamente `mjData.qacc_smooth` o `mjData.efc_b` bajo el integrador discreto con Newton, ahora encontrará estos valores en cero a menos que ejecute la función correspondiente bajo demanda.
+- **Requisitos:** Requiere entorno de ejecución en C/C++ o Python, y dependencias especializadas de compilación gráfica o cálculo matricial.
+- **Licencia:** Apache 2.0 (código abierto, gratuito y de uso comercial permitido).
 
 ## ¿Sirve para sus proyectos?
-Sí, si sus proyectos personales con IA necesitan simulación física realista, por ejemplo para modelos propios o robótica, porque es gratuito y tiene ejemplos de código reutilizables.
-No, si solo busca conectores a APIs de IA o automatizaciones web simples, porque MuJoCo es un simulador de física, no una herramienta de conexión a APIs ni de automatización web.
-Tiene soporte para WebAssembly, sin confirmar que funcione fácilmente en todas las apps web sin configuración adicional (sin confirmar).
-
-_(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_
+No. Sus proyectos están enfocados en aplicaciones web, conectores para APIs de inteligencia artificial y automatizaciones. MuJoCo es un simulador físico orientado a robótica y cálculos mecánicos pesados, por lo que no aporta componentes utilizables para desarrollo web estándar ni flujos de datos con APIs. Solo tendría utilidad si a futuro decides crear un entorno de simulación 3D o robótica (sin confirmar).
