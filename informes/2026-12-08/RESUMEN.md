@@ -10,3 +10,16 @@
 - **media** · [google/or-tools](google_or-tools.md) — Google OR-Tools es una biblioteca gratuita de optimización y investigación de operaciones con enlaces para Python y otros lenguajes.
 - **baja** · [NVIDIA/TensorRT](NVIDIA_TensorRT.md) — NVIDIA corrigió un error en Polygraphy, parte de TensorRT, al rellenar tensores de PyTorch en el lado equivocado.
 - **baja** · [google/oss-fuzz](google_oss-fuzz.md) — OSS-Fuzz es una herramienta gratuita de Google que busca errores automáticamente en programas de código abierto usando pruebas con datos aleatorios.
+- **baja** · [google/guava](google_guava.md) — Actualización técnica de la librería Java de Google que corrige un fallo de sincronización en su sistema de caché, añade pruebas internas y arregla erratas en la documentación.
+- **baja** · [google/googletest](google_googletest.md) — GoogleTest corrigió un detalle de texto agregando dos puntos (":") que faltaban en un mensaje de error.
+- **baja** · [google/comprehensive-rust](google_comprehensive-rust.md) — Es un curso de Google para aprender a programar en Rust que en esta actualización solo corrigió errores de escritura y un enlace interno.
+- **baja** · [google/elephant-goldfish-model](google_elephant-goldfish-model.md) — Herramienta de agentes de IA para revisar y documentar software que ahora es más segura al evitar ejecutar código ajeno y mejora el filtrado de sus reportes.
+- **baja** · [google/skills](google_skills.md) — Se añadió una guía para que agentes de IA aprendan a diagnosticar y medir el rendimiento y patrones de consulta en Google Cloud Bigtable.
+- **baja** · [google/gson](google_gson.md) — Corrección de errores tipográficos y de redacción en los comentarios de documentación (Javadoc) de la biblioteca Gson para Java.
+- **baja** · [NVIDIA/NemoClaw](NVIDIA_NemoClaw.md) — Actualización interna de mantenimiento que simplifica el escaneo de seguridad con Grype, retira la mención a un servidor MCP roto y refuerza los requisitos de publicación.
+- **media** · [google/adk-python](google_adk-python.md) — Actualización del kit de herramientas de Google para crear agentes de IA con mejoras de rendimiento multiagente, mayor seguridad en sesiones y ajustes en APIs de Gemini y OpenAI.
+- **baja** · [google/filament](google_filament.md) — Motor gráfico 3D que corrige fallos al agrupar objetos para dibujar y mejora la sincronización de cargas en OpenGL.
+- **sin dato** · [NVIDIA/auto-ontology](NVIDIA_auto-ontology.md) — ver informe
+- **baja** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — MuJoCo optimiza la velocidad del motor físico y de rayos, renueva la física de telas 2D, permite elegir cámaras en el visor web y elimina ejecutables para Mac con Intel.
+- **baja** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — NVIDIA actualizó Megatron-LM, su código para entrenar modelos de lenguaje grandes, con mejoras en la exportación de modelos, la inferencia con imágenes y videos, y el entrenamiento distribuido.
+- **alta** · [google-gemini/cookbook](google-gemini_cookbook.md) — El repositorio google-gemini/cookbook ofrece ejemplos y guías para usar la API de Gemini de Google en notebooks listos para probar en Colab.

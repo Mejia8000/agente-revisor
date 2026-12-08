@@ -7,6 +7,7 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 
 - [NVIDIA/NemoClaw](2026-12-08/NVIDIA_NemoClaw.md) (2026-12-08) — NemoClaw es una herramienta de NVIDIA para ejecutar agentes de IA como Hermes y OpenClaw dentro de OpenShell con inferencia gestionada.
 - [google-gemini/cookbook](2026-12-08/google-gemini_cookbook.md) (2026-12-08) — El repositorio google-gemini/cookbook ofrece ejemplos y guías para usar la API de Gemini, y su cambio reciente solo eliminó un enlace roto de un notebook.
+- [google-gemini/cookbook](2026-12-08/google-gemini_cookbook.md) (2026-12-08) — El repositorio google-gemini/cookbook ofrece ejemplos y guías para usar la API de Gemini de Google en notebooks listos para probar en Colab.
 - [NVIDIA/garak](2026-12-06/NVIDIA_garak.md) (2026-12-06) — garak es un escáner gratuito de vulnerabilidades para modelos de lenguaje grande (LLM) que prueba si se pueden hacer fallar de formas no deseadas.
 - [NVIDIA/SkillSpector](2026-12-03/NVIDIA_SkillSpector.md) (2026-12-03) — SkillSpector es un escáner de seguridad de NVIDIA que revisa habilidades de agentes de IA (como MCP, Claude Code y Codex) en busca de riesgos antes de instalarlas, y esta versión actualiza sus modelos de IA predeterminados y refuerza la detección de archivos y rutas peligrosas.
 - [google/adk-python](2026-12-03/google_adk-python.md) (2026-12-03) — Google lanzó actualizaciones de su herramienta gratuita de Python para crear y evaluar agentes de IA, con mejoras en la verificación de respuestas y en los clasificadores de decisiones.
@@ -34,6 +35,7 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 - [NVIDIA/Megatron-LM](2026-12-08/NVIDIA_Megatron-LM.md) (2026-12-08) — NVIDIA actualizó Megatron-LM con soporte para convertir y entrenar modelos grandes como Ling 2.0, DiffusionGemma, Kimi K3, Inkling2 y Qwen4-Exp, además de mejorar la verificación de puntos de control y la selección de pasos de entrenamiento.
 - [NVIDIA/TensorRT-LLM](2026-12-08/NVIDIA_TensorRT-LLM.md) (2026-12-08) — TensorRT-LLM es una biblioteca de NVIDIA para optimizar y ejecutar modelos de lenguaje grandes en GPUs NVIDIA mediante una API de Python.
 - [google/or-tools](2026-12-08/google_or-tools.md) (2026-12-08) — Google OR-Tools es una biblioteca gratuita de optimización y investigación de operaciones con enlaces para Python y otros lenguajes.
+- [google/adk-python](2026-12-08/google_adk-python.md) (2026-12-08) — Actualización del kit de herramientas de Google para crear agentes de IA con mejoras de rendimiento multiagente, mayor seguridad en sesiones y ajustes en APIs de Gemini y OpenAI.
 - [google/styleguide](2026-12-07/google_styleguide.md) (2026-12-07) — Google actualizó su guía de estilo para el lenguaje Go con reglas y ejemplos sobre cómo escribir pruebas correctamente.
 - [google-deepmind/mujoco](2026-12-07/google-deepmind_mujoco.md) (2026-12-07) — MuJoCo es un simulador de física de propósito general de Google DeepMind que se actualizó con correcciones de errores, mejoras de velocidad y cambios internos que rompen compatibilidad con código antiguo.
 - [google/osv-scanner](2026-12-07/google_osv-scanner.md) (2026-12-07) — osv-scanner es un escáner de vulnerabilidades escrito en Go que consulta la base de datos pública de osv.dev.
@@ -146,6 +148,16 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 - [google-deepmind/mujoco](2026-12-08/google-deepmind_mujoco.md) (2026-12-08) — Ajustes internos de compilación y optimización para el simulador de física MuJoCo.
 - [NVIDIA/TensorRT](2026-12-08/NVIDIA_TensorRT.md) (2026-12-08) — NVIDIA corrigió un error en Polygraphy, parte de TensorRT, al rellenar tensores de PyTorch en el lado equivocado.
 - [google/oss-fuzz](2026-12-08/google_oss-fuzz.md) (2026-12-08) — OSS-Fuzz es una herramienta gratuita de Google que busca errores automáticamente en programas de código abierto usando pruebas con datos aleatorios.
+- [google/guava](2026-12-08/google_guava.md) (2026-12-08) — Actualización técnica de la librería Java de Google que corrige un fallo de sincronización en su sistema de caché, añade pruebas internas y arregla erratas en la documentación.
+- [google/googletest](2026-12-08/google_googletest.md) (2026-12-08) — GoogleTest corrigió un detalle de texto agregando dos puntos (":") que faltaban en un mensaje de error.
+- [google/comprehensive-rust](2026-12-08/google_comprehensive-rust.md) (2026-12-08) — Es un curso de Google para aprender a programar en Rust que en esta actualización solo corrigió errores de escritura y un enlace interno.
+- [google/elephant-goldfish-model](2026-12-08/google_elephant-goldfish-model.md) (2026-12-08) — Herramienta de agentes de IA para revisar y documentar software que ahora es más segura al evitar ejecutar código ajeno y mejora el filtrado de sus reportes.
+- [google/skills](2026-12-08/google_skills.md) (2026-12-08) — Se añadió una guía para que agentes de IA aprendan a diagnosticar y medir el rendimiento y patrones de consulta en Google Cloud Bigtable.
+- [google/gson](2026-12-08/google_gson.md) (2026-12-08) — Corrección de errores tipográficos y de redacción en los comentarios de documentación (Javadoc) de la biblioteca Gson para Java.
+- [NVIDIA/NemoClaw](2026-12-08/NVIDIA_NemoClaw.md) (2026-12-08) — Actualización interna de mantenimiento que simplifica el escaneo de seguridad con Grype, retira la mención a un servidor MCP roto y refuerza los requisitos de publicación.
+- [google/filament](2026-12-08/google_filament.md) (2026-12-08) — Motor gráfico 3D que corrige fallos al agrupar objetos para dibujar y mejora la sincronización de cargas en OpenGL.
+- [google-deepmind/mujoco](2026-12-08/google-deepmind_mujoco.md) (2026-12-08) — MuJoCo optimiza la velocidad del motor físico y de rayos, renueva la física de telas 2D, permite elegir cámaras en el visor web y elimina ejecutables para Mac con Intel.
+- [NVIDIA/Megatron-LM](2026-12-08/NVIDIA_Megatron-LM.md) (2026-12-08) — NVIDIA actualizó Megatron-LM, su código para entrenar modelos de lenguaje grandes, con mejoras en la exportación de modelos, la inferencia con imágenes y videos, y el entrenamiento distribuido.
 - [NVIDIA/NemoClaw](2026-12-07/NVIDIA_NemoClaw.md) (2026-12-07) — NVIDIA/NemoClaw eliminó su infraestructura de pruebas para Jetson y actualizó imágenes y límites de pruebas automáticas.
 - [NVIDIA/TensorRT-LLM](2026-12-07/NVIDIA_TensorRT-LLM.md) (2026-12-07) — TensorRT-LLM es una herramienta de NVIDIA para ejecutar modelos de lenguaje grandes de forma eficiente en tarjetas gráficas NVIDIA mediante una API de Python.
 - [google-gemini/gemini-cli](2026-12-07/google-gemini_gemini-cli.md) (2026-12-07) — Se añadió un script interno de mantenimiento para marcar contenedores antiguos en el registro de Google Cloud.
@@ -276,6 +288,7 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 
 ## Utilidad sin dato
 
+- [NVIDIA/auto-ontology](2026-12-08/NVIDIA_auto-ontology.md) (2026-12-08) — ver informe
 - [google/adk-python](2026-12-05/google_adk-python.md) (2026-12-05) — ver informe
 - [NVIDIA/NemoClaw](2026-12-05/NVIDIA_NemoClaw.md) (2026-12-05) — ver informe
 - [NVIDIA/auto-ontology](2026-11-29/NVIDIA_auto-ontology.md) (2026-11-29) — ver informe

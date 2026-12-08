@@ -1,44 +1,49 @@
 # google-gemini/cookbook
 
-_Se revisaron los cambios: 1 commits, 1 archivos._
+_Se revisaron los cambios: 3 commits, 15 archivos._
 
-EN UNA LÍNEA: El repositorio google-gemini/cookbook ofrece ejemplos y guías para usar la API de Gemini, y su cambio reciente solo eliminó un enlace roto de un notebook.
+EN UNA LÍNEA: El repositorio google-gemini/cookbook ofrece ejemplos y guías para usar la API de Gemini de Google en notebooks listos para probar en Colab.
 UTILIDAD: alta
 
 ## Qué es
 Hechos:
-- Es un repositorio llamado google-gemini/cookbook.
-- Contiene ejemplos y guías para usar la API de Gemini.
-- Tiene 18 167 estrellas.
-- Un notebook llamado Animated_Story_Video_Generation_gemini.ipynb explica cómo crear un video de historia animada con varias APIs de Google y librerías de código abierto.
-- Ese notebook dice que necesita una API key válida y que se instalen las dependencias antes de usarlo en Google Colab.
+- Es un repositorio público de Google con ejemplos y guías para la API de Gemini.
+- Tiene 18 167 estrellas en GitHub.
+- Contiene notebooks (.ipynb) que se pueden abrir en Google Colab sin instalar nada.
+- Incluye guías de autenticación, generación de imágenes, audio, video, texto y razonamiento.
 
 Suposiciones (sin confirmar):
-- Que el repositorio es oficial de Google.
-- Que el notebook funciona exactamente como dice sin hacer cambios.
+- Ninguna en esta sección.
 
 ## Qué cambió
 Hechos:
-- Se eliminó un enlace al sitio web vastai.ai del notebook Animated_Story_Video_Generation_gemini.ipynb.
-- El mensaje del commit indica que ese enlace estaba muerto.
+- Se quitaron los quickstarts de Veo y ahora redirigen a Omni Flash.
+- Se actualizó el modelo de imágenes de Nano Banana 2.1 a Nano Banana 3 (`gemini-nano-banana-3`).
+- Se agregó el notebook "Promptable visual perception" para segmentación de imágenes, profundidad y normales 3D.
+- En el notebook de conteo de tokens, ahora se sube un archivo de audio con la Files API antes de contar sus tokens.
+- Se eliminaron menciones a Veo en varios notebooks y se reemplazaron por Omni.
+- Se actualizaron los números de ejemplo de los contadores de tokens.
+- Se agregaron menciones a los modelos Gemini 4 Hydrogen, Gemini 4 Neon y Genie 4 en la lista de novedades.
 
 Suposiciones (sin confirmar):
-- Ninguna adicional relevante.
+- Que los nuevos contadores de tokens reflejan un cambio en el modelo y no solo en los datos de ejemplo.
+- Que Nano Banana 3 está disponible para todos los usuarios del repositorio.
 
 ## Cosas útiles
-- Ejemplos de código en notebooks para usar la API de Gemini.
-- Uso posible de Google Colab para ejecutar los ejemplos sin instalar nada en tu computadora.
-- Mención de librerías de código abierto (no se especifican cuáles en este material).
+- Notebook "Get Started" para conectar a la API de Gemini con una API key.
+- Ejemplo de código para subir archivos de audio con la Files API y contar tokens.
+- Notebook "Promptable visual perception" para analizar imágenes (segmentación, profundidad, normales 3D).
+- Guías de Webhooks, Batch API, Function Calling y Live API para crear automatizaciones y apps web.
+- Todos los ejemplos se pueden probar en Google Colab.
 
 ## Avisos
-- Se necesita una API key válida de Google Gemini.
-- Hay que instalar dependencias antes de ejecutar el notebook.
-- Está pensado para correr en Google Colab.
-- El uso de las APIs de Google puede tener costos o límites de uso (sin confirmar montos exactos en este material).
-- No se menciona la licencia en este material.
-- El enlace eliminado ya no funciona.
+- Se necesita una API key de Google para usar la API de Gemini.
+- Algunos modelos y niveles de uso son de pago (por ejemplo, se menciona que Gemini 4 Neon está en un nivel de pago; Hydrogen está en niveles gratis y de pago).
+- No se muestra la licencia del repositorio en el material revisado (sin confirmar).
+- Los costos exactos de la API no están en este material (sin confirmar).
+- Los modelos de Google pueden cambiar o dejar de estar disponibles sin aviso (sin confirmar).
 
 ## ¿Sirve para sus proyectos?
-Sí. Sirve para proyectos personales con IA gratis, conectores a APIs, apps web y automatizaciones porque brinda ejemplos de código reutilizables de la API de Gemini. Debes considerar que necesitas una API key y que algunos servicios de Google pueden tener costo o límites de uso.
+Sí. Sirve para proyectos personales con IA gratis porque ofrece notebooks listos para conectar a la API de Gemini, ejemplos de código reutilizable en Python y opciones para automatizaciones (webhooks, batch, function calling). También sirve para apps web que quieran integrar generación de imágenes, audio o texto. Hay que revisar qué funciones son gratis y cuáles pagan antes de empezar.
 
 _(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_

@@ -1,33 +1,39 @@
 # google/adk-python
 
-_Se revisaron los cambios: 14 commits, 46 archivos._
+_Se revisaron los cambios: 16 commits, 60 archivos._
 
-EN UNA LÍNEA: Kit de herramientas de Google en Python para crear agentes de inteligencia artificial que ahora actualiza instrucciones en tiempo real y soporta el nuevo SDK de OpenAI.
+EN UNA LÍNEA: Actualización del kit de herramientas de Google para crear agentes de IA con mejoras de rendimiento multiagente, mayor seguridad en sesiones y ajustes en APIs de Gemini y OpenAI.
 
-UTILIDAD: Media
+UTILIDAD: Media (útil si desarrollas en Python y buscas conectar modelos de IA con herramientas y APIs externas).
 
 ## Qué es
-Es el kit oficial de desarrollo de agentes de Google para Python (ADK). Sirve para programar asistentes y agentes inteligentes que pueden usar herramientas, ejecutar código, conectarse a modelos de lenguaje y automatizar tareas complejas.
+Es el kit oficial de desarrollo de Google (en lenguaje Python) para crear, evaluar y poner a funcionar "agentes" de inteligencia artificial. Permite que modelos como Google Gemini u OpenAI ejecuten herramientas externas (como consultar APIs, buscar en bases de datos o ejecutar código) y colaboren entre sí en tareas complejas.
 
 ## Qué cambió
-* **Actualización en vivo de instrucciones y herramientas:** En conexiones continuas (modo "Live"), ahora el sistema puede cambiar las reglas del agente o la lista de herramientas disponibles según cambie el estado de la conversación (pensado principalmente para Gemini 3 o superior).
-* **Compatibilidad ampliada con OpenAI:** Se actualizó la configuración para permitir el uso de la versión 3.x de la librería oficial de OpenAI (`openai>=2.20,<4`).
-* **Mejor traducción de datos a texto (JSON):** Se corrigió la función que prepara el texto para el usuario (`to_user_content`); ahora acepta fechas, números decimales, identificadores UUID y diccionarios complejos sin romperse, transformándolos a formato JSON limpio.
-* **Respuestas de funciones más limpias:** En los ejemplos que se le pasan al modelo ("few-shot"), las respuestas de las funciones ahora se envían en formato JSON sin campos vacíos innecesarios.
-* **Manejo de errores y cancelaciones:** Si una petición de streaming falla o el usuario cancela la tarea, el sistema ahora preserva el error original de la API en lugar de ocultarlo con un fallo de lectura.
-* **Mejoras en ejecución de código:** El ejecutor de código dentro de contenedores (Docker) ahora maneja correctamente archivos vinculados ("hard links") sin superar los límites de tamaño.
+En los últimos 16 cambios se corrigieron fallos y se optimizó el sistema:
+- **Mayor velocidad en conversaciones multiagente:** Se redujo entre un 9% y un 16% el tiempo de procesamiento en turnos largos al evitar copias de datos y validaciones redundantes de mensajes entre agentes.
+- **Fijación de versión en Gemini:** Ahora las llamadas a la API de desarrollo de Gemini fuerzan la versión `v1beta` por petición (aplicado a generación de texto, sesiones de voz/audio, caché de contexto e interacciones).
+- **Mejora para OpenAI:** Las instrucciones del sistema se colocan como el primer mensaje de tipo "desarrollador" para aprovechar el guardado en caché de modelos nuevos. Además, se descarta el parámetro no soportado `stop_sequences` con una advertencia en lugar de fallar con error HTTP 400.
+- **Validación de herramientas REST (OpenAPI):** Las llamadas a APIs externas ahora rechazan parámetros de ruta vacíos, con solo espacios o nulos (`None`) antes de enviar la petición.
+- **Mayor seguridad en ejecución de código:** El identificador del entorno donde se ejecuta código ahora se calcula combinando obligatoriamente la aplicación, el usuario y la sesión, impidiendo que una sesión manipule o acceda al entorno de otra.
+- **Control estricto en transferencia entre agentes:** Ya no se permite transferir el control por error a subagentes configurados exclusivamente para tareas delegadas puntuales (`task` o `single_turn`).
+- **Protección de herramientas del sistema:** Se ignoran herramientas externas cuyos nombres con prefijo colisionen con herramientas internas del sistema (como `transfer_to_agent`).
+- **Avisos de configuración en Vertex AI:** Se advierte al usuario si intenta usar múltiples nombres de aplicaciones apuntando a un mismo motor de sesiones que no las aísla internamente.
 
 ## Cosas útiles
-* **Compatibilidad con modelos:** Se puede conectar tanto con la API de Gemini como con la API de OpenAI (incluyendo servidores locales o proveedores gratuitos compatibles con el formato de OpenAI).
-* **Código de referencia para herramientas dinámicas:** En la documentación nueva (`live/context_updates`) se muestra cómo cambiar las herramientas de un agente a mitad de conversación (por ejemplo, ocultar una función hasta que el usuario se identifique).
-* **Conversión de datos:** La función `to_user_content` sirve como referencia de código para convertir estructuras de datos avanzadas de Python en mensajes válidos para LLMs.
+- **Conexión lista a Gemini:** Facilita usar la API de Google Gemini (que cuenta con nivel gratuito para desarrolladores) sin lidiar manualmente con la gestión de sesiones o versiones `v1beta`.
+- **Integrador de APIs REST (`RestApiTool` / `OpenAPIToolset`):** Permite convertir una especificación de API estándar (OpenAPI) en herramientas que la IA puede llamar de forma automática y validada.
+- **Caché de contexto:** Código integrado para reutilizar contexto largo en Gemini sin reenviarlo en cada turno.
+- **Gestores de sesiones ligeros:** Incluye servicios de sesión en memoria (`InMemorySessionService`) y SQLite para guardar el historial sin costo de servidores externos.
 
 ## Avisos
-* **Licencia:** Apache 2.0 (código abierto, permite uso personal y comercial).
-* **Límites de funciones en vivo:** La actualización de contexto en conexiones abiertas solo está soportada en modelos específicos de Gemini ("Gemini 3 o superior"); en otros modelos esta función se desactiva.
-* **Costos y servicios de nube:** Aunque la librería es gratuita, contiene conectores para servicios de pago de Google Cloud (BigQuery, Google Cloud Storage, Vertex AI). Si se usan modelos locales o claves con cuota gratuita (como Google AI Studio), no genera costos, pero se debe evitar configurar servicios de nube de pago.
-* **Requisitos:** Requiere Python con librerías modernas como Pydantic y asyncio.
+- **Requisitos:** Requiere programar en Python (requiere versiones modernas de Python 3, sin confirmar versión mínima exacta en este lote de cambios).
+- **Licencia:** Código abierto bajo licencia Apache 2.0 (gratuito para uso personal y comercial).
+- **Costos:** La librería es gratuita, pero las llamadas a APIs de modelos comerciales (OpenAI o Google Cloud Vertex AI) pueden tener costo si se superan las cuotas de prueba o gratuitas.
+- **Límites:** La API "Responses" de OpenAI ignora las secuencias de parada (`stop_sequences`). Los agentes en modo tarea delegada no admiten saltos directos de flujo mediante `transfer_to_agent`.
 
 ## ¿Sirve para sus proyectos?
-**Sí.** 
-Te sirve para tus aplicaciones web y automatizaciones porque permite crear agentes con lógica estructurada y conectarlos a modelos de IA. Es especialmente útil ahora que admite el SDK moderno de OpenAI y que facilita enviar datos comunes de aplicaciones web (como fechas y UUIDs) directamente al modelo sin que falle la conversión a texto. Solo debes tener la precaución de usarlo con proveedores de API gratuitos o modelos locales, evitando los módulos que dependen de la infraestructura empresarial de Google Cloud.
+**Sí**, sirve para tus proyectos si trabajas con Python:
+- **Conectores a APIs e IA gratis:** Te da una estructura directa para usar Gemini en su capa gratuita conectándolo a tus propias APIs mediante el lector de OpenAPI (`RestApiTool`).
+- **Apps web y automatizaciones:** Ofrece el motor para crear asistentes que recuerdan conversaciones (con bases de datos locales tipo SQLite o en memoria) y ejecutan tareas o herramientas paso a paso de forma confiable.
+*(Nota: Si tus aplicaciones web están hechas exclusivamente en JavaScript/Node.js o buscas herramientas visuales sin código, esta librería no te servirá directamente).*
