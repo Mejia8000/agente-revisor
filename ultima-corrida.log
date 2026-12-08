@@ -2,30 +2,46 @@
   inicio_corrida = dt.datetime.utcnow().isoformat() + "Z"
 /home/runner/work/agente-revisor/agente-revisor/revisor.py:183: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   limite = (dt.datetime.utcnow() - dt.timedelta(days=14)).isoformat() + "Z"
-Por revisar: 15 | en cola total: 369
+Por revisar: 15 | en cola total: 360
 → google-gemini/gemini-cli
   503: espero 60s y reintento
-  503: espero 120s y reintento
-→ google/guava
-→ google/styleguide
-→ google/langextract
 → google/elephant-goldfish-model
 → google/skills
+  503: espero 60s y reintento
   Gemini falló: The read operation timed out
 → NVIDIA/NemoClaw
-  No pude comparar, leo completo: HTTP Error 404: Not Found
+  429: espero 60s y reintento
+  429: espero 120s y reintento
+  Gemini falló: HTTP Error 503: Service Unavailable
 → google/adk-python
+  429: espero 60s y reintento
 → google/fonts
 → google/filament
-→ NVIDIA/auto-ontology
   503: espero 60s y reintento
-→ google-deepmind/mujoco
-  503: espero 60s y reintento
-  503: espero 120s y reintento
-→ NVIDIA/Megatron-LM
-→ NVIDIA/TensorRT-LLM
-→ google/ax
-  503: espero 60s y reintento
-  503: espero 120s y reintento
+  429: espero 120s y reintento
   Gemini falló: HTTP Error 429: Too Many Requests
-Pendientes en cola: 354
+→ google-deepmind/mujoco
+→ NVIDIA/Megatron-LM
+  429: espero 60s y reintento
+  429: espero 120s y reintento
+  Gemini falló: HTTP Error 429: Too Many Requests
+→ google-gemini/cookbook
+  429: espero 60s y reintento
+  429: espero 120s y reintento
+  Gemini falló: The read operation timed out
+→ NVIDIA/TensorRT-LLM
+  429: espero 60s y reintento
+  503: espero 120s y reintento
+  Gemini falló: HTTP Error 503: Service Unavailable
+→ google/ax
+→ google/or-tools
+  503: espero 60s y reintento
+  503: espero 120s y reintento
+  Gemini falló: HTTP Error 503: Service Unavailable
+→ NVIDIA/TensorRT
+  Gemini falló: The read operation timed out
+→ google/oss-fuzz
+  503: espero 60s y reintento
+  503: espero 120s y reintento
+  Gemini falló: HTTP Error 503: Service Unavailable
+Pendientes en cola: 345
