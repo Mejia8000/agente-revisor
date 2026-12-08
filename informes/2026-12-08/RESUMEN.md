@@ -1,0 +1,12 @@
+- **media** · [google-gemini/gemini-cli](google-gemini_gemini-cli.md) — Se eliminaron npm y npx de la imagen de Docker por defecto de Gemini CLI para hacerla más ligera, y se agregaron mejores mensajes de error y guías para reactivarlos.
+- **media** · [google/skills](google_skills.md) — Google agregó dos guías de diagnóstico para Google Cloud Integration Connectors: una sobre redes, Private Service Connect y DNS, y otra sobre autenticación, esquemas, eventos y facturación.
+- **alta** · [NVIDIA/NemoClaw](NVIDIA_NemoClaw.md) — NemoClaw es una herramienta de NVIDIA para ejecutar agentes de IA como Hermes y OpenClaw dentro de OpenShell con inferencia gestionada.
+- **media** · [google/adk-python](google_adk-python.md) — Kit de herramientas de Google en Python para crear agentes de inteligencia artificial que ahora actualiza instrucciones en tiempo real y soporta el nuevo SDK de OpenAI.
+- **baja** · [google/filament](google_filament.md) — Google actualizó su motor de gráficos 3D Filament para evitar que se cierre en máquinas virtuales con gráficos virgl.
+- **baja** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — Ajustes internos de compilación y optimización para el simulador de física MuJoCo.
+- **media** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — NVIDIA actualizó Megatron-LM con soporte para convertir y entrenar modelos grandes como Ling 2.0, DiffusionGemma, Kimi K3, Inkling2 y Qwen4-Exp, además de mejorar la verificación de puntos de control y la selección de pasos de entrenamiento.
+- **alta** · [google-gemini/cookbook](google-gemini_cookbook.md) — El repositorio google-gemini/cookbook ofrece ejemplos y guías para usar la API de Gemini, y su cambio reciente solo eliminó un enlace roto de un notebook.
+- **media** · [NVIDIA/TensorRT-LLM](NVIDIA_TensorRT-LLM.md) — TensorRT-LLM es una biblioteca de NVIDIA para optimizar y ejecutar modelos de lenguaje grandes en GPUs NVIDIA mediante una API de Python.
+- **media** · [google/or-tools](google_or-tools.md) — Google OR-Tools es una biblioteca gratuita de optimización y investigación de operaciones con enlaces para Python y otros lenguajes.
+- **baja** · [NVIDIA/TensorRT](NVIDIA_TensorRT.md) — NVIDIA corrigió un error en Polygraphy, parte de TensorRT, al rellenar tensores de PyTorch en el lado equivocado.
+- **baja** · [google/oss-fuzz](google_oss-fuzz.md) — OSS-Fuzz es una herramienta gratuita de Google que busca errores automáticamente en programas de código abierto usando pruebas con datos aleatorios.
