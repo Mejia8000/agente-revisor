@@ -1,39 +1,45 @@
 # NVIDIA/Megatron-LM
 
-_Se revisaron los cambios: 5 commits, 36 archivos._
+_Se revisaron los cambios: 8 commits, 73 archivos._
 
-EN UNA LÍNEA: NVIDIA actualizó Megatron-LM con soporte para convertir y entrenar modelos grandes como Ling 2.0, DiffusionGemma, Kimi K3, Inkling2 y Qwen4-Exp, además de mejorar la verificación de puntos de control y la selección de pasos de entrenamiento.
+EN UNA LÍNEA: NVIDIA actualizó Megatron-LM, su código para entrenar modelos de lenguaje grandes, con mejoras en la exportación de modelos, la inferencia con imágenes y videos, y el entrenamiento distribuido.
 
-UTILIDAD: media
+UTILIDAD: baja
 
 ## Qué es
-Megatron-LM es un repositorio de NVIDIA para investigación y entrenamiento de modelos transformer a gran escala. Tiene más de 18,000 estrellas en GitHub. Incluye "Megatron Bridge", una herramienta para convertir modelos entre Hugging Face y Megatron-Core. El código es gratuito y de código abierto (licencia Apache-2.0).
+- Es un repositorio de código de NVIDIA para investigar y entrenar modelos transformer a gran escala.
+- Tiene 18,655 estrellas en su plataforma de alojamiento.
+- Incluye código para entrenamiento, conversión de modelos de Hugging Face, inferencia con texto, imágenes y videos, y aprendizaje por refuerzo (RL).
+- Un archivo menciona la licencia Apache-2.0.
 
 ## Qué cambió
-Según los cambios mostrados:
-- Se corrigió un error en la verificación de integridad de puntos de control.
-- Se ajustó la selección del paso de entrenamiento (texto o visión-lenguaje) en el script run_recipe.py.
-- Se agregó soporte para convertir el modelo DiffusionGemma.
-- Se agregaron estimaciones de costo de cómputo (FLOPs) para Kimi K3, Inkling2 y capas decodizador personalizadas.
-- Las configuraciones de Ling 2.0 ahora se cargan como código remoto desde Hugging Face en lugar de incluirse localmente.
-- Se agregaron o actualizaron muchas pruebas unitarias para estas funciones.
+Hechos:
+- Se movió el script de comprobación de compatibilidad de API de `scripts/` a `tools/`.
+- Se actualizó la ruta del script de recetas: ahora está en `examples/bridge/recipes/run_recipe.py`.
+- Se mejoró la exportación de pesos a Safetensors: los rangos que no escriben ahora saltan cargas innecesarias de Hugging Face y los errores se comparten entre rangos para evitar que el programa se quede esperando.
+- Se agregó soporte para caché de prefijos y afinidad de medios en inferencia con imágenes y videos: se calculan claves de contenido por imagen o video y se colapsan tokens repetidos de medios al hacer hash del prompt.
+- Se reorganizó el código de wrappers de inferencia multimodal: se creó `MultimodalInferenceWrapperMixin` y se eliminó `utils.py`.
+- En el entrenamiento con aprendizaje por refuerzo, ahora se conservan los tokens de relleno (PAD) muestrados durante el entrenamiento GRPO y se pasan las longitudes reales de las secuencias al empaquetado.
+- Se agregaron muchas pruebas unitarias nuevas para exportación de modelos, inferencia multimodal, caché de prefijos y empaquetado de secuencias.
+
+Suposición: estos cambios hacen que la exportación de modelos grandes sea más estable en varias GPUs (sin confirmar).
+Suposición: los cambios de inferencia multimodal reducen el tiempo de respuesta al reusar cachés de imágenes y videos (sin confirmar).
 
 ## Cosas útiles
-- Código gratuito bajo licencia Apache-2.0.
-- Ejemplos de código para convertir modelos de Hugging Face a Megatron-Core (puentes o bridges).
-- Script de entrenamiento (run_recipe.py).
-- Estimadores de FLOPs para calcular el costo de modelos.
-- Pruebas unitarias que se pueden reutilizar como referencia.
+- Código para convertir modelos de Hugging Face a Megatron (`megatron/bridge`).
+- Herramienta para verificar cambios en la API (`tools/check_api_backwards_compatibility.py`).
+- Ejemplos de recetas de entrenamiento (`megatron/bridge/recipes`).
+- Código para inferencia con modelos de lenguaje visual (VLM) y Nemotron Omni.
+- Pruebas unitarias que sirven como referencia de cómo usar las APIs.
 
 ## Avisos
-- Requiere conocimientos avanzados de Python, PyTorch y entrenamiento de modelos de IA.
-- Varias pruebas solo funcionan si hay GPU con CUDA disponible.
-- No es una API lista para conectar a servicios web gratuitos; es una biblioteca de investigación para entrenamiento a gran escala.
-- Algunos modelos pueden requerir descargar checkpoints grandes de Hugging Face, lo que consume tiempo y almacenamiento.
-- Licencia Apache-2.0: permisiva, pero hay que revisar los términos si se usa con fines comerciales.
-- Está enfocado en el ecosistema de NVIDIA Megatron Core, por lo que puede no funcionar fuera de él sin adaptaciones.
+- Requiere conocimientos avanzados de entrenamiento distribuido y GPUs potentes.
+- No es una herramienta ligera para apps web simples o conectores a APIs; está enfocado en entrenamiento a escala.
+- Algunas rutas cambiaron (por ejemplo, `scripts/run_recipe.py` ahora está en `examples/bridge/recipes/run_recipe.py`), lo que puede romper scripts antiguos.
+- Solo se ve una mención a la licencia Apache-2.0 en un archivo; no se confirma para todo el repositorio (sin confirmar).
+- No hay mención de modelos gratuitos listos para usar; los modelos propios requieren infraestructura propia.
 
 ## ¿Sirve para sus proyectos?
-No. Sus proyectos son personales con IA gratis, conectores a APIs, modelos propios, apps web y automatizaciones. El material solo describe entrenamiento e investigación de modelos transformer grandes con Megatron-Core; no menciona conectores a APIs gratuitas, apps web ni automatizaciones sencillas (sin confirmar: el material no incluye información sobre esos usos). Además, varias partes del código requieren GPU (CUDA), lo que puede no estar disponible en proyectos personales sencillos (sin confirmar: se infiere de las pruebas, pero el material no dice que sea obligatorio para todos los usos).
+No. Este repositorio está diseñado para entrenamiento de modelos muy grandes con múltiples GPUs, no para proyectos personales con IA gratis, conectores a APIs, modelos propios ligeros, apps web o automatizaciones sencillas. Solo sería útil si se quiere entrenar modelos propios a gran escala y se tiene el hardware necesario.
 
 _(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_

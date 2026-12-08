@@ -1,41 +1,29 @@
 # NVIDIA/NemoClaw
 
-_Se revisaron los cambios: 26 commits, 183 archivos._
+_Se revisaron los cambios: 5 commits, 33 archivos._
 
-EN UNA LÍNEA: NemoClaw es una herramienta de NVIDIA para ejecutar agentes de IA como Hermes y OpenClaw dentro de OpenShell con inferencia gestionada.
+EN UNA LÍNEA: Actualización interna de mantenimiento que simplifica el escaneo de seguridad con Grype, retira la mención a un servidor MCP roto y refuerza los requisitos de publicación.
 
-UTILIDAD: alta
+UTILIDAD: Baja
 
 ## Qué es
-- Repositorio NVIDIA/NemoClaw con 23,166 estrellas (hecho).
-- Permite ejecutar agentes como Hermes, LangChain Deep Agents y OpenClaw dentro de NVIDIA OpenShell con inferencia gestionada (hecho, según la descripción del repositorio).
-- Incluye CLI, SDK, ejemplos de despliegue y documentación (hecho, según los archivos listados).
+NVIDIA NemoClaw es una plataforma para ejecutar agentes de inteligencia artificial (como Hermes o OpenClaw) dentro de entornos seguros y aislados (sandboxes mediante NVIDIA OpenShell), conectándolos con inferencia de modelos gestionada.
 
 ## Qué cambió
-- Se actualizó OpenTofu a la versión 1.13.11 (hecho, en versions.json y cambios de commits).
-- Se actualizó la imagen de runtime de llama.cpp a v1.1.1 (hecho, en cambios de commits y Dockerfile).
-- Se agregó documentación nueva sobre agentes de codificación, contribuciones comunitarias, ingeniería de documentación y licencia (hecho, archivos nuevos listados).
-- Se agregó un ejemplo de viaje en equipo con diseño de un solo archivo y diseño por capas (hecho, archivos nuevos en examples/).
-- Se cambió el flujo de publicación con verificación previa antes de firmar y empaquetar (hecho, cambios en .github/workflows/release.yml).
-- Se permite enviar una clave de API en la ruta de la solicitud (hecho, cambios en crates/nemoclaw-sdk y documentación).
-- Se movió la documentación de referencia de la rama "main" a la rama "v0" (hecho, cambios en fern/ y documentación).
-- Se eliminaron scripts de Python de CI y se agregó un script de shell para imágenes de Brev (hecho, cambios en .github/workflows y tools/ci/).
+- **Escaneo de seguridad simplificado:** Se eliminó un sistema propio en formato JSON para gestionar excepciones de vulnerabilidades y se reemplazó por la configuración nativa de la herramienta Grype (`grype-ignore.yaml`), además de combinar directamente los reportes SARIF que genera Grype.
+- **Retirada de servidor MCP en la documentación:** Se quitó la opción de consultar la documentación mediante un servidor MCP (Model Context Protocol), ya que devolvía error 404; ahora se indica a los agentes que lean directamente los archivos Markdown y el índice `llms.txt`.
+- **Control estricto de versiones:** Ahora el sistema de integración continua (`nemoclaw-build`) exige que exista una entrada de notas de la versión en `docs/changelog/` antes de permitir etiquetar y publicar una versión definitiva.
+- **Control de dependencias internas:** Se agregaron pruebas automáticas para evitar que los módulos internos de proveedores (*providers*) dependan directamente del paquete principal `nemoclaw-sdk`.
+- **Limpieza de pruebas:** Se eliminaron pruebas antiguas y simuladores complejos de flujos de trabajo de GitHub Actions.
 
 ## Cosas útiles
-- Modelos mencionados: Hermes, OpenClaw, LangChain Deep Agents (hecho, descripción del repositorio).
-- APIs: conectores a APIs de inferencia, incluido soporte para claves en la ruta de la solicitud (hecho, cambios en SDK y documentación).
-- Herramientas: CLI de NemoClaw, bundles para Linux, macOS y Windows, OpenTofu (hecho, flujos de liberación y instalación).
-- Ejemplos de código reutilizables: ejemplos de viaje en equipo, despliegues en Kubernetes, Docker y configuraciones de agentes (hecho, archivos en examples/ y docs/).
-- La utilidad para proyectos personales con IA gratis es sin confirmar (depende de los proveedores de modelos y claves API usados).
+- **Ejemplo de configuración de Grype:** El archivo `.github/security/grype-ignore.yaml` sirve como referencia práctica de cómo estructurar exclusiones de vulnerabilidades (CVEs fijados a versiones específicas) si usas Grype en tus propios contenedores.
+- **Rutas Markdown para agentes:** Muestra el patrón recomendado por el proyecto de exponer documentación limpia en formato Markdown plano (`.md`) e índices `llms.txt` para alimentar asistentes o agentes de código sin necesidad de servidores MCP adicionales.
 
 ## Avisos
-- Requisitos: Docker, CLI de GitHub (gh), cuenta de GitHub (hecho, docs/get-started/install.md).
-- Licencia: Apache-2.0 para el código original de NemoClaw; componentes como llama.cpp, Ollama y vLLM tienen sus propias licencias (hecho, docs/resources/license.md y NOTICE.md).
-- Costos: la inferencia con modelos alojados puede generar cargos según el proveedor (sin confirmar, depende del uso).
-- Límites: algunas funciones están sin calificar completa (hecho, docs/resources/limits.md).
-- Riesgos: `destroy` borra datos del sandbox sin pedir confirmación; la exportación no respalda archivos nativos ni historial de conversaciones (hecho, cambios en .agents/skills/ y documentación).
+- **Servidor MCP no disponible:** Si intentabas conectar asistentes de IA a la documentación de NemoClaw mediante MCP, no funcionará; debes usar las URLs en Markdown.
+- **Herramientas necesarias:** El sistema de compilación y empaquetado requiere Rust y herramientas específicas como Grype 0.121.3 si se ejecutan las auditorías locales.
+- **Licencia:** El repositorio utiliza la licencia Apache 2.0.
 
 ## ¿Sirve para sus proyectos?
-Sí, según el material revisado, porque incluye ejemplos reutilizables, CLI gratuita, soporte para modelos propios y conectores a APIs. Esta conclusión es sin confirmar para proyectos específicos hasta que se pruebe en su entorno.
-
-_(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_
+**No.** Esta actualización incluye exclusivamente cambios internos de infraestructura (flujos de trabajo de GitHub Actions, reglas de arquitectura en Rust y auditoría de vulnerabilidades en contenedores). No añade APIs gratuitas, ni modelos nuevos listos para usar, ni componentes para aplicaciones web o automatizaciones personales.
