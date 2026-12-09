@@ -5,6 +5,7 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 
 ## Utilidad alta
 
+- [google/adk-python](2026-12-09/google_adk-python.md) (2026-12-09) — Google ADK para Python es un kit de herramientas de código abierto para crear, evaluar y desplegar agentes de IA con control total, y recibió muchas actualizaciones recientes.
 - [NVIDIA/NemoClaw](2026-12-08/NVIDIA_NemoClaw.md) (2026-12-08) — NemoClaw es una herramienta de NVIDIA para ejecutar agentes de IA como Hermes y OpenClaw dentro de OpenShell con inferencia gestionada.
 - [google-gemini/cookbook](2026-12-08/google-gemini_cookbook.md) (2026-12-08) — El repositorio google-gemini/cookbook ofrece ejemplos y guías para usar la API de Gemini, y su cambio reciente solo eliminó un enlace roto de un notebook.
 - [google-gemini/cookbook](2026-12-08/google-gemini_cookbook.md) (2026-12-08) — El repositorio google-gemini/cookbook ofrece ejemplos y guías para usar la API de Gemini de Google en notebooks listos para probar en Colab.
@@ -22,13 +23,12 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 - [NVIDIA/garak](2026-11-28/NVIDIA_garak.md) (2026-11-28) — Garak es una herramienta gratuita de línea de comandos que busca fallos de seguridad en modelos de lenguaje (IA), como inyección de prompts o filtración de datos.
 - [google/adk-go](2026-11-28/google_adk-go.md) (2026-11-28) — ADK para Go es un kit de código abierto de Google para crear, evaluar y desplegar agentes de inteligencia artificial en el lenguaje Go.
 - [google/libphonenumber](2026-11-27/google_libphonenumber.md) (2026-11-27) — Google actualizó su librería para leer, escribir y validar números de teléfono de otros países en Java, C++ y JavaScript, corrigiendo errores y mejorando la detección de números con letras.
-- [google/guava](2026-11-26/google_guava.md) (2026-11-26) — Google simplificó su librería Guava para Java al usar clases estándar del lenguaje en lugar de copias propias.
-- [google/libphonenumber](2026-11-26/google_libphonenumber.md) (2026-11-26) — Es una librería de Google para leer, formatear y validar números de teléfono de cualquier país en Java, C++ y JavaScript.
-- [google-gemini/cookbook](2026-11-26/google-gemini_cookbook.md) (2026-11-26) — Es una colección de guías y ejemplos de Google para aprender a usar la Gemini API con código listo para probar.
-- [google/brotli](2026-11-26/google_brotli.md) (2026-11-26) — Brotli es una librería gratuita de compresión sin pérdida creada por Google que hace archivos más pequeños usando LZ77, codificación de Huffman y modelado de contexto.
 
 ## Utilidad media
 
+- [NVIDIA/NemoClaw](2026-12-09/NVIDIA_NemoClaw.md) (2026-12-09) — El repositorio NVIDIA/NemoClaw agregó una forma automática de etiquetar versiones de sus pull requests y actualizó sus guías de documentación para humanos y programas de inteligencia artificial.
+- [google-deepmind/mujoco](2026-12-09/google-deepmind_mujoco.md) (2026-12-09) — MuJoCo es un simulador de física general que recibió correcciones de errores, mejoras de velocidad en rayos y cambios en su caché de mallas y documentación.
+- [google/or-tools](2026-12-09/google_or-tools.md) (2026-12-09) — Google corrigió errores de cálculo con números muy grandes y agregó soporte para índices negativos en su herramienta gratuita de optimización OR-Tools.
 - [google-gemini/gemini-cli](2026-12-08/google-gemini_gemini-cli.md) (2026-12-08) — Se eliminaron npm y npx de la imagen de Docker por defecto de Gemini CLI para hacerla más ligera, y se agregaron mejores mensajes de error y guías para reactivarlos.
 - [google/skills](2026-12-08/google_skills.md) (2026-12-08) — Google agregó dos guías de diagnóstico para Google Cloud Integration Connectors: una sobre redes, Private Service Connect y DNS, y otra sobre autenticación, esquemas, eventos y facturación.
 - [google/adk-python](2026-12-08/google_adk-python.md) (2026-12-08) — Kit de herramientas de Google en Python para crear agentes de inteligencia artificial que ahora actualiza instrucciones en tiempo real y soporta el nuevo SDK de OpenAI.
@@ -134,16 +134,17 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 - [google/sentencepiece](2026-11-27/google_sentencepiece.md) (2026-11-27) — Una biblioteca rápida y de código abierto para entrenar y ejecutar tokenizadores de texto (dividir texto en subpalabras y reconstruirlo) orientada a modelos de lenguaje.
 - [google/osv-scanner](2026-11-27/google_osv-scanner.md) (2026-11-27) — Herramienta de seguridad que detecta y ayuda a corregir vulnerabilidades en las librerías de tus proyectos y contenedores usando la base de datos pública OSV.dev.
 - [google/go-github](2026-11-27/google_go-github.md) (2026-11-27) — Biblioteca oficial en Go para conectarse y automatizar todas las funciones de la API REST v3 de GitHub.
-- [google/comprehensive-rust](2026-11-26/google_comprehensive-rust.md) (2026-11-26) — Es un curso gratuito de Rust creado por el equipo de Android de Google para enseñar el lenguaje a programadores con experiencia.
-- [google/skills](2026-11-26/google_skills.md) (2026-11-26) — El repositorio google/skills agregó un complemento para Google Home y actualizó habilidades de API Gateway, solución de problemas de GKE/Kueue y configuración de Cloud Operator para agentes de IA.
-- [NVIDIA/NemoClaw](2026-11-26/NVIDIA_NemoClaw.md) (2026-11-26) — NVIDIA actualizó la documentación de NemoClaw, su herramienta para crear agentes de IA seguros dentro de OpenShell, y agregó una nueva forma de desplegarlos usando archivos YAML.
-- [google/adk-python](2026-11-26/google_adk-python.md) (2026-11-26) — El kit de herramientas ADK para Python recibió cambios internos en la escritura de tipos de datos y una función experimental para registrar el razonamiento de los modelos de IA.
-- [google/fonts](2026-11-26/google_fonts.md) (2026-11-26) — El repositorio de Google Fonts actualizó archivos de fuentes, metadatos y listas de tipografías disponibles para su catálogo público.
-- [google-deepmind/mujoco](2026-11-26/google-deepmind_mujoco.md) (2026-11-26) — MuJoCo es un simulador de física gratuito de Google DeepMind para robótica y movimiento, con versión para Python y navegador.
-- [NVIDIA/TensorRT-LLM](2026-11-26/NVIDIA_TensorRT-LLM.md) (2026-11-26) — TensorRT-LLM es una herramienta gratuita de NVIDIA para hacer correr modelos de lenguaje y generación de imágenes más rápido en tarjetas gráficas NVIDIA.
 
 ## Utilidad baja
 
+- [google/guava](2026-12-09/google_guava.md) (2026-12-09) — Corrección de fallos de sincronización en la caché y una mejora en cómo se convierten los mapas en texto dentro de la biblioteca de Java Guava.
+- [google/elephant-goldfish-model](2026-12-09/google_elephant-goldfish-model.md) (2026-12-09) — Se unificó la validación de plantillas de propuestas de cambio (Pull Requests) en GitHub Actions y se separaron las métricas de aislamiento en las pruebas.
+- [google/skills](2026-12-09/google_skills.md) (2026-12-09) — Se añadió una herramienta para analítica y enlaces en iOS nativo, y soporte para medir modelos de lenguaje (.litertlm) en procesadores Google Tensor de teléfonos Pixel.
+- [google/filament](2026-12-09/google_filament.md) (2026-12-09) — Filament es un motor de renderizado 3D en tiempo real que ahora permite indicar por qué se salta un frame para administrar mejor la memoria y las cachés.
+- [NVIDIA/Megatron-LM](2026-12-09/NVIDIA_Megatron-LM.md) (2026-12-09) — NVIDIA actualizó Megatron-LM con redondeo estocástico para parámetros BF16, mejoras en el entrenamiento distribuido FSDP v2 y soporte para LLaVA con normalización configurable.
+- [NVIDIA/TensorRT-LLM](2026-12-09/NVIDIA_TensorRT-LLM.md) (2026-12-09) — El repositorio NVIDIA/TensorRT-LLM recibió muchas actualizaciones de código, documentación y herramientas para ejecutar modelos de lenguaje grandes de forma eficiente en tarjetas NVIDIA GPU.
+- [google/ax](2026-12-09/google_ax.md) (2026-12-09) — Google agregó una guía rápida para ejecutar un agente de programación en su sistema AX de orquestación de agentes en un clúster local.
+- [google/oss-fuzz](2026-12-09/google_oss-fuzz.md) (2026-12-09) — Google actualizó OSS-Fuzz para usar solo Ubuntu 24.04, eliminó soporte de Ubuntu 20.04 y agregó un nuevo proyecto de pruebas automáticas en JavaScript.
 - [google/filament](2026-12-08/google_filament.md) (2026-12-08) — Google actualizó su motor de gráficos 3D Filament para evitar que se cierre en máquinas virtuales con gráficos virgl.
 - [google-deepmind/mujoco](2026-12-08/google-deepmind_mujoco.md) (2026-12-08) — Ajustes internos de compilación y optimización para el simulador de física MuJoCo.
 - [NVIDIA/TensorRT](2026-12-08/NVIDIA_TensorRT.md) (2026-12-08) — NVIDIA corrigió un error en Polygraphy, parte de TensorRT, al rellenar tensores de PyTorch en el lado equivocado.
@@ -282,9 +283,6 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 - [google/or-tools](2026-11-27/google_or-tools.md) (2026-11-27) — Google añadió y actualizó las guías de migración a la versión 10.0-rc.1 para sus herramientas de optimización de rutas y restricciones (CP-SAT).
 - [google/oss-fuzz](2026-11-27/google_oss-fuzz.md) (2026-11-27) — Actualización masiva de las imágenes de prueba a Ubuntu 24.04 con ajustes de compilación y la incorporación del proyecto Quinn.
 - [google/skia](2026-11-27/google_skia.md) (2026-11-27) — Una biblioteca de programación creada por Google para dibujar gráficos en dos dimensiones (texto, figuras e imágenes).
-- [google/googletest](2026-11-26/google_googletest.md) (2026-11-26) — GoogleTest es un framework gratuito de pruebas unitarias y mock para código C++.
-- [NVIDIA/Megatron-LM](2026-11-26/NVIDIA_Megatron-LM.md) (2026-11-26) — Megatron-LM es una biblioteca de NVIDIA para entrenar modelos de lenguaje grandes en muchas GPUs a la vez.
-- [NVIDIA/open-gpu-kernel-modules](2026-11-26/NVIDIA_open-gpu-kernel-modules.md) (2026-11-26) — Es el código fuente abierto de los controladores de kernel de NVIDIA para tarjetas gráficas en Linux.
 
 ## Utilidad sin dato
 
