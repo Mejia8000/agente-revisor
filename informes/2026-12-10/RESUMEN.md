@@ -1,0 +1,14 @@
+- **media** · [google-gemini/gemini-cli](google-gemini_gemini-cli.md) — Actualización del agente de terminal de Gemini con mayor seguridad en conexiones HTTPS, protección de variables de entorno y mejoras al importar configuraciones.
+- **baja** · [google/guava](google_guava.md) — Biblioteca de utilidades para Java de Google que actualiza detalles internos de concurrencia, rendimiento de memoria y seguridad al leer datos serializados.
+- **baja** · [google/googletest](google_googletest.md) — GoogleTest añadió una restricción para evitar comprobar secuencias de varios elementos en tablas hash en C++.
+- **media** · [NVIDIA/SkillSpector](NVIDIA_SkillSpector.md) — Una herramienta para revisar y escanear la seguridad de habilidades y complementos de agentes de IA que acaba de poner al día sus componentes internos.
+- **baja** · [google/elephant-goldfish-model](google_elephant-goldfish-model.md) — Plugin de código abierto para que agentes de inteligencia artificial diseñen y revisen especificaciones y código de software.
+- **media** · [google/skills](google_skills.md) — Guías oficiales de Google para asistentes de IA que añaden soporte para nuevos modelos de Gemini (imágenes y traducción en vivo) y corrigen configuraciones de red, BigQuery y Google Ads.
+- **baja** · [NVIDIA/NemoClaw](NVIDIA_NemoClaw.md) — Plataforma de NVIDIA para ejecutar y aislar agentes de IA (como OpenClaw y Hermes) en contenedores y entornos Kubernetes con inferencia gestionada.
+- **sin dato** · [google/adk-python](google_adk-python.md) — ver informe
+- **baja** · [google/filament](google_filament.md) — Motor de gráficos 3D en tiempo real que se actualiza a la versión 1.81.2 con mejoras de memoria en Android, shaders más pequeños para Vulkan y modelos de prueba con licencias abiertas.
+- **media** · [NVIDIA/auto-ontology](NVIDIA_auto-ontology.md) — Sistema de NVIDIA que ayuda a los agentes de IA a entender la estructura de bases de datos para consultar información de forma precisa.
+- **media** · [google/magika](google_magika.md) — Magika añade detección detallada de decenas de tipos de bases de datos SQLite y refuerza la seguridad técnica en sus procesos de publicación.
+- **baja** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — Actualización del motor de física de DeepMind con mejoras de rendimiento en objetos deformables (telas y cuerpos blandos) y correcciones para simulaciones aceleradas por GPU.
+- **baja** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — Actualización del motor de NVIDIA con aceleración para arquitectura Blackwell, ajustes en optimizadores avanzados, mejoras de seguridad y limpieza de código antiguo.
+- **media** · [google-gemini/cookbook](google-gemini_cookbook.md) — Correcciones de errores de código, enlaces caídos y ajustes en los ejemplos oficiales para usar la API de Gemini.
