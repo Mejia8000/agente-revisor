@@ -1,32 +1,40 @@
 # google/guava
 
-_Se revisaron los cambios: 5 commits, 21 archivos._
+_Se revisaron los cambios: 4 commits, 25 archivos._
 
-EN UNA LÍNEA: Biblioteca de utilidades para Java de Google que actualiza detalles internos de concurrencia, rendimiento de memoria y seguridad al leer datos serializados.
+EN UNA LÍNEA: Guava es una librería gratuita de Google para el lenguaje Java que se actualizó con mejoras internas y más documentación sobre grafos.
 
-UTILIDAD: Baja
+UTILIDAD: media
 
 ## Qué es
-Es Guava, una biblioteca de utilidades fundamentales desarrollada por Google para el lenguaje Java. Proporciona herramientas para colecciones de datos avanzadas, memoria caché local, concurrencia, funciones matemáticas y manejo de cadenas y bytes.
+Guava es un conjunto de librerías principales de Google para programar en Java. Tiene más de 51 mil estrellas en su repositorio público. Incluye herramientas para manejar colecciones de datos, grafos (estructuras de nodos y conexiones), caché y textos. Es de código abierto y sus archivos muestran la licencia Apache 2.0, que permite uso gratuito.
 
 ## Qué cambió
-En los últimos 5 cambios se aplicaron mejoras y correcciones técnicas internas:
-* **Corrección en caché (`LocalCache`):** Al vaciar la caché (`clear()`), ahora se obtiene el bloqueo de control antes de leer la cuenta de elementos, evitando errores cuando otro hilo escribe al mismo tiempo.
-* **Seguridad y validación al deserializar (`ImmutableSetMultimap`):** Se añade una verificación con `HashSet` para detectar claves duplicadas al reconstruir el objeto desde bytes y fallar de inmediato con `InvalidObjectException`, evitando transformaciones innecesarias de texto.
-* **Ahorro de memoria en colecciones:** Se eliminó la creación innecesaria de objetos intermedios (`ImmutableSortedAsList`) en `ImmutableSortedMap` y `RegularImmutableSortedMultiset`, leyendo directamente la lista de elementos interna.
-* **Lectura más rápida de bytes (`load32`):** Se optimizó la lectura de números enteros de 32 bits en memoria usando mecanismos modernos (`VarHandle` en versiones actuales de Java).
-* **Pruebas reactivadas:** Se volvieron a habilitar pruebas de partición de listas en el entorno J2KT (conversor de Java a Kotlin).
+Hechos (lo que muestra el material):
+- Se quitó el uso de un "HashSet" (conjunto para evitar repetir elementos) en el iterador "DistinctKeyIterator".
+- Se evitaron búsquedas innecesarias hacia atrás en los iteradores "NodeIterator" y "ValueForKeyIterator".
+- Al leer objetos guardados ("readObject"), ahora se usa el método "Platform.newHashMapWithExpectedSize" para reservar espacio desde el inicio.
+- Se borraron dos archivos de pruebas de velocidad: "UnsignedLongsBenchmark" y "UnsignedBytesBenchmark" (este último para Android). Fueron reemplazados internamente por pruebas con "JMH", una herramienta para medir rendimiento.
+- Se agregó más documentación sobre cómo crear tipos de grafos ("graph"), con ejemplos para grafos que se pueden cambiar y grafos que no se pueden cambiar (inmutables).
+- Se simplificaron dos funciones ("flatteningToImmutableListMultimap" y "flatteningToImmutableSetMultimap") para que guarden directamente en constructores ("Builder") de mapas múltiples inmutables. Se eliminó un mapa intermedio y una etapa extra de revisión con ".peek()". Siguen revisando que claves y valores no sean nulos, omiten claves vacías y respetan el orden de los elementos.
+
+Suposiciones (sin confirmar):
+- Que estos cambios hacen que la librería use menos memoria o corra más rápido.
+- Que "JMH" es una herramienta mejor que la anterior para medir velocidad.
 
 ## Cosas útiles
-* **Código reutilizable para pruebas de concurrencia:** El archivo `LocalCacheTest.java` contiene ejemplos de cómo probar carreras entre hilos usando `CountDownLatch`, `Thread.join()` y `AtomicReference` para capturar errores entre procesos paralelos.
-* No incluye modelos de inteligencia artificial, ni APIs externas, ni herramientas de integración listas para usar.
+- Librería gratuita y de código abierto (licencia Apache 2.0).
+- Código fuente en Java listo para reutilizar en proyectos Java.
+- Ejemplos de código para crear grafos con "GraphBuilder", "ImmutableGraph.copyOf" y "Graphs.copyOf".
+- Clases "ImmutableListMultimap.Builder" y "ImmutableSetMultimap.Builder" para crear colecciones inmutables de forma sencilla.
 
 ## Avisos
-* **Requisitos:** Requiere trabajar con el lenguaje de programación Java (JDK).
-* **Licencia:** Apache 2.0 (código abierto, gratis y permite uso comercial).
-* **Costos:** Ninguno, es completamente gratis.
-* **Límites:** Es una biblioteca de bajo nivel para desarrollo en Java; no es un programa listo para usar ni un servicio web.
+- Requisito: es necesario saber programar en Java. No sirve directamente en otros lenguajes como Python o JavaScript.
+- Licencia: Apache 2.0 (gratis, pero obliga a incluir avisos de copyright y licencia al usar el código).
+- No es una herramienta de inteligencia artificial ni un conector de API listo para usar; es una librería de propósito general para Java.
+- Puede aumentar el tamaño del proyecto si solo se necesita una función pequeña (sin confirmar).
 
 ## ¿Sirve para sus proyectos?
-No.
-* **Por qué:** No incluye conectores para APIs de inteligencia artificial, no gestiona modelos de IA propios ni ofrece funciones directas para automatizaciones. Solo sería útil si tus aplicaciones web o herramientas de backend estuvieran programadas en Java y necesitaras estructuras de datos o cachés en memoria local (sin confirmar qué lenguaje de programación utilizas en tus proyectos).
+Sí, solo si sus proyectos están escritos en Java. Guava ofrece herramientas útiles para colecciones, grafos y automatizaciones en Java, lo que puede ayudar en apps web y procesamiento de datos. No sirve si sus proyectos usan otro lenguaje diferente a Java.
+
+_(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_

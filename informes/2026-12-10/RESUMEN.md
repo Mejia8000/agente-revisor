@@ -12,3 +12,13 @@
 - **baja** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — Actualización del motor de física de DeepMind con mejoras de rendimiento en objetos deformables (telas y cuerpos blandos) y correcciones para simulaciones aceleradas por GPU.
 - **baja** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — Actualización del motor de NVIDIA con aceleración para arquitectura Blackwell, ajustes en optimizadores avanzados, mejoras de seguridad y limpieza de código antiguo.
 - **media** · [google-gemini/cookbook](google-gemini_cookbook.md) — Correcciones de errores de código, enlaces caídos y ajustes en los ejemplos oficiales para usar la API de Gemini.
+- **media** · [google/guava](google_guava.md) — Guava es una librería gratuita de Google para el lenguaje Java que se actualizó con mejoras internas y más documentación sobre grafos.
+- **baja** · [google/elephant-goldfish-model](google_elephant-goldfish-model.md) — Google reemplazó las plantillas de reportes de su plugin de software por formularios estructurados y agregó pruebas para validarlos.
+- **media** · [NVIDIA/NemoClaw](NVIDIA_NemoClaw.md) — NVIDIA lanzó NemoClaw v0.1.1 con OpenShell 0.1.12, nuevos controles de seguridad y muchas dependencias actualizadas.
+- **alta** · [google/adk-python](google_adk-python.md) — El kit de herramientas ADK para Python se actualizó para crear, evaluar y desplegar agentes de inteligencia artificial con más facilidad.
+- **baja** · [google/filament](google_filament.md) — El motor de gráficos 3D Filament actualizó su parte de Vulkan y su validación de materiales para fallar menos y reutilizar mejor recursos.
+- **media** · [google/magika](google_magika.md) — Google actualizó los procesos automáticos de prueba y publicación de Magika, su herramienta de IA para identificar tipos de archivo.
+- **media** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — MuJoCo ahora permite que varillas 1D se doblen y giren permanentemente, y reserva memoria para cálculos dispersos solo cuando se necesita.
+- **baja** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — El repositorio NVIDIA/Megatron-LM recibió cambios para entrenar modelos transformer a gran escala, incluyendo soporte para modelos híbridos, el modelo Inkling 2 Mini y mejoras en la inferencia y el registro de FLOPs.
+- **alta** · [google-gemini/cookbook](google-gemini_cookbook.md) — El repositorio google-gemini/cookbook ofrece ejemplos y guías para usar la API de Gemini y recientemente corrigió tres enlaces rotos en una guía de inicio.
+- **baja** · [NVIDIA/TensorRT-LLM](NVIDIA_TensorRT-LLM.md) — TensorRT-LLM de NVIDIA se actualizó a la versión 1.4.0rc7 con nuevos kernels para GPUs GB300 (SM103), cambios internos de módulos y ejemplos para Qwen4-35B-A3B.
