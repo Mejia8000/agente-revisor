@@ -1,32 +1,50 @@
 # google-deepmind/mujoco
 
-_Se revisaron los cambios: 24 commits, 119 archivos._
+_Se revisaron los cambios: 3 commits, 31 archivos._
 
-EN UNA LÍNEA: Actualización del motor de física de DeepMind con mejoras de rendimiento en objetos deformables (telas y cuerpos blandos) y correcciones para simulaciones aceleradas por GPU.
-UTILIDAD: Baja
+EN UNA LÍNEA: MuJoCo ahora permite que varillas 1D se doblen y giren permanentemente, y reserva memoria para cálculos dispersos solo cuando se necesita.
+UTILIDAD: media
 
 ## Qué es
-MuJoCo es un simulador de física avanzado, gratuito y de código abierto creado originalmente para robótica, biomecánica y animación. Permite calcular con gran precisión cómo chocan, se mueven o se doblan diferentes objetos mecánicos y materiales flexibles. Es muy utilizado por investigadores para entrenar sistemas de inteligencia artificial (aprendizaje por refuerzo) que deben interactuar con el mundo físico.
+Hechos:
+- MuJoCo es un simulador de física de propósito general para cuerpos rígidos y deformables con contacto.
+- El repositorio tiene 18,884 estrellas.
+- Se agregó soporte para plasticidad (deformación permanente) en varillas 1D mediante el parámetro yield en la etiqueta <elasticity>.
+- El estado plástico se almacena en mjData.plastic.
+- Se agregaron modelos de ejemplo: paperclip.xml y cable_knot.xml.
+- Se cambió el análisis simbólico Cholesky disperso (effCholReserve) para que se ejecute solo la primera vez que se necesita, no al inicio.
+
+Suposiciones (sin confirmar):
+- Que estos cambios hacen las simulaciones más rápidas o más estables.
+- Que los nuevos modelos de ejemplo funcionan correctamente en todos los sistemas.
 
 ## Qué cambió
-* **Nueva estructura para cáscaras y telas:** Se cambió el método matemático para representar superficies deformables delgadas (reemplazando la interpolación anterior por jaulas de triángulos ajustadas), lo que elimina errores de rigidez y mejora el cálculo de flexión y elasticidad.
-* **Mejora de velocidad en deformables:** Se optimizó el cálculo interno de fuerzas y matrices, logrando simulaciones en CPU entre un 11% y un 20% más rápidas para objetos flexibles.
-* **Correcciones en la aceleración por GPU (MJX y MuJoCo Warp):**
-  * Se corrigieron errores que producían valores inválidos (NaN) al calcular gradientes en tendones complejos.
-  * Se aseguró que los sensores de aceleración reporten datos correctos cuando no hay contactos o colisiones activas.
-* **Integración física más estable:** Se corrigió el cálculo de amortiguación en tendones y motores que conectan ramas distintas del mecanismo cinemático, evitando fuerzas artificiales que desestabilizaban la simulación.
-* **Identificación de sistemas (SysID):** Se corrigió un fallo donde los parámetros marcados como fijos ("congelados") no se aplicaban, y se evitó la pérdida de decimales al procesar señales que vienen originalmente en números enteros.
+Hechos:
+- Documentación actualizada en doc/XMLreference.rst y doc/changelog.rst sobre yield para varillas 1D y láminas 2D.
+- Código fuente modificado en src/engine/ para calcular doblado y torsión plástica en varillas 1D.
+- Archivos de MuJoCo Warp (Python/CUDA) actualizados para soportar estos cálculos en GPU.
+- Se agregaron los archivos model/plastic/paperclip.xml y model/plastic/cable_knot.xml.
+- Se actualizó model/plastic/README.md con ocho modelos de ejemplo.
+- Se cambiaron comentarios, constantes, includes y constness en user_objects.{h,cc} sin cambiar el comportamiento.
+- Se agregaron pruebas automáticas en test/engine/ y test/xml/.
+
+Suposiciones (sin confirmar):
+- Que los cambios de estilo en el código no introducen errores.
 
 ## Cosas útiles
-* **Ejemplos descargables listos para usar:** Incluye archivos de prueba nuevos y actualizados en la carpeta `model/flex/` que modelan conectores físicos reales (cables USB-C, Ethernet RJ45, latiguillos de fibra) y telas en movimiento.
-* **Herramientas de Python gratuitas:** Paquetes como `mujoco`, `mujoco.rollout` y `mjx` (para correr miles de simulaciones en paralelo en tarjetas gráficas usando JAX) disponibles vía `pip`.
+- Modelos gratis: model/plastic/paperclip.xml y model/plastic/cable_knot.xml.
+- Documentación técnica: doc/XMLreference.rst y doc/changelog.rst.
+- Código reutilizable: funciones en src/engine/engine_core_util.c y archivos de MuJoCo Warp para simular plasticidad en varillas.
+- Licencia visible en archivos nuevos: Apache License 2.0 (sin confirmar para todo el repositorio).
 
 ## Avisos
-* **Rompe compatibilidad con modelos antiguos:** Si usabas simulaciones de cáscaras deformables con las opciones `dof="quadratic"` o `equality="strain"`, ahora fallarán; el proyecto exige cambiar a `dof="trilinear"` y `elastic2d="both"`.
-* **Licencia y costos:** Es completamente gratuito bajo licencia Apache 2.0.
-* **Requisitos técnicos:** Para compilar desde código fuente requiere herramientas de C++ y CMake; para su versión acelerada por GPU requiere entornos compatibles con CUDA/JAX.
-* **Riesgos:** La simulación de físicas continuas es muy pesada en consumo de procesador o tarjeta gráfica si no se configuran bien los límites de paso de tiempo.
+- Requisitos: hay que compilar MuJoCo desde el código fuente para usar estos cambios.
+- Licencia: solo se ven los encabezados de algunos archivos nuevos; no se confirma la licencia completa del repositorio en este material (sin confirmar).
+- Costos: no hay información de precios en el material (sin confirmar).
+- Límites: en varillas 1D, el estiramiento no se incluye en la plasticidad; usar restricciones de borde o rigidez de borde para eso.
+- Riesgos: si el análisis Cholesky diferido falla, se usa un método alternativo (matrix-free), lo cual puede afectar el rendimiento o la precisión (sin confirmar magnitud).
 
 ## ¿Sirve para sus proyectos?
-**No.** 
-Sus proyectos están enfocados en aplicaciones web, automatizaciones y conectores de APIs o modelos de IA (como procesamiento de lenguaje o visión). MuJoCo no es una biblioteca para crear flujos web ni para conectar modelos de lenguaje; es un motor matemático pesado exclusivo para simulación física, robótica o gemelos digitales 3D. A menos que sus automatizaciones requieran específicamente simular el movimiento de un brazo robótico o probar piezas mecánicas en 3D, no le aportará utilidad.
+Sí, solo si sus proyectos personales con IA gratis incluyen simulación física de objetos blandos o cables que se doblan permanentemente, porque los modelos y el código son gratuitos y se pueden reutilizar. No, si solo hacen conectores a APIs, apps web o automatizaciones sin simulación física, porque MuJoCo es un simulador de física y no sirve para esas tareas.
+
+_(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_

@@ -1,30 +1,44 @@
 # NVIDIA/Megatron-LM
 
-_Se revisaron los cambios: 18 commits, 300 archivos._
+_Se revisaron los cambios: 9 commits, 62 archivos._
 
-EN UNA LÍNEA: Actualización del motor de NVIDIA con aceleración para arquitectura Blackwell, ajustes en optimizadores avanzados, mejoras de seguridad y limpieza de código antiguo.
-UTILIDAD: Baja
+EN UNA LÍNEA: El repositorio NVIDIA/Megatron-LM recibió cambios para entrenar modelos transformer a gran escala, incluyendo soporte para modelos híbridos, el modelo Inkling 2 Mini y mejoras en la inferencia y el registro de FLOPs.
+
+UTILIDAD: baja
 
 ## Qué es
-Es un sistema avanzado de NVIDIA en código abierto diseñado para entrenar y poner a funcionar modelos de inteligencia artificial gigantescos (como modelos de lenguaje tipo GPT) repartidos a lo largo de cientos o miles de tarjetas gráficas profesionales conectadas en red.
+- Megatron-LM es una biblioteca de NVIDIA para investigar y entrenar modelos transformer a gran escala (hecho: descripción del repositorio).
+- Tiene 18 672 estrellas en GitHub (hecho: metadatos del repositorio).
+- Incluye "Megatron Bridge" para convertir modelos de Hugging Face a Megatron (hecho: código y README).
+- Se añadió soporte para "Inkling 2 Mini", un modelo con bloques repetidos y pesos compartidos entre pasadas (hecho: nuevos archivos de código en megatron/bridge/models/inkling/inkling2/).
+- Se cambió cómo se calculan los FLOPs en el entrenamiento para usar los modelos construidos en lugar de fórmulas antiguas basadas en patrones de texto (hecho: diff de megatron/training/training.py).
 
 ## Qué cambió
-* **Aceleración con FlashInfer:** Se añadió compatibilidad con las herramientas FlashInfer y FlashAttention-4 para acelerar los cálculos de atención (DSA sobre GQA) durante la generación de texto en tarjetas gráficas modernas de arquitectura Blackwell (SM100).
-* **Parche de seguridad:** En las pruebas de evaluación multimodal (MMMU), se reemplazó la función peligrosa `eval()` por `ast.literal_eval()`, lo que impide que archivos de datos manipulados puedan ejecutar comandos destructivos en la máquina.
-* **Separación de optimizadores (Muon):** Ahora se puede configurar de forma independiente cómo optimizar las partes densas del modelo y las partes de expertos (MoE) mediante el nuevo parámetro `--muon-expert-tp-mode`.
-* **Gráficos CUDA para evaluación:** Se agregó la opción `--cuda-graph-capture-eval` para acelerar los pasos de validación periódica durante el entrenamiento sin mezclar la memoria con las fases de aprendizaje.
-* **Limpieza de funciones antiguas:** Se eliminaron scripts obsoletos (como `pretrain_mamba.py` y utilidades dentro de la carpeta `tasks/`), obligando a usar las nuevas versiones unificadas.
-* **Reorganización interna:** Todo el sistema de conversión de modelos puente (Megatron Bridge) se agrupó en carpetas ordenadas por familias de modelos (DeepSeek, Qwen, Nemotron, Gemma, etc.).
+- Se aceptan contribuciones de Megatron Bridge directamente en este repositorio (hecho: README, noticia fechada 2026/12).
+- Ahora se puede definir arquitecturas híbridas con una lista de capas en Python (hybrid_layer_config_list) además del patrón de texto (hecho: megatron/training/models/hybrid.py y config/container.py).
+- El corredor de recetas (run_recipe.py) ya no elige el paso de forward automáticamente; la receta debe nombrarlo en cfg.forward_step (hecho: run_recipe.py y README de recetas).
+- Se agregó Inkling2LoopBridge para convertir Inkling 2 Mini de Hugging Face a Megatron (hecho: archivos de bridge/inkling/inkling2/).
+- Se cambió la liberación de pesos en FSDP para separar la carga previa (prefetch) del descompartido inmediato (hecho: megatron/core/distributed/fsdp/src/megatron_fsdp/experimental/module.py).
+- En inferencia, la decodificación especulativa ahora requiere ranuras de decodificación estrictas (hecho: batch_dimensions_utils.py y dynamic_context.py).
+- NIXL rechaza registros de búfer después de exportar metadatos del agente (hecho: nixl.py).
+- Se actualizó la dependencia de transformers a versiones >=5.21.1, !=5.24.0, <5.25 (hecho: pyproject.toml y uv.lock).
+- Se agregaron muchas pruebas nuevas para modelos híbridos, Inkling 2 y FLOPs (hecho: carpeta tests/).
 
 ## Cosas útiles
-* **Ejemplo de seguridad en código:** El reemplazo de `eval()` por `ast.literal_eval(sample['options'])` en `examples/multimodal/evaluation/mmmu_utils.py` es un patrón de Python estándar y reutilizable si en tus proyectos necesitas leer listas o textos sin riesgo de ataques.
-* **APIs o modelos gratis:** No incluye modelos preentrenados gratuitos ni APIs listas para consumir; es exclusivamente la infraestructura interna de entrenamiento.
+- Código de ejemplo para convertir modelos Inkling 2 y Inkling 2 Mini (megatron/bridge/models/inkling/).
+- Recetas de entrenamiento para Llama y otros modelos (examples/bridge/recipes/).
+- Utilidades para calcular FLOPs de modelos híbridos (megatron/training/training.py).
+- Pruebas reutilizables como referencia para entrenamiento híbrido (tests/unit_tests/training/).
+- Código adaptado bajo licencia Apache-2.0 (hecho: encabezados de archivos nuevos).
 
 ## Avisos
-* **Hardware inaccesible:** La mayor parte del código está optimizada para servidores industriales (NVIDIA H100 y Blackwell GB200/NVL72) con memoria de múltiples tarjetas en paralelo.
-* **Dependencias estrictas:** Requiere entornos Linux con versiones muy específicas de CUDA, PyTorch y paquetes en fase preliminar como `flash-attn-4==4.0.0b34`.
-* **Rotura de compatibilidad:** Quien utilizara scripts antiguos como `tasks/finetune_utils.py` verá fallar sus llamadas si actualiza el repositorio.
-* **Licencia:** Apache 2.0 (software libre para uso y modificación).
+- Requiere GPUs de NVIDIA y conocimientos avanzados de entrenamiento distribuido (inferido del propósito del repositorio; requisitos mínimos exactos sin confirmar).
+- No es una biblioteca lista para usar en aplicaciones web simples o automatizaciones ligeras (sin confirmar, basado en el enfoque de entrenamiento a gran escala).
+- Algunas noticias del README tienen fechas de 2026; no se puede confirmar si ya están publicadas o son planificadas (sin confirmar).
+- El código de Python en recetas y pasos de forward se ejecuta directamente y debe ser de confianza (hecho: run_recipe.py).
+- El modelo con bucle (looped) no soporta paralelismo de pipeline ni contexto aún (hecho: inkling2_config.py).
 
 ## ¿Sirve para sus proyectos?
-No. Esta herramienta está pensada para centros de datos masivos y empresas que entrenan modelos desde cero con presupuestos elevados (sin confirmar: intentar usarlo en la nube costaría miles de dólares). Para proyectos personales con APIs gratuitas, aplicaciones web o automatizaciones, herramientas ligeras como LangChain, LiteLLM, Ollama o simples llamadas HTTP a proveedores en la nube son las opciones adecuadas.
+No. Sus proyectos son personales con IA gratis, conectores a APIs, modelos propios, apps web y automatizaciones. Megatron-LM está diseñado para entrenamiento a gran escala de transformers en clústeres de GPU, no para conectores simples, apps web o automatizaciones ligeras. Su utilidad para ese caso es baja.
+
+_(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_

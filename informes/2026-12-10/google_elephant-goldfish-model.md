@@ -1,32 +1,32 @@
 # google/elephant-goldfish-model
 
-_Se revisaron los cambios: 12 commits, 21 archivos._
+_Se revisaron los cambios: 1 commits, 12 archivos._
 
-EN UNA LÍNEA: Plugin de código abierto para que agentes de inteligencia artificial diseñen y revisen especificaciones y código de software.
+EN UNA LÍNEA: Google reemplazó las plantillas de reportes de su plugin de software por formularios estructurados y agregó pruebas para validarlos.
 
-UTILIDAD: Baja
+UTILIDAD: baja
 
 ## Qué es
-Es un conjunto de instrucciones y herramientas (plugin) desarrollado por Google para agentes de programación (como Claude Code, Codex CLI o ChatGPT de escritorio). Su objetivo es estructurar cómo los agentes redactan documentos de diseño técnico y cómo varios subagentes colaboran para auditar el código o las especificaciones.
+Es un plugin de código abierto de Google para diseñar y revisar software con agentes. Tiene 26 496 estrellas en GitHub. (Hecho)
 
 ## Qué cambió
-En las últimas actualizaciones se hicieron mejoras de mantenimiento, compatibilidad y documentación:
-- **Corrección de rutas en revisiones:** En `.github/scripts/review_pr.py` se corrigió una regla para evitar que se elimine por error el punto inicial en carpetas ocultas (por ejemplo, convertía erróneamente `.github/` en `github/`).
-- **Soporte para Windows:** Se adaptaron scripts de herramientas del sitio web y pruebas de integración para que funcionen con rutas nativas de Windows (`fileURLToPath`).
-- **Validación de versiones:** El script de lanzamientos (`prepare_release.py`) ahora comprueba obligatoriamente que los archivos de configuración (`plugin.json`) sean objetos válidos y rechaza valores nulos o listas.
-- **Clarificación de límites del proyecto:** Se documentaron decisiones de diseño donde se descartó (por ahora) que el plugin controle directamente navegadores web o haga diagnósticos automáticos de fallos sin soporte del agente anfitrión.
-- **Trazas de comandos:** En las pruebas con Codex, ahora se detecta la lectura de archivos múltiples cuando se usan llaves en la consola (por ejemplo, `cat {archivo1,archivo2}`).
-- **Documentación centralizada:** Se unificaron las instrucciones de instalación en `docs/harnesses.md` y se agregaron pruebas automáticas para asegurar que las guías del README y la página web no tengan comandos contradictorios.
+- Se eliminaron tres plantillas de issues en Markdown (.md): reporte de errores, propuesta de funcionalidad y tarea.
+- Se agregaron tres formularios en YAML (.yml) con los mismos nombres y campos obligatorios.
+- Se actualizaron archivos de documentación y reglas de contribución para enlazar los nuevos formularios .yml.
+- Se agregó un archivo de prueba automática (test_issue_forms.py) que verifica que los formularios existan, tengan los campos requeridos y que los documentos no enlacen plantillas inexistentes.
+- Los archivos muestran licencia Apache 2.0 y copyright de Google LLC de 2026. (Hecho)
 
 ## Cosas útiles
-- **Código reutilizable en Python:** En `tests/integration/test_codex.py` hay una función sencilla (`expand_braces`) para expandir comandos de consola que agrupan archivos entre llaves `{a,b}`.
-- **Ejemplo de pruebas de documentación:** El archivo `tests/unit/test_install_docs.py` muestra cómo comprobar mediante pruebas automatizadas que los comandos mostrados en la documentación web coincidan exactamente con la guía principal.
+- Un script de prueba en Python que valida formularios de issues de GitHub. Se puede reutilizar para revisar que los formularios YAML de un proyecto tengan los campos necesarios. (Hecho)
+- No se muestran modelos de IA, APIs gratis ni ejemplos de código para conectores o automatizaciones. (Hecho)
 
 ## Avisos
-- **Requisitos:** Requiere trabajar dentro de aplicaciones compatibles de agentes de programación (Claude Code, ChatGPT Desktop, Codex CLI, Antigravity). En Windows, ejecutar sus pruebas completas requiere Git Bash y activar el "Modo de desarrollador" para crear enlaces simbólicos.
-- **Dependencia de subagentes:** El flujo de revisión exige que el sistema permita crear agentes secundarios. Si la herramienta anfitriona no lo soporta, el proceso se detiene.
-- **Costos:** Aunque este repositorio es de código abierto (licencia Apache 2.0), usarlo depende de las cuentas o suscripciones de las plataformas de IA anfitrionas (costos de estas plataformas sin confirmar según el plan que tengas).
+- Licencia: Apache 2.0. Se puede usar gratis, pero se debe respetar la licencia y no hay garantías. (Hecho)
+- El material solo muestra cambios en formularios y documentación; no explica cómo instalar ni usar el plugin. (Hecho)
+- No se confirma que el plugin funcione con modelos de IA propios ni con conectores a APIs externas. (sin confirmar)
+- No se confirma si hay costos ocultos de infraestructura al usar el plugin. (sin confirmar)
 
 ## ¿Sirve para sus proyectos?
-No.
-Por qué: No es una librería o conector para enlazar modelos propios ni APIs gratuitas en tus aplicaciones web o automatizaciones. Es una extensión especializada en auditoría de software que solo funciona montada sobre agentes de programación específicos de escritorio o consola.
+No. Sus proyectos son de IA gratis, conectores a APIs, modelos propios, apps web y automatizaciones. Este repositorio solo muestra cómo organizar reportes de errores y sugerencias en un proyecto de software; no entrega modelos, APIs ni código listo para usar en esos fines. (Hecho)
+
+_(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_

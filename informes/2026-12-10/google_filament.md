@@ -1,29 +1,39 @@
 # google/filament
 
-_Se revisaron los cambios: 6 commits, 49 archivos._
+_Se revisaron los cambios: 2 commits, 17 archivos._
 
-EN UNA LÍNEA: Motor de gráficos 3D en tiempo real que se actualiza a la versión 1.81.2 con mejoras de memoria en Android, shaders más pequeños para Vulkan y modelos de prueba con licencias abiertas.
+EN UNA LÍNEA: El motor de gráficos 3D Filament actualizó su parte de Vulkan y su validación de materiales para fallar menos y reutilizar mejor recursos.
 
-UTILIDAD: Baja
+UTILIDAD: baja
 
 ## Qué es
-Filament es un motor de Google para dibujar gráficos en 3D de alta calidad (renderizado basado en física) en tiempo real. Se puede usar en teléfonos (Android, iOS), computadoras (Windows, Mac, Linux) y en páginas web (mediante WebGL2 o WebGPU).
+Filament es un motor de renderizado en tiempo real. Dibuja gráficos 3D con iluminación realista. Funciona en Android, iOS, Windows, Linux, macOS, WebGPU y WebGL2. El repositorio tiene 20 860 estrellas en GitHub.
 
 ## Qué cambió
-- **Nueva versión 1.81.2:** Se actualizaron las librerías para Android, iOS y Web.
-- **Correcciones en Android:** Se arregló la gestión de memoria y el cierre de recursos en el sistema de pruebas automáticas (`AutomationEngine` y `ModelViewer`), evitando fallos y fugas de memoria al destruir luces y objetos nativos.
-- **Shaders de Vulkan más ligeros:** Al cambiar cómo se ordenan los datos internos (IDs en SPIR-V), los materiales para el sistema gráfico Vulkan ocupan cerca de un 15% menos de espacio.
-- **Modelos de prueba reemplazados:** Se eliminaron modelos 3D que tenían licencias no comerciales y se reemplazaron por recursos totalmente libres (como el modelo *BoomBox* bajo dominio público CC0 y un modelo procedural bajo Apache 2.0).
-- **Control de cuadros omitidos (`skipFrame`):** Se añadió documentación y soporte para indicar al motor por qué se deja de dibujar un cuadro (por ejemplo, si la pantalla no cambió o si se necesita liberar memoria de inmediato).
+Hechos (lo que muestra el material):
+- Dos cambios recientes: uno rechaza bloques de datos de materiales (UIB) que son demasiado grandes, de forma ordenada. El otro cambia cómo Vulkan maneja los "render pass" para que sean compatibles entre sí.
+- En Vulkan: se reescribió la búsqueda y creación de framebuffers y render passes. Ahora se usa una clave basada en las características del render pass (un "hash compatible") en lugar del identificador directo. Esto permite reutilizar más objetos en la memoria caché.
+- Se agregó un archivo nuevo de pruebas para el caché de framebuffers de Vulkan y se ampliaron las pruebas del caché de pipelines.
+- En materiales: se valida el bloque de interfaz uniforme antes de usarlo. Si los datos vienen de un archivo externo y están mal, el programa los rechaza en lugar de cerrarse de golpe.
+- Se agregó la función tryBuild para crear bloques de datos sin fallar si la información es inválida.
+
+Suposiciones (sin confirmar):
+- Que estos cambios hacen que el motor sea más rápido o use menos memoria.
+- Que los cambios de Vulkan también mejoran WebGPU y WebGL2.
 
 ## Cosas útiles
-- **Script para crear objetos 3D (`make_articulated_clockwork.py`):** Un código en Python que genera un modelo 3D animado completo en formato `.glb` desde cero, incluyendo texturas e iluminación, usando únicamente librerías estándar de matemáticas e imágenes (NumPy y Pillow).
-- **Librería web lista para usar:** El paquete `filament` en npm permite cargar y renderizar escenas 3D en navegadores compatibles con WebGL2 o WebGPU.
+- Código de prueba para Vulkan que se puede reutilizar como referencia: test_VulkanFboCache.cpp y test_VulkanPipelineCache.cpp.
+- Ejemplo de validación segura de bloques de datos: la función BufferInterfaceBlock::tryBuild.
+- Algunos archivos incluyen aviso de licencia Apache 2.0.
 
 ## Avisos
-- **Licencia:** El proyecto y sus nuevos modelos de prueba usan licencias libres y permisivas (Apache 2.0 y CC0).
-- **Especialización técnica:** Exige conocimientos de programación de gráficos 3D (C++, Kotlin o JavaScript avanzado) y dispositivos con soporte gráfico moderno.
-- **Recompilación necesaria:** Para aprovechar el ahorro de tamaño en los materiales de Vulkan, es obligatorio volver a compilar dichos materiales con la nueva versión de la herramienta `filamat`.
+- Requisitos: se necesita saber C++ y Vulkan para modificar o integrar esta parte del motor.
+- Límites: los cambios de Vulkan son solo para ese sistema; no se confirma que sirvan para WebGPU ni WebGL2.
+- Riesgos: es un motor gráfico pesado, no una herramienta de inteligencia artificial ni de automatización.
+- Costos: el material no menciona costos (sin confirmar si hay costos ocultos).
+- Licencia: varios archivos dicen Apache 2.0, pero el material no incluye el archivo de licencia completo del repositorio (sin confirmar).
 
 ## ¿Sirve para sus proyectos?
-**No.** Sus proyectos están enfocados en inteligencia artificial (conectores a APIs, modelos propios), aplicaciones web y automatizaciones de procesos. Filament es exclusivamente un motor visual para renderizar gráficos en 3D (como videojuegos o visores de productos). No ofrece herramientas de IA ni automatización de datos. Solo le sería útil si dentro de una aplicación web necesitara mostrar objetos en 3D interactivos con gráficos avanzados.
+No. Filament es un motor de renderizado 3D en tiempo real. Sus proyectos son de inteligencia artificial gratis, conectores a APIs, modelos propios, apps web y automatizaciones. Este motor no sirve para conectar a APIs de IA, entrenar modelos ni hacer automatizaciones. Aunque puede dibujar gráficos en la web (WebGL2 y WebGPU), no está enfocado en esos casos de uso.
+
+_(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_

@@ -1,32 +1,47 @@
 # NVIDIA/NemoClaw
 
-_Se revisaron los cambios: 5 commits, 53 archivos._
+_Se revisaron los cambios: 6 commits, 52 archivos._
 
-EN UNA LÍNEA: Plataforma de NVIDIA para ejecutar y aislar agentes de IA (como OpenClaw y Hermes) en contenedores y entornos Kubernetes con inferencia gestionada.
+EN UNA LÍNEA: NVIDIA lanzó NemoClaw v0.1.1 con OpenShell 0.1.12, nuevos controles de seguridad y muchas dependencias actualizadas.
 
-UTILIDAD: Baja
+UTILIDAD: media
 
 ## Qué es
-Es una plataforma orientada a empresas y entornos de infraestructura avanzada (desarrollada en Rust) que sirve para desplegar agentes de inteligencia artificial (Hermes, OpenClaw, Pi, LangChain Deep Agents) dentro de entornos aislados ("sandboxes") mediante NVIDIA OpenShell, gestionando la infraestructura con contenedores Docker o clústeres de Kubernetes.
+- NemoClaw es un repositorio público de NVIDIA con 23 182 estrellas.
+- Su descripción dice que sirve para ejecutar agentes como Hermes, LangChain Deep Agents y OpenClaw de forma más segura dentro de NVIDIA OpenShell, con inferencia administrada.
+- El material muestra la versión v0.1.1 (changelog agregado).
+- Usa código principalmente en Rust, además de TypeScript, YAML y archivos de configuración.
 
 ## Qué cambió
-En los últimos 5 cambios:
-- **Ejemplo de multi-inquilino en Kubernetes:** Se añadió una guía y scripts (`tenants.bash`, `deployment.yaml`) para desplegar múltiples agentes independientes (por equipos) sobre un mismo clúster de Kubernetes usando OpenShell.
-- **Reorganización interna de código (Rust):** Se extrajo la lógica de detección de servicios, contenedores y credenciales fuera de la librería principal (`nemoclaw-sdk`) hacia el paquete `nemoclaw-discovery`, limpiando dependencias directas como `reqwest`.
-- **Validación de variables de entorno:** Se añadieron filtros estrictos para evitar que nombres de variables usadas para credenciales colisionen con variables reservadas de Kubernetes (como `NEMOCLAW_KUBERNETES_STATE`, `HELM_*`, `KUBE_*`).
-- **Actualización de contenedores:** Se actualizó la imagen base de Python para los agentes a la versión 3.14.11 y se eliminaron parches temporales complejos relacionados con `npm` y `tar`.
-- **Integración continua:** Se añadió una tarjeta de resultados automáticos para reportar pruebas de integración hacia canales de Slack.
+- Se actualizó OpenShell de la revisión anterior a la revisión 2b9b535... (versión 0.1.12).
+- Se actualizaron las imágenes del gateway, supervisor y entorno de sandbox de OpenShell.
+- Se agregó un flujo de seguridad llamado "Candidate Upgrade Admission" que revisa cambios antes de aceptarlos en GitHub Actions.
+- Se rediseñó la tarjeta de resultados de Slack para pruebas automáticas (E2E).
+- Se actualizaron muchas librerías de Rust en Cargo.lock y Cargo.toml.
+- La ruta de datos del gateway administrado ahora es fija: "/data".
+- El SDK de OpenShell puede reintentar crear un sandbox si el gateway está ocupado (mutation lock timeout).
+- El changelog v0.1.1 menciona OpenTofu 1.13.11, imágenes de Python 3.14.11, uv 0.13.13 y llama.cpp v1.1.1.
+- Se actualizaron enlaces de documentación a la nueva revisión de OpenShell.
+- En CI, el límite de solicitudes de cambio abiertas pasó a ser 3 por usuario.
 
 ## Cosas útiles
-- **Scripts de automatización en Bash:** El archivo `examples/platforms/kubernetes/multi-tenancy/tenants.bash` contiene funciones de ejemplo para manipular configuraciones, validar UUIDs y ejecutar comandos contra APIs mediante `jq` y `yq`, aunque están muy acoplados a su propia herramienta.
+- SDK de OpenShell con funciones para crear sandboxes y plantillas (por ejemplo, create_sandbox_with_retry).
+- Ejemplos de código en Rust y TypeScript para gestionar gateways y sandboxes.
+- Workflows de GitHub Actions para seguridad y puntuación de pruebas.
+- Ejemplos de despliegue en Kubernetes (multi-tenancy).
+- Documentación de configuración y límites.
+
+(Asumir que el código es gratuito porque está en un repositorio público: sin confirmar.)
 
 ## Avisos
-- **Requisitos de hardware altos:** Muchos componentes están pensados para servidores con GPUs NVIDIA profesionales (arquitecturas Blackwell / GB10, DGX) con controladores driver versión 580 o superior.
-- **Complejidad operativa:** Requiere conocimientos avanzados de Kubernetes, Docker a bajo nivel, OpenTofu (Terraform), certificados TLS y gRPC.
-- **Riesgo de costes:** El uso de puntos de conexión como NVIDIA Endpoints o modelos gestionados en nube externa requiere claves de pago que pueden generar costes por uso.
-- **Licencia:** Apache-2.0 (código abierto permisivo).
+- Requiere OpenShell 0.1.12.
+- Algunos workflows necesitan Node.js 24.22.1.
+- El archivo grype-ignore ignora varias vulnerabilidades de paquetes como tar, cross-spawn y dompurify (sin confirmar si esto representa un riesgo real).
+- Es una plataforma de infraestructura para gateways, no una librería simple para conectores a APIs.
+- Licencia: Apache-2.0 (visible en los archivos del SDK).
+- No hay información de costos en el material (sin confirmar si hay costos ocultos).
 
 ## ¿Sirve para sus proyectos?
-No.
-- Para proyectos personales con IA gratis, conectores a APIs estándar o modelos propios, esta herramienta introduce una sobrecarga técnica enorme y desproporcionada (Kubernetes, compilación en Rust, drivers propietarios avanzados).
-- Para aplicaciones web sencillas o automatizaciones habituales, es preferible conectar directamente mediante SDKs ligeros (como el cliente oficial de OpenAI, Ollama o LangChain en Python/TypeScript) sin montar toda la arquitectura de aislamiento de NemoClaw.
+No. NemoClaw es una plataforma para ejecutar agentes dentro de OpenShell con su propia infraestructura (gateways, Docker o Kubernetes). No es una herramienta ligera para conectores a APIs, modelos propios sencillos, apps web o automatizaciones personales. Para esos proyectos es demasiado complejo y no está enfocado en eso.
+
+_(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_

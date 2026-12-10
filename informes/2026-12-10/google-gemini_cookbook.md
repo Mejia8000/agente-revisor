@@ -1,33 +1,39 @@
 # google-gemini/cookbook
 
-_Se revisaron los cambios: 9 commits, 69 archivos._
+_Se revisaron los cambios: 1 commits, 1 archivos._
 
-EN UNA LÍNEA: Correcciones de errores de código, enlaces caídos y ajustes en los ejemplos oficiales para usar la API de Gemini.
-
-UTILIDAD: Media
+EN UNA LÍNEA: El repositorio google-gemini/cookbook ofrece ejemplos y guías para usar la API de Gemini y recientemente corrigió tres enlaces rotos en una guía de inicio.
+UTILIDAD: alta
 
 ## Qué es
-Es el manual oficial con ejemplos de Google (llamado "Cookbook") que enseña a programar con la inteligencia artificial de Gemini mediante cuadernos interactivos y código listo para usar en Python y JavaScript.
+- Es un repositorio llamado google-gemini/cookbook.
+- Su descripción dice que contiene ejemplos y guías para usar la API de Gemini.
+- Tiene 18,186 estrellas.
+- (sin confirmar) Es un proyecto oficial de Google.
 
 ## Qué cambió
-* **Corrección en código asíncrono:** Se añadió `await` en llamadas que estaban fallando en ejemplos de LlamaIndex (`aquery`) y en el kit de agentes de Google ADK (`create_session` y `get_session`).
-* **Arreglo en cálculo de vectores (embeddings):** En el ejemplo de detección de anomalías, se corrigió la forma de agrupar los datos con `np.stack` para evitar errores al calcular promedios matemáticos.
-* **Filtro de citas más preciso:** Se mejoró la función que revisa citas de texto para exigir coincidencias de palabras y números completos, evitando falsos positivos.
-* **Archivos y enlaces caídos:** Se reemplazaron enlaces rotos de videos e imágenes de prueba por archivos alojados en los servidores de Google.
-* **Nombres de variables y comandos:** Se corrigieron instrucciones de terminal que tenían nombres de archivos desactualizados y se estandarizó el uso de la variable `GEMINI_API_KEY`.
-* **Corrección de erratas:** Se arreglaron textos repetitivos y faltas de ortografía en decenas de cuadernos.
+- Se registró un commit con el identificador #1673.
+- Se corrigieron tres enlaces rotos en el archivo quickstarts/Get_started_Generate_Content.ipynb.
+- Los cambios fueron solo en mayúsculas y minúsculas de los nombres de archivo vinculados:
+  - asynchronous_requests.ipynb cambió a Asynchronous_requests.ipynb
+  - Search_grounding.ipynb cambió a Search_Grounding.ipynb
+  - Code_execution.ipynb cambió a Code_Execution.ipynb
+- (sin confirmar) Los enlaces estaban rotos porque el sistema distingue mayúsculas de minúsculas.
 
 ## Cosas útiles
-* **Ejemplos de código para copiar:** 
-  * Conexión asíncrona a bases de datos vectoriales usando LlamaIndex y Chroma (`Gemini_LlamaIndex_QA_Chroma_WebPageReader.ipynb`).
-  * Código para validar si la IA inventó o citó fielmente un texto (`Citation_Faithfulness_Check.ipynb`).
-  * Conexión en tiempo real por voz y video mediante WebSockets (`Get_started_LiveAPI.py` y `fastrtc_ui.py`).
-* **Herramientas:** Funciona con la API de Google Gemini (que ofrece acceso gratuito para pruebas mediante Google AI Studio).
+- Hay ejemplos de código en archivos de tipo notebook (.ipynb).
+- Hay guías para generar contenido, usar búsqueda con fundamentación y ejecutar código con el modelo.
+- (sin confirmar) Los ejemplos se pueden copiar y reutilizar en otros proyectos.
+- (sin confirmar) Hay acceso a modelos y APIs gratuitos.
 
 ## Avisos
-* **Clave obligatoria:** Todos los ejemplos requieren conseguir y configurar una clave de API (`GEMINI_API_KEY`).
-* **Costos y límites:** Aunque la API tiene un plan gratuito en Google AI Studio, algunos ejemplos mencionan Google Cloud Platform (GCP); si se vincula una tarjeta de crédito o se superan los límites de peticiones por minuto, podrían aplicarse cobros (*sin confirmar* si el usuario tiene cuenta gratuita estándar o de pago).
-* **Dependencias:** Varios ejemplos requieren instalar librerías externas de Python como LlamaIndex, ChromaDB o WebSockets.
+- El material menciona la API de Gemini y ejecución de código Python.
+- (sin confirmar) Se necesita una cuenta o clave de API para usar los ejemplos.
+- (sin confirmar) El uso de la API puede tener costos.
+- (sin confirmar) La licencia permite usar el código libremente.
+- (sin confirmar) Puede haber límites de uso o requisitos técnicos no mostrados aquí.
 
 ## ¿Sirve para sus proyectos?
-**Sí.** Es muy útil si vas a crear conectores a la API gratuita de Gemini, automatizaciones o aplicaciones web. Al ser la guía oficial de Google, te da el código base exacto para interactuar con sus modelos de lenguaje, visión y audio, y las últimas correcciones aseguran que los ejemplos no fallen al ejecutarlos de forma asíncrona.
+Sí. Por qué: El repositorio contiene ejemplos y guías para conectarse a la API de Gemini, lo que puede servir para proyectos personales con IA, conectores a APIs, apps web y automatizaciones. Sin embargo, no se confirma desde este material si el uso es gratuito ni cuáles son los requisitos exactos (sin confirmar).
+
+_(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_
