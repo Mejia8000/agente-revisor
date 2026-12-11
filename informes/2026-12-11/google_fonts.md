@@ -1,33 +1,31 @@
 # google/fonts
 
-_Se revisaron los cambios: 13 commits, 50 archivos._
+_Se revisaron los cambios: 2 commits, 1 archivos._
 
-EN UNA LÍNEA: Se agregaron cuatro nuevas familias de fuentes Google Sans para idiomas Gurage, jemer, lao y tailandés, junto con una corrección de texto y cambios menores en el repositorio de Google Fonts.
+EN UNA LÍNEA: El repositorio google/fonts guarda archivos de fuentes de Google Fonts y recientemente desactivó una fuente llamada googlesansgurage.
 
-UTILIDAD: baja
+UTILIDAD: media
 
 ## Qué es
-Es el repositorio público de Google Fonts, donde se guardan los archivos de las fuentes y se gestionan errores o sugerencias mediante un rastreador de problemas públicos.
+Es un repositorio público de Google con archivos de tipografía (fuentes) de Google Fonts. También tiene un espacio público para reportar problemas sobre esas fuentes. Tiene 20 883 estrellas.
 
 ## Qué cambió
-- Se agregaron las fuentes Google Sans Gurage, Google Sans Khmer Loopless, Google Sans Lao Loopless y Google Sans Thai Loopless.
-- Cada familia incluye archivos de fuente variable (.ttf), metadatos, licencia y archivos de marca.
-- Se agregaron esas familias a un archivo llamado to_sandbox.txt.
-- Se corrigió un error de texto: Bodoni se describe como "rational" (racional) y no "dynamic" (dinámico).
-- Se corrigió una dirección de internet en un aviso de derechos de autor.
+Hubo dos cambios recientes:
+- Se desactivó la entrada de la fuente `googlesansgurage` en el archivo `to_sandbox.txt` (se agregó un símbolo `#` al inicio de la línea).
+- Se fusionó una solicitud de cambios (#11701) de la usuaria emmamarichal.
+El resto del archivo mostrado no cambió.
 
 ## Cosas útiles
-- Archivos de fuente gratuitos bajo licencia OFL 1.1 para usar en diseños.
-- Documentación con ejemplos visuales (SVG, imágenes y videos) sobre cómo funcionan los ejes de peso y tamaño de las fuentes.
-- No hay ejemplos de código para conectores a APIs ni modelos de IA en este material.
+- Archivos de fuentes tipográficas que se pueden descargar y usar en páginas web.
+- No se muestran ejemplos de código, APIs ni modelos de IA en este material.
 
 ## Avisos
-- Licencia: OFL 1.1. Permite usar, modificar y compartir las fuentes, pero no vender los archivos de fuente por sí solos.
-- Las palabras "Google", "Google Sans" y los nombres de cada familia son marcas registradas de Google LLC. No se pueden usar en nombres de empresa, producto, dominio o redes sociales sin permiso.
-- Los archivos de fuente son solo para diseño visual; no incluyen código, APIs ni herramientas de automatización.
-- En los metadatos aparece una fecha de agregado de 2026-12-04 (sin confirmar si es correcta o futura).
+- El material no dice la licencia de cada fuente.
+- El material no dice si hay costos, aunque es probable que sean gratis (sin confirmar).
+- No se sabe por qué se desactivó la fuente `googlesansgurage` (sin confirmar).
+- El cambio reciente no agrega nuevas funciones ni herramientas.
 
 ## ¿Sirve para sus proyectos?
-No. Sus proyectos se centran en IA gratis, conectores a APIs, modelos propios, apps web y automatizaciones. Este material solo entrega archivos de fuente tipográfica y documentación de diseño; no ofrece código, APIs, modelos de IA ni funciones de automatización que se puedan reutilizar en esos proyectos.
+Sí para apps web y proyectos personales que necesiten fuentes tipográficas, porque el repositorio contiene archivos de fuentes de Google Fonts. No para proyectos de IA, conectores a APIs o automatizaciones, porque el material no muestra código ni herramientas para eso.
 
 _(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_
