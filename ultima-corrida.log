@@ -2,54 +2,49 @@
   inicio_corrida = dt.datetime.utcnow().isoformat() + "Z"
 /home/runner/work/agente-revisor/agente-revisor/revisor.py:183: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   limite = (dt.datetime.utcnow() - dt.timedelta(days=14)).isoformat() + "Z"
-Por revisar: 15 | en cola total: 305
+Por revisar: 15 | en cola total: 348
 → google-gemini/gemini-cli
 → google/guava
-  503: espero 60s y reintento
-  503: espero 120s y reintento
-  Gemini falló: HTTP Error 503: Service Unavailable
-→ NVIDIA/SkillSpector
-→ google/elephant-goldfish-model
-  503: espero 60s y reintento
-  503: espero 120s y reintento
-  Gemini falló: HTTP Error 503: Service Unavailable
-→ google/skills
-  503: espero 60s y reintento
-  503: espero 120s y reintento
-  Gemini falló: HTTP Error 503: Service Unavailable
-  Error, queda para la próxima: unsupported operand type(s) for +: 'NoneType' and 'str'
-→ NVIDIA/NemoClaw
-  503: espero 60s y reintento
-  503: espero 120s y reintento
-  Gemini falló: HTTP Error 503: Service Unavailable
-→ google/adk-python
-  503: espero 60s y reintento
-  503: espero 120s y reintento
-  Gemini falló: HTTP Error 503: Service Unavailable
-→ google/fonts
-→ google/filament
-  503: espero 60s y reintento
-  503: espero 120s y reintento
-  Gemini falló: HTTP Error 503: Service Unavailable
-→ NVIDIA/auto-ontology
-→ google/magika
-  503: espero 60s y reintento
-  429: espero 120s y reintento
-  Gemini falló: HTTP Error 503: Service Unavailable
-→ google-deepmind/mujoco
-  503: espero 60s y reintento
-  503: espero 120s y reintento
-  Gemini falló: HTTP Error 429: Too Many Requests
-→ NVIDIA/Megatron-LM
   429: espero 60s y reintento
   429: espero 120s y reintento
-  Gemini falló: HTTP Error 503: Service Unavailable
-→ google-gemini/cookbook
-  503: espero 60s y reintento
+  Gemini falló: HTTP Error 429: Too Many Requests
+→ google/styleguide
+  429: espero 60s y reintento
   429: espero 120s y reintento
-  Gemini falló: HTTP Error 503: Service Unavailable
-→ NVIDIA/TensorRT-LLM
-  503: espero 60s y reintento
+→ google/googletest
+→ NVIDIA/SkillSpector
+→ google/elephant-goldfish-model
+  429: espero 60s y reintento
   429: espero 120s y reintento
-  Gemini falló: HTTP Error 503: Service Unavailable
-Pendientes en cola: 291
+  Gemini falló: HTTP Error 429: Too Many Requests
+→ google/skills
+  429: espero 60s y reintento
+  429: espero 120s y reintento
+  Gemini falló: HTTP Error 429: Too Many Requests
+→ NVIDIA/NemoClaw
+  429: espero 60s y reintento
+  429: espero 120s y reintento
+  Gemini falló: HTTP Error 429: Too Many Requests
+→ google/adk-python
+  429: espero 60s y reintento
+  429: espero 120s y reintento
+  Gemini falló: HTTP Error 429: Too Many Requests
+→ google/fonts
+  429: espero 60s y reintento
+  429: espero 120s y reintento
+  Gemini falló: HTTP Error 429: Too Many Requests
+→ google/filament
+  429: espero 60s y reintento
+  429: espero 120s y reintento
+  Gemini falló: HTTP Error 429: Too Many Requests
+→ NVIDIA/auto-ontology
+→ google/cadvisor
+  429: espero 60s y reintento
+  429: espero 120s y reintento
+  Gemini falló: HTTP Error 429: Too Many Requests
+→ google/magika
+→ google-deepmind/mujoco
+  429: espero 60s y reintento
+  429: espero 120s y reintento
+  Gemini falló: HTTP Error 429: Too Many Requests
+Pendientes en cola: 333
