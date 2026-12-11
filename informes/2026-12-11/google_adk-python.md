@@ -1,55 +1,46 @@
 # google/adk-python
 
-_Se revisaron los cambios: 12 commits, 39 archivos._
+_Se revisaron los cambios: 2 commits, 4 archivos._
 
-EN UNA LÍNEA: Google lanzó la versión 2.16.1 de ADK para Python, una herramienta de código abierto para crear, evaluar y desplegar agentes de inteligencia artificial.
+EN UNA LÍNEA: El kit de herramientas de Google para agentes de IA en Python recibió dos correcciones: una ignora grupos de eventos vacíos al crear casos de prueba y otra retrasa el registro de solicitudes al modelo hasta que estén listas.
 
-UTILIDAD: alta
+UTILIDAD: media
 
 ## Qué es
-- Es un kit de herramientas de código abierto (open-source) escrito en Python.
-- Sirve para construir, evaluar y desplegar agentes de IA sofisticados con flexibilidad y control.
-- El repositorio tiene 22.623 estrellas.
-- La versión revisada es la 2.16.1; la anterior era la 2.16.0.
-- Algunos archivos nuevos llevan encabezado de licencia Apache 2.0.
-- Suposición: se puede usar, modificar y distribuir libremente (sin confirmar).
+- google/adk-python es una herramienta gratuita y de código abierto en Python para crear, evaluar y desplegar agentes de inteligencia artificial con control y flexibilidad.
+- El repositorio tiene 22,626 estrellas.
+- Se revisaron dos cambios recientes descritos como correcciones de errores.
 
 ## Qué cambió
-- Se actualizó la versión de 2.16.0 a 2.16.1.
-- Se mejoró la autenticación de herramientas de API: ahora recarga automáticamente certificados mTLS y tokens de cuenta de servicio si recibe un error 401.
-- Se agregó soporte para modelos Gemini Live 4 y versiones posteriores.
-- Para guardar archivos en GCS (Google Cloud Storage) ahora se requiere gcsfs versión 2026.12.0 o más reciente.
-- Se corrigió la escritura de archivos en todos los tipos de buckets de GCS con una sola llamada.
-- Se actualizó el modo sandbox de GKE (Kubernetes) para usar k8s-agent-sandbox versión 0.5 o superior.
-- Se agregó información de cliente de ADK a los clientes predeterminados de Firestore.
-- Se mejoró la búsqueda en memoria para conservar marcas combinantes en palabras (por ejemplo, en tailandés, hindi y otros idiomas).
-- Se deprecó la marca `a2a_experimental`; el código advierte que se eliminará en una versión futura.
-- Se corrigió que RestApiTool avise al modelo cuando el cuerpo de la respuesta está vacío.
-- Se corrigió que los mensajes de A2A que solo tienen metadatos no se pierdan.
-- Se agregaron y actualizaron muchas pruebas unitarias.
-- Suposición: los cambios de GCS afectan principalmente a buckets de tipo Rapid (sin confirmar).
-- Suposición: la versión 2026.12.0 de gcsfs ya está disponible o lo estará (sin confirmar).
+Hechos (lo que muestra el material):
+1. En el archivo evaluation_generator.py:
+   - Se agregó una función para obtener solo los eventos activos de una sesión.
+   - Ahora se ignoran los grupos de eventos que no tienen mensaje del usuario, respuesta final ni eventos registrados (por ejemplo, solo cambios de estado). Antes esos grupos podían crear una invocación vacía que fallaba al reproducirse.
+   - Se eliminan primero los eventos borrados por un "rewind" de sesión y su marcador.
+   - Se agregaron pruebas para estos casos.
+2. En el archivo bigquery_agent_analytics_plugin.py:
+   - Se cambió el registro de solicitudes al modelo (LLM_REQUEST): ya no se registra de inmediato en la función before_model_callback; se guarda temporalmente y se emite después, en otro punto (por ejemplo, cuando el modelo responde, hay un error o se cierra el programa).
+   - Se agregó un límite de 1,024 solicitudes guardadas temporalmente para evitar usar demasiada memoria.
+   - Se mejoró el cierre del complemento para intentar guardar las solicitudes pendientes antes de terminar.
+   - Se agregaron campos internos para registrar tiempo, contexto de seguimiento (OpenTelemetry) y relación entre agentes padre e hijo.
+   - Se modificaron varias funciones de devolución de llamada (callbacks) para escribir las solicitudes guardadas en los momentos adecuados.
+
+Suposiciones (sin confirmar):
+- Que estos cambios evitan pérdida de datos o errores al cerrar el programa.
+- Que el complemento se conecta al servicio BigQuery de Google (el nombre del archivo lo sugiere, pero el material no lo explica).
 
 ## Cosas útiles
-- Código abierto en Python que se puede reutilizar en proyectos propios.
-- Conector a APIs (RestApiTool) para llamar a servicios web desde un agente.
-- Soporte para usar modelos propios o modelos de Google (Gemini).
-- Ejemplos de código reutilizables en las pruebas, por ejemplo: cómo ejecutar código en GKE sandbox, cómo guardar artefactos en GCS, cómo usar Firestore para memoria y sesiones, y cómo convertir eventos A2A.
-- El propio toolkit ADK es una herramienta gratuita de código abierto.
-- Suposición: los ejemplos de las pruebas se pueden copiar directamente a otros proyectos (sin confirmar, pueden necesitar dependencias específicas).
+- Código de prueba reutilizable: ejemplos de cómo convertir eventos de sesión en casos de evaluación y cómo saltar eventos solo de estado o rewind.
+- El repositorio es gratuito y de código abierto.
+- No se muestran modelos, APIs ni ejemplos de código listos para copiar fuera de las pruebas unitarias.
 
 ## Avisos
-- Requiere Python.
-- Para guardar en GCS se debe instalar gcsfs versión 2026.12.0 o superior.
-- Para el modo sandbox en GKE se necesita k8s-agent-sandbox versión 0.5 o superior y configuración extra en el cluster (controlador, warm pool, router o gateway).
-- Para usar Firestore se necesita instalar google-cloud-firestore.
-- La marca `a2a_experimental` está deprecada y se eliminará en una versión futura.
-- Algunos archivos nuevos indican licencia Apache 2.0 en sus encabezados.
-- Usar servicios de Google (Gemini, Firestore, GCS) puede generar costos según los precios de Google Cloud; el material no detalla esos precios.
-- Suposición: el toolkit en sí no tiene costo (sin confirmar).
-- Suposición: la licencia completa del repositorio es Apache 2.0 (sin confirmar, solo se ven encabezados en algunos archivos).
+- Requiere instalar y conocer el kit ADK de Google para Python.
+- Si se usa el complemento de BigQuery, podría generar costos en el servicio de BigQuery de Google (sin confirmar precios exactos).
+- El cambio en before_model_callback modifica cuándo se registra la solicitud al modelo; si algún proyecto depende del registro inmediato, podría notar diferencias (sin confirmar impacto en proyectos externos).
+- El material dice que es de código abierto, pero no muestra la licencia exacta (sin confirmar).
 
 ## ¿Sirve para sus proyectos?
-Sí. Es una herramienta de código abierto en Python que permite crear conectores a APIs, usar modelos propios y construir automatizaciones y apps web con agentes de IA. Sin embargo, algunas funciones avanzadas dependen de servicios de Google Cloud (como Firestore o GCS) que pueden tener costo y requieren configuración adicional.
+Sí, si usan el kit ADK de Google en Python para crear agentes, conectores a APIs o automatizaciones, porque corrige errores en la evaluación y en el registro de datos. No, si no usan este kit o no usan BigQuery, porque los cambios solo afectan a esas funciones internas.
 
 _(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_
