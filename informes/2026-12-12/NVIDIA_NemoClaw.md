@@ -1,31 +1,29 @@
 # NVIDIA/NemoClaw
 
-_Se revisaron los cambios: 8 commits, 56 archivos._
+_Se revisaron los cambios: 3 commits, 43 archivos._
 
-EN UNA LÍNEA: Actualización que mejora la compatibilidad con Podman en Windows, refuerza la integridad del estado en los despliegues y cambia el modelo de ejemplo para RTX Spark a Qwen3.6.
+EN UNA LÍNEA: NVIDIA NemoClaw mejora la integración de pasarelas externas en Kubernetes para producción y limita la publicación de imágenes de agentes a un catálogo oficial.
 
 UTILIDAD: Baja
 
 ## Qué es
-Es una plataforma técnica de NVIDIA para desplegar y ejecutar agentes de inteligencia artificial (como Hermes, OpenClaw o Deep Agents) dentro de entornos aislados y seguros (contenedores gestionados con OpenShell) sobre Kubernetes, Docker o Podman.
+NVIDIA NemoClaw es una herramienta de infraestructura orientada a ejecutar y desplegar agentes de inteligencia artificial (como Hermes o agentes basados en LangChain) de forma aislada dentro de contenedores seguros y pasarelas de ejecución (OpenShell) sobre Kubernetes, Docker y otras plataformas.
 
 ## Qué cambió
-* **Correcciones en Podman (especialmente Windows):** Se solucionó la comunicación a través de tuberías del sistema ("named pipes") en Windows y se corrigieron las rutas de almacenamiento para que no fallen las migraciones de datos ni la recuperación de entornos previos.
-* **Cambio de modelo en ejemplos de RTX Spark:** Se reemplazó el modelo de ejemplo Nemotron (120B) por `nvidia/Qwen3.6-35B-A3B-NVFP4` en las plantillas para máquinas RTX Spark con WSL2. Esto reduce el presupuesto de memoria requerido a 32 GiB de GPU y 28 GiB de reserva del host.
-* **Mayor control del estado (SDK):** Antes de aplicar cambios en la infraestructura, la herramienta ahora comprueba rigurosamente que el archivo de estado (`terraform.tfstate`) contenga todos los recursos del despliegue anterior para evitar desajustes o conflictos.
-* **Documentación para múltiples equipos (tenancy):** Se agregó una guía detallada para compartir clústeres de Kubernetes u OpenShift entre distintos equipos de trabajo de forma aislada.
-* **Seguridad y mantenimiento:** Se actualizaron componentes base del sistema operativo (librerías `glibc` y `dbus` en Ubuntu) en las imágenes de contenedor para corregir fallos de seguridad, y se optimizaron pruebas automatizadas.
+- **Soporte probado para pasarela externa en Kubernetes**: Se añadió una prueba completa de integración (*e2e* en `kind`) donde NemoClaw se conecta a una pasarela OpenShell ya instalada externamente mediante TLS y autenticación por token OIDC, sin requerir permisos directos de administración del clúster de Kubernetes.
+- **Ejemplos y configuración de producción**: Se incluyeron plantillas de Helm, archivos de configuración de alta disponibilidad (con PostgreSQL y múltiples réplicas), presupuestos de disrupción (`PodDisruptionBudget`), métricas (`PodMonitor`) y opciones para cert-manager y Gateway API.
+- **Despliegue local con Docker Compose**: La documentación ahora detalla cómo levantar una pasarela OpenShell externa fija usando Docker Compose en Linux para pruebas locales.
+- **Limitación en imágenes públicas publicadas**: El proceso de entrega (CI/CD) ahora solo empaqueta y publica 7 imágenes públicas oficiales (`deepagents`, `hermes`, `openclaw`, `vllm`, `ollama`, `llama-cpp` y `ollama-proxy`). Se excluyó formalmente el empaquetado de `claude` debido a restricciones de licencia del software propietario de Anthropic (Claude Code CLI).
+- **Paralelización de pruebas**: El flujo de integración continua ahora ejecuta cada caso de prueba en `kind` en su propio contenedor/trabajo independiente.
 
 ## Cosas útiles
-* **Referencia de modelo de IA:** Hace referencia al modelo `nvidia/Qwen3.6-35B-A3B-NVFP4` (descargable desde Hugging Face), optimizado con cuantización para inferencia local.
-* **Plantillas de configuración:** Si usas vLLM, incluye configuraciones de ejemplo en YAML sobre cómo definir parámetros de memoria, límites de contexto y analizadores de herramientas (`qwen3_coder`).
+- **Ejemplo de Docker Compose para OpenShell**: Documenta la configuración exacta para arrancar localmente la pasarela de OpenShell por si se desea usar como entorno de ejecución de agentes en máquinas Linux.
+- **Manifiestos y valores de Kubernetes**: Plantillas listas para configurar servicios gRPC protegidos con mTLS/TLS, cert-manager y políticas de ingress mediante Gateway API o rutas de OpenShift.
 
 ## Avisos
-* **Hardware elevado:** Aunque el nuevo modelo de ejemplo es más pequeño que el anterior, sigue necesitando al menos 60 GiB de memoria visible en el sistema (32 GiB de GPU + 28 GiB de reserva del sistema operativo).
-* **Fase de pruebas:** El propio código documenta que el despliegue en vivo y el consumo real de memoria de este modelo en equipos RTX Spark bajo WSL2 están pendientes de validación en hardware real (sin confirmar).
-* **Dependencias:** Está pensado para operar junto a OpenTofu, Kubernetes o demonios de Docker/Podman locales.
+- **Requisitos de infraestructura pesados**: Requiere Kubernetes (o kind/k3d), certificados TLS, proveedores OIDC y potencialmente bases de datos PostgreSQL para configuraciones de producción.
+- **Restricción legal de Claude**: La imagen para el agente `claude` no se distribuye públicamente por temas de propiedad intelectual de Anthropic; si se desea usar, debe compilarse localmente.
+- **Fallo de borrado en fallos abruptos**: Si un pod réplica de la pasarela se apaga mientras creaba un sandbox, OpenShell 0.1.12 deja el recurso bloqueado y `nemoclaw destroy` falla al intentar limpiarlo.
 
 ## ¿Sirve para sus proyectos?
-No.
-
-**Por qué:** Tus proyectos son aplicaciones web, automatizaciones y conectores a APIs gratuitas o modelos propios ligeros. NemoClaw es una herramienta de orquestación de nivel empresarial diseñada para montar infraestructura pesada sobre clústeres o servidores con tarjetas gráficas profesionales de alta memoria. Implementarlo en proyectos personales añadiría una capa de complejidad técnica innecesaria sin aportar ventajas para el uso de APIs gratuitas estándar.
+No. Está diseñado para infraestructura empresarial y clústeres de Kubernetes complejos (gestión de redes, TLS, OIDC y orquestación pesada). Para proyectos personales con APIs gratuitas, apps web ligeras o automatizaciones simples, introduce una complejidad excesiva e innecesaria frente a librerías estándar o contenedores Docker convencionales.

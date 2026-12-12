@@ -1,46 +1,28 @@
 # google/adk-python
 
-_Se revisaron los cambios: 22 commits, 84 archivos._
+_Se revisaron los cambios: 1 commits, 5 archivos._
 
-EN UNA LÍNEA: El kit de herramientas de Python para agentes de IA de Google recibió muchas correcciones y nuevas funciones, como autenticación por token y reintentos de flujos.
+EN UNA LÍNEA: Corrección en el flujo de agentes para validar y cargar credenciales antes de reanudar herramientas pausadas o pendientes de confirmación.
 
-UTILIDAD: alta
+UTILIDAD: Baja
 
 ## Qué es
-Es un kit de herramientas de código abierto en Python para crear, evaluar y desplegar agentes de IA con flexibilidad y control. El repositorio tiene 22,626 estrellas. Incluye agentes, flujos de trabajo, sesiones, herramientas y conexiones a servicios como BigQuery, Spanner, Pub/Sub, GCS, Bigtable, Data Agent, MCP, OpenAPI y A2A. También trae un servidor de API para exponer los agentes.
+Es un kit de desarrollo en Python creado por Google para construir, evaluar y desplegar agentes inteligentes basados en modelos de lenguaje (LLM). Permite conectar modelos a herramientas externas, manejar flujos conversacionales y gestionar la autenticación y confirmación humana de acciones.
 
 ## Qué cambió
-Hechos:
-- Se corrigieron errores en el corredor de agentes (runner) cuando la sesión está vacía o no hay mensaje de entrada.
-- Se agregó un límite de 16,384 caracteres para esquemas de salida de MCP y la opción include_output_schema para enviarlos o no al modelo.
-- Se agregó autenticación Bearer opcional para el servidor de API usando la variable de entorno ADK_API_TOKEN.
-- El ejemplo de reembolso con aprobación humana ahora exige confirmación para montos de $100 o más.
-- Las reglas de contribución son más estrictas: pruebas obligatorias, pull requests pequeños y posible cierre temprano de pull requests.
-- Las métricas de eficiencia en evaluaciones son informativas y no aprueban ni rechazan automáticamente.
-- Los flujos de trabajo ahora pueden pausar herramientas por confirmación o autenticación, y tienen métodos should_retry y get_retry_delay.
-- Las sesiones SQLite ahora guardan eventos en lotes dentro de una transacción y aceptan session_id=None como espacio de usuario.
-- Las funciones síncronas de herramientas de Google Cloud ahora corren en hilos para no bloquear el programa principal.
-
-Suposiciones (sin confirmar):
-- Que todos estos cambios ya están publicados y listos para usar en producción.
-- Que la autenticación con ADK_API_TOKEN protege el servidor en cualquier entorno.
+Se corrigió un error que ocurría cuando un agente pausaba la ejecución de una herramienta (por ejemplo, para pedir confirmación al usuario o requerir una clave de acceso) y luego se reanudaba en otro proceso o contenedor:
+- Ahora el sistema resuelve las credenciales del conjunto de herramientas (`toolsets`) antes de intentar listar las herramientas disponibles (`resolve_toolset_credentials`).
+- Si faltan credenciales al reanudar una acción que requiere confirmación o autenticación, ahora se emite una advertencia o un error descriptivo indicando exactamente qué conjunto de herramientas no tiene credenciales, en lugar de fallar diciendo simplemente que la herramienta no existe.
 
 ## Cosas útiles
-- Ejemplo de código reutilizable: flujo de reembolso con aprobación humana y confirmación en contributing/samples/a2a/a2a_human_in_loop.
-- Middleware de autenticación Bearer (ADK_API_TOKEN) para proteger endpoints del servidor de API.
-- Clase RetryConfig con métodos should_retry y get_retry_delay para flujos de trabajo.
-- Conexiones a herramientas de Google Cloud (BigQuery, Spanner, Pub/Sub, GCS, Bigtable, Data Agent) que corren en hilos.
-- Opción include_output_schema para herramientas MCP.
-- Ejemplos de pruebas unitarias que se pueden copiar para validar agentes y flujos.
+- **Código reutilizable:** En las pruebas unitarias (`tests/unittests/auth/test_toolset_auth.py`) hay ejemplos de cómo mockear y estructurar herramientas (`FunctionTool`, `BaseToolset`) que requieren autenticación Bearer (`HTTPBearer`) y confirmación del usuario (`require_confirmation=True`).
+- No incluye modelos de IA nuevos ni servicios de uso gratuito dentro del parche.
 
 ## Avisos
-- Requisitos: se necesita Python y, para algunas integraciones, cuenta y credenciales de Google Cloud.
-- Licencia: los archivos muestran licencia Apache 2.0.
-- Costos: el kit es de código abierto, pero usar modelos de IA y servicios de Google Cloud puede generar cargos (sin confirmar si hay un nivel gratuito suficiente para proyectos personales).
-- Límites: los esquemas de salida de MCP mayores a 16,384 caracteres se descartan por defecto; los hilos de Python no se pueden detener por tiempo de espera.
-- Riesgos: hay muchos cambios recientes y algunas funciones internas pueden cambiar sin aviso.
+- **Requisitos:** Requiere Python y las librerías del SDK de Google (`google-genai`, FastAPI para OpenAPI specs).
+- **Costos:** Aunque la librería es de código abierto (licencia Apache 2.0, *suposición sin confirmar basada en el encabezado estándar de Google*), el uso de los modelos de Google en producción suele requerir claves de API que pueden generar cobros si se exceden los niveles gratuitos.
+- **Riesgos:** Ninguno grave introducido por este cambio; es una corrección interna que mejora la estabilidad en aplicaciones escaladas (con múltiples instancias o servidores).
 
 ## ¿Sirve para sus proyectos?
-Sí. Sirve para proyectos personales con IA gratis, conectores a APIs, modelos propios, apps web y automatizaciones porque incluye conectores a APIs (MCP, OpenAPI, servicios de Google), permite definir agentes con modelos propios, tiene un servidor de API para apps web y flujos de trabajo para automatizaciones. Además hay ejemplos de código y autenticación opcional para exponer APIs de forma sencilla.
-
-_(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_
+No directamente para este cambio en específico.
+- **Por qué:** Si bien la librería `google/adk-python` puede servir para crear automatizaciones o conectar agentes a APIs, este commit solo soluciona un caso técnico muy puntual: la pérdida de contexto de autenticación al reanudar llamadas pausadas entre procesos distintos. Si no estás usando la arquitectura de agentes compleja de este SDK, este cambio no aporta valor inmediato a tus proyectos web o personales con modelos propios.
