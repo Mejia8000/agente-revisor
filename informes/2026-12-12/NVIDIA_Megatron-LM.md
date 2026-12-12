@@ -1,40 +1,28 @@
 # NVIDIA/Megatron-LM
 
-_Se revisaron los cambios: 16 commits, 80 archivos._
+_Se revisaron los cambios: 4 commits, 53 archivos._
 
-EN UNA LÍNEA: NVIDIA actualizó Megatron-LM con nuevas recetas de entrenamiento para varios modelos de IA, cambió la librería cuDNN a la versión 1.35 y eliminó pruebas de MBridge de su sistema automático de pruebas.
+EN UNA LÍNEA: Mejoras en el solapamiento de comunicación y cómputo para modelos híbridos MoE y una receta de preentrenamiento para Inkling 2 en clústeres GB200.
 
 UTILIDAD: baja
 
 ## Qué es
-Hecho: Megatron-LM es un framework de NVIDIA para entrenar y ajustar modelos de IA generativa de forma distribuida en muchas GPUs.
-Hecho: El repositorio tiene 18,688 estrellas en GitHub.
-Hecho: El material muestra 16 cambios recientes y muchas modificaciones de código en entrenamiento, exportación de modelos y pruebas automáticas.
+Megatron-LM es una herramienta desarrollada por NVIDIA diseñada para entrenar y ajustar modelos masivos de inteligencia artificial generativa a lo largo de clústeres con decenas o cientos de tarjetas gráficas (GPUs).
 
 ## Qué cambió
-Hecho: Se agregaron recetas de entrenamiento para DeepSeek-V3, Moonlight, GLM-5, Kimi K3, MiniMax-M3, Nemotron-3, Qwen3.5 y Qwen3.8-Flash-Next.
-Hecho: Se actualizó la librería nvidia-cudnn-frontend de la versión 1.33 a la 1.35.
-Hecho: Se eliminó la prueba downstream de Megatron-Bridge (MBridge) del archivo de integración continua (CI).
-Hecho: Ahora se pueden exportar borradores EAGLE-3 con ModelOpt en cualquier configuración TP/PP.
-Hecho: Se expusieron helpers públicos de NCCL M2N para reorganizar pesos (resharding).
-Hecho: Se actualizaron valores esperados (golden values) de pruebas funcionales.
-Suposición: Las nuevas recetas funcionan correctamente en hardware real. (sin confirmar)
-Suposición: Eliminar MBridge de CI no afecta la calidad del código. (sin confirmar)
+- **Agrupación de capas en modelos híbridos (`HybridStack`)**: Ahora se puede usar una sintaxis con corchetes (por ejemplo, `[M*E]`) dentro del patrón de capas híbridas para juntar varias capas consecutivas en un solo turno de planificación (planificador 1F1B), permitiendo solapar la comunicación entre expertos (MoE) con los cálculos de la GPU.
+- **Correcciones en grupos de paralelismo de tensores (TP)**: Se corrigió la máscara de relleno (*padding mask*) y las proyecciones Q/KV en capas de atención cruzada para que utilicen explícitamente el grupo de proceso de tensores asignado al modelo y no dependan de grupos globales.
+- **Receta de preentrenamiento para Inkling 2 Small**: Se agregó una plantilla de configuración para preentrenar el modelo `thinkingmachines/Inkling-2-Small` en entornos distribuidos de 128 GPUs NVIDIA GB200, adaptando su tokenizador para fijar adecuadamente los identificadores de inicio y fin de texto (`<|begin_of_text|>` y `<|endoftext|>`).
+- **Compatibilidad de guardado**: Los puntos de control (*checkpoints*) guardados con patrones agrupados (con corchetes) pueden cargarse sin problemas en configuraciones sin corchetes y viceversa.
 
 ## Cosas útiles
-Hecho: Hay ejemplos de código para exportar checkpoints de EAGLE y Medusa.
-Hecho: Hay recetas de entrenamiento listas para usar con modelos específicos.
-Hecho: Hay pruebas unitarias nuevas que se pueden revisar como referencia.
-Suposición: El código de exportación es reutilizable en proyectos propios. (sin confirmar)
+- **Código del tokenizador personalizado**: En `megatron/bridge/models/inkling/inkling2/inkling2_tokenizer.py` se muestra cómo cargar un tokenizador de Hugging Face y reasignar los tokens de inicio (BOS) y fin de texto (EOS) sin alterar el tamaño del vocabulario original.
+- **Configuración de preentrenamiento**: La receta `inkling2_small_pretrain_128gpu_gb200_bf16_config` sirve como referencia técnica para configurar arquitecturas híbridas con MoE y Mamba.
 
 ## Avisos
-Hecho: Este framework está diseñado para entrenamiento distribuido en muchas GPUs (los ejemplos muestran configuraciones de 8, 16, 64, 256 y 512 GPUs).
-Hecho: Las recetas son de "entrenamiento desde cero" con datos simulados (mock), no descargan pesos reales de modelos.
-Hecho: Se requiere NCCL 2.30.5 o más nuevo para algunas funciones de reorganización de pesos.
-Hecho: La versión 1.35 de cuDNN-frontend requiere que ciertas dimensiones de cabeza de clave sean múltiplos de 64 para el backend Transformer Engine.
-Suposición: El uso en producción tiene costos altos de hardware y nube. (sin confirmar)
+- **Requisitos de hardware extremos**: La nueva receta requiere 128 GPUs NVIDIA GB200 (sin confirmar si funcionará en configuraciones reducidas sin reescribir la configuración de paralelismo).
+- **Limitaciones de las capas agrupadas**: La función de solapamiento MoE rechaza modelos que usen grafos CUDA (`cuda_graph_impl != 'none'`), capas personalizadas externas, conexiones MoE con atajos (*shortcut connections*) o recómputo completo de activaciones.
+- **Licencia**: El repositorio opera bajo licencia Apache 2.0.
 
 ## ¿Sirve para sus proyectos?
-No. Sus proyectos son personales con IA gratis, conectores a APIs, modelos propios, apps web y automatizaciones. Megatron-LM necesita muchas GPUs potentes y está enfocado en entrenamiento a gran escala, no en integración simple de APIs ni automatizaciones web.
-
-_(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_
+No. Megatron-LM está enfocado en el entrenamiento distribuido de modelos fundacionales a escala de centros de datos o supercomputadoras. No está pensado para crear aplicaciones web, flujos de automatización ni para interactuar con APIs gratuitas o ejecutar modelos pequeños en equipos locales.

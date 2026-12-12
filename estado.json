@@ -1,5 +1,5 @@
 {
- "ultima": "2026-12-12T02:31:48.923343Z",
+ "ultima": "2026-12-12T11:04:24.012327Z",
  "repos": {
   "google-gemini/gemini-cli": {
    "sha": "2ecf9dce45c43d3277b417a482ec70965cc66203",
@@ -7,8 +7,8 @@
    "revisado": "2026-12-12"
   },
   "google/guava": {
-   "sha": "9bb21b31fe1951c81bb995ae8e7815f191540e54",
-   "pushed": "2026-12-12T00:25:55Z",
+   "sha": "2e8ff114fd8385e5308e5b170bf746b718c9f467",
+   "pushed": "2026-12-12T04:10:28Z",
    "revisado": "2026-12-12"
   },
   "google/styleguide": {
@@ -27,8 +27,8 @@
    "revisado": "2026-12-12"
   },
   "google/flatbuffers": {
-   "sha": "131454df72626c9c2598334afbdc75e5149c17b8",
-   "pushed": "2026-12-12T02:35:56Z",
+   "sha": "05c9561a41fdc2a7c028de964bf691bab3f95a97",
+   "pushed": "2026-12-12T04:29:33Z",
    "revisado": "2026-12-12"
   },
   "google/skills": {
@@ -42,8 +42,8 @@
    "revisado": "2026-12-08"
   },
   "NVIDIA/NemoClaw": {
-   "sha": "b7c1c019429759bbce215c6d7d07bce2b9f73b7e",
-   "pushed": "2026-12-12T02:57:13Z",
+   "sha": "314b5e22a33451f7e93f2ea857b4fb7c69fed505",
+   "pushed": "2026-12-12T10:32:46Z",
    "revisado": "2026-12-12"
   },
   "google/elephant-goldfish-model": {
@@ -52,8 +52,8 @@
    "revisado": "2026-12-12"
   },
   "google/adk-python": {
-   "sha": "c806aed79db20dc9e4cd8ace60ab43e5dbdc2fde",
-   "pushed": "2026-12-12T02:05:05Z",
+   "sha": "5b3096eb30ee3da950feb78e9a296bcdfa892a25",
+   "pushed": "2026-12-12T03:25:36Z",
    "revisado": "2026-12-12"
   },
   "google/fonts": {
@@ -78,7 +78,7 @@
   },
   "google/googletest": {
    "sha": "fcf5529f043a9f445af921815a8013577a69ed75",
-   "pushed": "2026-12-10T19:39:58Z",
+   "pushed": "2026-12-12T03:49:51Z",
    "revisado": "2026-12-11"
   },
   "google/comprehensive-rust": {
@@ -92,8 +92,8 @@
    "revisado": "2026-12-12"
   },
   "NVIDIA/Megatron-LM": {
-   "sha": "577acf70b1838d268ff0340f7c787cee7f8eeed3",
-   "pushed": "2026-12-12T03:14:05Z",
+   "sha": "12eb1fa6fc6aa46715c2f73a70418838ad8c43ce",
+   "pushed": "2026-12-12T10:58:22Z",
    "revisado": "2026-12-12"
   },
   "google/libphonenumber": {
@@ -102,13 +102,13 @@
    "revisado": "2026-12-11"
   },
   "google-gemini/cookbook": {
-   "sha": "15316ce5a709e1f454193766929007dfa9719821",
-   "pushed": "2026-12-11T09:39:57Z",
-   "revisado": "2026-12-11"
+   "sha": "6f2a1942ed3abebb33f8cb74824c38646af01575",
+   "pushed": "2026-12-11T17:12:03Z",
+   "revisado": "2026-12-12"
   },
   "NVIDIA/open-gpu-kernel-modules": {
    "sha": "f6913565e860631c94879f463d0f3e0a7e7da9e2",
-   "pushed": "2026-12-04T21:19:21Z",
+   "pushed": "2026-12-11T19:39:34Z",
    "revisado": "2026-12-03"
   },
   "google/brotli": {
@@ -117,9 +117,9 @@
    "revisado": "2026-11-26"
   },
   "NVIDIA/TensorRT-LLM": {
-   "sha": "8485a169deeea98fdf7003084378e2cffbea09fb",
-   "pushed": "2026-12-11T10:28:29Z",
-   "revisado": "2026-12-11"
+   "sha": "5ca4b6f8579528218bab3286deb1a70df9c33de8",
+   "pushed": "2026-12-12T09:44:38Z",
+   "revisado": "2026-12-12"
   },
   "NVIDIA/auto-ontology": {
    "sha": "70706112b7b5fee7df449798a913c152c63307eb",
@@ -127,14 +127,14 @@
    "revisado": "2026-12-10"
   },
   "google/ax": {
-   "sha": "1356126d3b1050f4ecf594c8c8e9856ed487def2",
-   "pushed": "2026-12-08T22:21:22Z",
-   "revisado": "2026-12-09"
+   "sha": "66849e5d2a5c250d1260f0d133e64d2684be3d3e",
+   "pushed": "2026-12-11T16:59:52Z",
+   "revisado": "2026-12-12"
   },
   "google/or-tools": {
-   "sha": "6b4900eb5561e54f80301be6c135ba9e27cdf2b8",
-   "pushed": "2026-12-08T18:13:34Z",
-   "revisado": "2026-12-09"
+   "sha": "098e8311a9b9355aa220702a1756a7f2ed58ecae",
+   "pushed": "2026-12-11T17:39:46Z",
+   "revisado": "2026-12-12"
   },
   "google/yapf": {
    "sha": "12005095296072751e3e4c1f33a047d41b0ce18d",
@@ -142,24 +142,24 @@
    "revisado": "2026-11-27"
   },
   "NVIDIA/TensorRT": {
-   "sha": "2547f7a85016b6c42ce4e02d6a844652f16ef891",
-   "pushed": "2026-12-07T17:24:32Z",
-   "revisado": "2026-12-08"
+   "sha": "249202464db09fcc17661af1c51a7f9c282e94cd",
+   "pushed": "2026-12-11T18:40:30Z",
+   "revisado": "2026-12-12"
   },
   "google/oss-fuzz": {
-   "sha": "0875d9394cda5ed0645de2458f2dc2c662b8abc9",
-   "pushed": "2026-12-08T23:03:50Z",
-   "revisado": "2026-12-09"
+   "sha": "9ee3f0b0708c70596200910939338bc9eebbaae2",
+   "pushed": "2026-12-11T12:37:43Z",
+   "revisado": "2026-12-12"
   },
   "google/guice": {
    "sha": "68160608741c653ed6f86dfe5bc1adfa9d766862",
-   "pushed": "2026-12-01T18:01:49Z",
+   "pushed": "2026-12-10T23:17:16Z",
    "revisado": "2026-11-27"
   },
   "NVIDIA/cosmos": {
-   "sha": "0eab578a8935e26aa41c2b7dc9f5ab00f790a037",
-   "pushed": "2026-12-05T07:39:10Z",
-   "revisado": "2026-11-27"
+   "sha": "9d14ad243514575943556c4f68ed511d575e4415",
+   "pushed": "2026-12-12T01:33:28Z",
+   "revisado": "2026-12-12"
   },
   "google/sentencepiece": {
    "sha": "683475350255640113b8428320596b3de13e8a0e",
@@ -278,51 +278,6 @@
   }
  },
  "cola": [
-  {
-   "repo": "google-gemini/cookbook",
-   "pushed": "2026-12-11T17:12:03Z",
-   "estrellas": 18194
-  },
-  {
-   "repo": "NVIDIA/open-gpu-kernel-modules",
-   "pushed": "2026-12-11T19:39:34Z",
-   "estrellas": 17723
-  },
-  {
-   "repo": "NVIDIA/TensorRT-LLM",
-   "pushed": "2026-12-12T02:14:38Z",
-   "estrellas": 15252
-  },
-  {
-   "repo": "google/ax",
-   "pushed": "2026-12-09T21:41:33Z",
-   "estrellas": 15178
-  },
-  {
-   "repo": "google/or-tools",
-   "pushed": "2026-12-09T22:05:20Z",
-   "estrellas": 14529
-  },
-  {
-   "repo": "NVIDIA/TensorRT",
-   "pushed": "2026-12-11T18:40:30Z",
-   "estrellas": 13515
-  },
-  {
-   "repo": "google/oss-fuzz",
-   "pushed": "2026-12-09T19:40:35Z",
-   "estrellas": 13012
-  },
-  {
-   "repo": "google/guice",
-   "pushed": "2026-12-10T23:17:16Z",
-   "estrellas": 12739
-  },
-  {
-   "repo": "NVIDIA/cosmos",
-   "pushed": "2026-12-07T19:58:37Z",
-   "estrellas": 12560
-  },
   {
    "repo": "google/sentencepiece",
    "pushed": "2026-12-07T09:24:37Z",
@@ -664,11 +619,6 @@
    "estrellas": 3310
   },
   {
-   "repo": "google/brax",
-   "pushed": "2026-11-28T10:31:16Z",
-   "estrellas": 3268
-  },
-  {
    "repo": "google/osv.dev",
    "pushed": "2026-12-10T04:30:46Z",
    "estrellas": 3133
@@ -924,6 +874,11 @@
    "estrellas": 1280
   },
   {
+   "repo": "google-deepmind/synthid-text",
+   "pushed": "2026-12-12T02:36:39Z",
+   "estrellas": 1277
+  },
+  {
    "repo": "google/re2j",
    "pushed": "2026-12-10T23:59:44Z",
    "estrellas": 1265
@@ -972,6 +927,11 @@
    "repo": "NVIDIA/cuopt",
    "pushed": "2026-12-11T00:12:01Z",
    "estrellas": 1149
+  },
+  {
+   "repo": "NVIDIA/libnvidia-container",
+   "pushed": "2026-12-12T07:02:39Z",
+   "estrellas": 1139
   },
   {
    "repo": "google/fuzztest",
@@ -1539,6 +1499,11 @@
    "estrellas": 363
   },
   {
+   "repo": "NVIDIA/nvidia-resiliency-ext",
+   "pushed": "2026-12-12T07:30:31Z",
+   "estrellas": 362
+  },
+  {
    "repo": "NVIDIA/DeepStream",
    "pushed": "2026-12-09T17:35:14Z",
    "estrellas": 357
@@ -1571,6 +1536,11 @@
   {
    "repo": "google/gwpsan",
    "pushed": "2026-12-09T16:04:45Z",
+   "estrellas": 337
+  },
+  {
+   "repo": "google/jni-bind",
+   "pushed": "2026-12-12T04:15:46Z",
    "estrellas": 337
   },
   {

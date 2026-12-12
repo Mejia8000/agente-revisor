@@ -13,3 +13,15 @@
 - **media** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — MuJoCo es un simulador de física de código abierto de DeepMind con mejoras recientes en detección de colisiones, compilación y herramientas de estudio.
 - **media** · [google/magika](google_magika.md) — Magika es una herramienta de Google que usa IA para detectar tipos de archivos, y esta revisión solo muestra cambios en cómo se publica su código.
 - **baja** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — NVIDIA actualizó Megatron-LM con nuevas recetas de entrenamiento para varios modelos de IA, cambió la librería cuDNN a la versión 1.35 y eliminó pruebas de MBridge de su sistema automático de pruebas.
+- **baja** · [google/guava](google_guava.md) — Ajuste interno en la biblioteca Java de Google para marcar varios métodos como definitivos (`final`) e impedir que se puedan sobrescribir.
+- **baja** · [google/flatbuffers](google_flatbuffers.md) — Lanzamiento de la versión 26.12.11 de FlatBuffers con correcciones de seguridad, soporte moderno para Swift/Python y ajustes de seguridad en sus procesos internos.
+- **baja** · [NVIDIA/NemoClaw](NVIDIA_NemoClaw.md) — NVIDIA NemoClaw mejora la integración de pasarelas externas en Kubernetes para producción y limita la publicación de imágenes de agentes a un catálogo oficial.
+- **baja** · [google/adk-python](google_adk-python.md) — Corrección en el flujo de agentes para validar y cargar credenciales antes de reanudar herramientas pausadas o pendientes de confirmación.
+- **baja** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — Mejoras en el solapamiento de comunicación y cómputo para modelos híbridos MoE y una receta de preentrenamiento para Inkling 2 en clústeres GB200.
+- **media** · [google-gemini/cookbook](google-gemini_cookbook.md) — Se actualizó la guía de webhooks de Gemini para enseñar cómo recibir avisos automáticos al generar video usando la API de interacciones con Gemini Omni en vez de Veo.
+- **sin dato** · [NVIDIA/TensorRT-LLM](NVIDIA_TensorRT-LLM.md) — ver informe
+- **baja** · [google/ax](google_ax.md) — ver informe
+- **baja** · [google/or-tools](google_or-tools.md) — Correcciones internas en el solucionador matemático CP-SAT y una gran ampliación de funciones para el conector de Java en problemas de rutas.
+- **baja** · [NVIDIA/TensorRT](NVIDIA_TensorRT.md) — Pequeñas correcciones técnicas en Polygraphy (herramienta de TensorRT) para interpretar mejor números de NumPy y mejorar mensajes de aviso.
+- **baja** · [google/oss-fuzz](google_oss-fuzz.md) — Actualizaciones de mantenimiento y correcciones de compilación para proyectos de pruebas de seguridad dentro de la plataforma OSS-Fuzz.
+- **baja** · [NVIDIA/cosmos](NVIDIA_cosmos.md) — NVIDIA migra habilidades de inferencia para agentes, añade recetas de evaluación de modelos de física y un índice de herramientas de desarrollo.
