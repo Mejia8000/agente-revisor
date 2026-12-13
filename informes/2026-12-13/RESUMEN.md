@@ -1,0 +1,11 @@
+- **baja** · [google/guava](google_guava.md) — Actualización interna en la biblioteca Guava para Java que optimiza cómo se recorren elementos y sus cantidades en varias colecciones.
+- **baja** · [google/flatbuffers](google_flatbuffers.md) — Biblioteca de serialización de datos de alto rendimiento cuyos cambios recientes solo incluyen mantenimiento de documentación, pruebas automáticas y formularios de GitHub.
+- **baja** · [google/adk-python](google_adk-python.md) — Correcciones internas en la librería de agentes de Google para acelerar la creación de nodos y mejorar el filtrado de herramientas en conexiones con Apigee.
+- **baja** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — MuJoCo renovó su sistema de cálculo de colisiones complejas (SDF), mejoró el manejo de enlaces web en su visor remoto y añadió guías de usabilidad para interfaces.
+- **sin dato** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — ver informe
+- **sin dato** · [NVIDIA/TensorRT-LLM](NVIDIA_TensorRT-LLM.md) — ver informe
+- **baja** · [google/sentencepiece](google_sentencepiece.md) — SentencePiece es una herramienta para dividir texto en partes para modelos de IA, y esta actualización corrige errores de memoria y cierres inesperados al procesar ciertos textos.
+- **media** · [google/osv-scanner](google_osv-scanner.md) — Escáner de seguridad para dependencias que mejora el recorte de texto en pantalla, endurece la validación de licencias y actualiza librerías internas por seguridad.
+- **sin dato** · [google/go-github](google_go-github.md) — ver informe
+- **baja** · [google/skia](google_skia.md) — Skia actualiza sus motores de dibujo con identificadores de 64 bits para evitar desbordamientos, mejoras en el procesamiento de texto y mayor robustez ante fallos de GPU.
+- **baja** · [NVIDIA/cutlass](NVIDIA_cutlass.md) — NVIDIA publicó ejemplos y una guía para crear epílogos personalizados en kernels rápidos de álgebra lineal en GPUs Blackwell con su herramienta cutlass.
