@@ -1,10 +1,10 @@
 {
- "ultima": "2026-12-13T01:13:31.395429Z",
+ "ultima": "2026-12-13T09:06:27.544082Z",
  "repos": {
   "google-gemini/gemini-cli": {
-   "sha": "2ecf9dce45c43d3277b417a482ec70965cc66203",
-   "pushed": "2026-12-12T20:39:02Z",
-   "revisado": "2026-12-12"
+   "sha": "1ae374fd57f77d95d0860c506b7e0c235cc0e085",
+   "pushed": "2026-12-13T05:11:36Z",
+   "revisado": "2026-12-13"
   },
   "google/guava": {
    "sha": "c4f943ce26a7e84c3c37ddbe2e76116f88305541",
@@ -43,12 +43,12 @@
   },
   "NVIDIA/NemoClaw": {
    "sha": "314b5e22a33451f7e93f2ea857b4fb7c69fed505",
-   "pushed": "2026-12-12T21:18:04Z",
+   "pushed": "2026-12-13T08:16:28Z",
    "revisado": "2026-12-12"
   },
   "google/elephant-goldfish-model": {
    "sha": "0ea9ff6db731676878ede3385cf99a2e4fdf0c16",
-   "pushed": "2026-12-13T00:43:12Z",
+   "pushed": "2026-12-13T02:23:30Z",
    "revisado": "2026-12-12"
   },
   "google/adk-python": {
@@ -93,7 +93,7 @@
   },
   "NVIDIA/Megatron-LM": {
    "sha": "888f7977cda6f23ae7bd71692028350fca6fd958",
-   "pushed": "2026-12-12T22:44:35Z",
+   "pushed": "2026-12-13T08:45:31Z",
    "revisado": "2026-12-13"
   },
   "google/libphonenumber": {
@@ -117,18 +117,18 @@
    "revisado": "2026-11-26"
   },
   "NVIDIA/TensorRT-LLM": {
-   "sha": "d420e3d96405f6ed673a17a50030a7f0f5aca593",
-   "pushed": "2026-12-12T23:14:38Z",
+   "sha": "e124355293e0506a322285b1b9e385caf92c717b",
+   "pushed": "2026-12-13T06:44:39Z",
    "revisado": "2026-12-13"
   },
   "NVIDIA/auto-ontology": {
    "sha": "70706112b7b5fee7df449798a913c152c63307eb",
-   "pushed": "2026-12-10T19:14:45Z",
+   "pushed": "2026-12-13T09:04:08Z",
    "revisado": "2026-12-10"
   },
   "google/ax": {
    "sha": "66849e5d2a5c250d1260f0d133e64d2684be3d3e",
-   "pushed": "2026-12-11T16:59:52Z",
+   "pushed": "2026-12-13T08:33:05Z",
    "revisado": "2026-12-12"
   },
   "google/or-tools": {
@@ -157,9 +157,9 @@
    "revisado": "2026-11-27"
   },
   "NVIDIA/cosmos": {
-   "sha": "9d14ad243514575943556c4f68ed511d575e4415",
-   "pushed": "2026-12-12T01:33:28Z",
-   "revisado": "2026-12-12"
+   "sha": "c4f286e69aa365eb5f6c6acf1d08097b063b61ac",
+   "pushed": "2026-12-13T02:27:43Z",
+   "revisado": "2026-12-13"
   },
   "google/sentencepiece": {
    "sha": "217415c88106ccff2974c9100883cc9f74f6d9d9",
@@ -187,24 +187,24 @@
    "revisado": "2026-12-13"
   },
   "google/adk-recipes": {
-   "sha": "14e4d8e3f5c1a1a11de3348204e1682cd84645b0",
-   "pushed": "2026-12-05T00:24:46Z",
-   "revisado": "2026-12-06"
+   "sha": "c96d722070521c4cf66d0f3965d6b2e8fc56acde",
+   "pushed": "2026-12-11T00:13:38Z",
+   "revisado": "2026-12-13"
   },
   "google/auto": {
-   "sha": "ab90771695bb9388a9b6212d923eaef94106bb16",
-   "pushed": "2026-12-04T22:53:38Z",
-   "revisado": "2026-12-06"
+   "sha": "b92b73a658274671c7b3ab672d47f0800d664a66",
+   "pushed": "2026-12-08T19:11:39Z",
+   "revisado": "2026-12-13"
   },
   "google/benchmark": {
-   "sha": "3f85d32dc103e6e75e0898b37232382c470cf1eb",
-   "pushed": "2026-12-04T20:03:45Z",
-   "revisado": "2026-12-06"
+   "sha": "7440d55e581abea0a69bc29967df8b0dd9a66b97",
+   "pushed": "2026-12-10T20:03:04Z",
+   "revisado": "2026-12-13"
   },
   "NVIDIA/garak": {
-   "sha": "fba37d69117dd7d6c56ed75567e058c10a498f60",
-   "pushed": "2026-12-04T16:21:13Z",
-   "revisado": "2026-12-06"
+   "sha": "aaa52469d45618efdf89dc5888e16e98d4512fb2",
+   "pushed": "2026-12-11T21:06:21Z",
+   "revisado": "2026-12-13"
   },
   "google/go-cloud": {
    "sha": "b053fef948887d51fd4502d87466e1669c3ed0d2",
@@ -212,9 +212,9 @@
    "revisado": "2026-12-06"
   },
   "NVIDIA/cudf": {
-   "sha": "478bb7ebb908c66abd8407385087fe365720cf2b",
-   "pushed": "2026-12-07T03:17:39Z",
-   "revisado": "2026-12-07"
+   "sha": "1a3d08241c1df33ad912dc8375c952f470182d51",
+   "pushed": "2026-12-13T06:19:16Z",
+   "revisado": "2026-12-13"
   },
   "NVIDIA/apex": {
    "sha": "4db540366dd9e3c1545825550685f630e3efbe01",
@@ -275,44 +275,19 @@
    "sha": "3b04a6ae3e34b1a7ee6b925f1efcceb901f0d8a5",
    "pushed": "2026-12-11T21:43:44Z",
    "revisado": "2026-12-12"
+  },
+  "google-deepmind/sonnet": {
+   "sha": "1c3b3e4dad22de663e992107531d2966fd7904aa",
+   "pushed": "2026-12-10T05:07:33Z",
+   "revisado": "2026-12-13"
+  },
+  "google/re2": {
+   "sha": "f8d59480c652c6ced3de7de5a54f43769c6feb1a",
+   "pushed": "2026-12-08T06:12:48Z",
+   "revisado": "2026-12-13"
   }
  },
  "cola": [
-  {
-   "repo": "google/adk-recipes",
-   "pushed": "2026-12-07T21:22:11Z",
-   "estrellas": 10762
-  },
-  {
-   "repo": "google/auto",
-   "pushed": "2026-12-07T19:04:52Z",
-   "estrellas": 10562
-  },
-  {
-   "repo": "google/benchmark",
-   "pushed": "2026-12-07T20:04:49Z",
-   "estrellas": 10560
-  },
-  {
-   "repo": "NVIDIA/garak",
-   "pushed": "2026-12-07T21:20:41Z",
-   "estrellas": 10346
-  },
-  {
-   "repo": "google-deepmind/sonnet",
-   "pushed": "2026-12-10T05:07:33Z",
-   "estrellas": 9981
-  },
-  {
-   "repo": "google/re2",
-   "pushed": "2026-12-08T06:12:48Z",
-   "estrellas": 9859
-  },
-  {
-   "repo": "NVIDIA/cudf",
-   "pushed": "2026-12-07T22:51:07Z",
-   "estrellas": 9819
-  },
   {
    "repo": "google/pprof",
    "pushed": "2026-12-07T09:25:17Z",

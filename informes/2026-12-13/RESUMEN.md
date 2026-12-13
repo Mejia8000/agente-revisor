@@ -9,3 +9,13 @@
 - **sin dato** · [google/go-github](google_go-github.md) — ver informe
 - **baja** · [google/skia](google_skia.md) — Skia actualiza sus motores de dibujo con identificadores de 64 bits para evitar desbordamientos, mejoras en el procesamiento de texto y mayor robustez ante fallos de GPU.
 - **baja** · [NVIDIA/cutlass](NVIDIA_cutlass.md) — NVIDIA publicó ejemplos y una guía para crear epílogos personalizados en kernels rápidos de álgebra lineal en GPUs Blackwell con su herramienta cutlass.
+- **media** · [google-gemini/gemini-cli](google-gemini_gemini-cli.md) — Corrección en el análisis de comandos Bash para evitar que órdenes ocultas o maliciosas se salten las políticas de seguridad.
+- **baja** · [NVIDIA/TensorRT-LLM](NVIDIA_TensorRT-LLM.md) — TensorRT-LLM añade soporte para el modelo de simulación robótica de video Cosmos3 Nano Sim Bimanual y corrige errores de contexto en CUDA.
+- **baja** · [NVIDIA/cosmos](NVIDIA_cosmos.md) — NVIDIA Cosmos amplió su catálogo de recetas de entrenamiento/simulación y corrigió los comandos de Docker para evitar descargas repetidas de modelos pesados.
+- **baja** · [google/adk-recipes](google_adk-recipes.md) — Correcciones internas de mantenimiento, gobernanza y flujos de automatización de GitHub del repositorio.
+- **baja** · [google/auto](google_auto.md) — Correcciones en los comentarios de la documentación de Java y ajustes en la configuración de publicación de paquetes Maven.
+- **baja** · [google/benchmark](google_benchmark.md) — Biblioteca de código abierto en C++ para medir la velocidad y el consumo de memoria de fragmentos pequeños de código.
+- **media** · [NVIDIA/garak](NVIDIA_garak.md) — Herramienta de pruebas de seguridad que busca fallos, vulnerabilidades y fugas en modelos de lenguaje (LLM).
+- **baja** · [google-deepmind/sonnet](google-deepmind_sonnet.md) — Biblioteca de DeepMind para diseñar y entrenar componentes de redes neuronales personalizadas sobre TensorFlow 2.
+- **media** · [google/re2](google_re2.md) — RE2 es una biblioteca de expresiones regulares rápida y segura escrita en C++.
+- **baja** · [NVIDIA/cudf](NVIDIA_cudf.md) — Biblioteca de NVIDIA para manipular tablas de datos aceleradas por tarjeta gráfica (GPU) en C++, Python y Java.

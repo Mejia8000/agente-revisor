@@ -30,6 +30,9 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 ## Utilidad media
 
 - [google/osv-scanner](2026-12-13/google_osv-scanner.md) (2026-12-13) — Escáner de seguridad para dependencias que mejora el recorte de texto en pantalla, endurece la validación de licencias y actualiza librerías internas por seguridad.
+- [google-gemini/gemini-cli](2026-12-13/google-gemini_gemini-cli.md) (2026-12-13) — Corrección en el análisis de comandos Bash para evitar que órdenes ocultas o maliciosas se salten las políticas de seguridad.
+- [NVIDIA/garak](2026-12-13/NVIDIA_garak.md) (2026-12-13) — Herramienta de pruebas de seguridad que busca fallos, vulnerabilidades y fugas en modelos de lenguaje (LLM).
+- [google/re2](2026-12-13/google_re2.md) (2026-12-13) — RE2 es una biblioteca de expresiones regulares rápida y segura escrita en C++.
 - [google-gemini/gemini-cli](2026-12-12/google-gemini_gemini-cli.md) (2026-12-12) — Correcciones de seguridad en la lectura de variables de entorno y solución a bloqueos en bucle dentro del asistente de terminal de Gemini.
 - [google/elephant-goldfish-model](2026-12-12/google_elephant-goldfish-model.md) (2026-12-12) — El repositorio google/elephant-goldfish-model agregó el comando /egm para elegir o reanudar flujos de diseño y revisión de software con agentes, junto con cambios en despliegue, versiones y documentación.
 - [google/skills](2026-12-12/google_skills.md) (2026-12-12) — El repositorio google/skills actualizó sus instrucciones y ejemplos de código para usar productos de Google Cloud, especialmente Agent Platform con IA, Cloud Run y Compute Engine.
@@ -137,6 +140,13 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 - [google/sentencepiece](2026-12-13/google_sentencepiece.md) (2026-12-13) — SentencePiece es una herramienta para dividir texto en partes para modelos de IA, y esta actualización corrige errores de memoria y cierres inesperados al procesar ciertos textos.
 - [google/skia](2026-12-13/google_skia.md) (2026-12-13) — Skia actualiza sus motores de dibujo con identificadores de 64 bits para evitar desbordamientos, mejoras en el procesamiento de texto y mayor robustez ante fallos de GPU.
 - [NVIDIA/cutlass](2026-12-13/NVIDIA_cutlass.md) (2026-12-13) — NVIDIA publicó ejemplos y una guía para crear epílogos personalizados en kernels rápidos de álgebra lineal en GPUs Blackwell con su herramienta cutlass.
+- [NVIDIA/TensorRT-LLM](2026-12-13/NVIDIA_TensorRT-LLM.md) (2026-12-13) — TensorRT-LLM añade soporte para el modelo de simulación robótica de video Cosmos3 Nano Sim Bimanual y corrige errores de contexto en CUDA.
+- [NVIDIA/cosmos](2026-12-13/NVIDIA_cosmos.md) (2026-12-13) — NVIDIA Cosmos amplió su catálogo de recetas de entrenamiento/simulación y corrigió los comandos de Docker para evitar descargas repetidas de modelos pesados.
+- [google/adk-recipes](2026-12-13/google_adk-recipes.md) (2026-12-13) — Correcciones internas de mantenimiento, gobernanza y flujos de automatización de GitHub del repositorio.
+- [google/auto](2026-12-13/google_auto.md) (2026-12-13) — Correcciones en los comentarios de la documentación de Java y ajustes en la configuración de publicación de paquetes Maven.
+- [google/benchmark](2026-12-13/google_benchmark.md) (2026-12-13) — Biblioteca de código abierto en C++ para medir la velocidad y el consumo de memoria de fragmentos pequeños de código.
+- [google-deepmind/sonnet](2026-12-13/google-deepmind_sonnet.md) (2026-12-13) — Biblioteca de DeepMind para diseñar y entrenar componentes de redes neuronales personalizadas sobre TensorFlow 2.
+- [NVIDIA/cudf](2026-12-13/NVIDIA_cudf.md) (2026-12-13) — Biblioteca de NVIDIA para manipular tablas de datos aceleradas por tarjeta gráfica (GPU) en C++, Python y Java.
 - [google/guava](2026-12-12/google_guava.md) (2026-12-12) — Optimización interna de colecciones inmutables, correcciones de seguridad en la caché local y limpieza de pruebas de rendimiento en la librería de utilidades para Java de Google.
 - [google/styleguide](2026-12-12/google_styleguide.md) (2026-12-12) — Google añadió una recomendación a su guía de Rust sobre cuándo conviene documentar los tiempos de vida (*lifetimes*).
 - [NVIDIA/SkillSpector](2026-12-12/NVIDIA_SkillSpector.md) (2026-12-12) — Se corrigió un fallo de seguridad en la extensión para agentes "Pi" para evitar que los reportes se guarden fuera del área de trabajo autorizada.
