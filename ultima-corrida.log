@@ -2,25 +2,21 @@
   inicio_corrida = dt.datetime.utcnow().isoformat() + "Z"
 /home/runner/work/agente-revisor/agente-revisor/revisor.py:183: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   limite = (dt.datetime.utcnow() - dt.timedelta(days=14)).isoformat() + "Z"
-Por revisar: 15 | en cola total: 353
+Por revisar: 15 | en cola total: 357
 → google-gemini/gemini-cli
-  503: espero 60s y reintento
-  503: espero 120s y reintento
+→ google/guava
 → google/elephant-goldfish-model
+→ google/skills
 → NVIDIA/NemoClaw
+→ google/fonts
 → NVIDIA/auto-ontology
+→ google-deepmind/mujoco
 → NVIDIA/Megatron-LM
 → google/ax
 → NVIDIA/TensorRT-LLM
-→ NVIDIA/cosmos
-  503: espero 60s y reintento
-→ google/adk-recipes
-→ google/auto
-→ google/benchmark
-→ NVIDIA/garak
-→ google-deepmind/sonnet
-→ google/re2
-  503: espero 60s y reintento
-  Gemini falló: The read operation timed out
-→ NVIDIA/cudf
-Pendientes en cola: 338
+  429: espero 60s y reintento
+→ google/or-tools
+→ google/sentencepiece
+→ google/osv-scanner
+→ google/skia
+Pendientes en cola: 342

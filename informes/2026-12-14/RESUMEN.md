@@ -1,0 +1,9 @@
+- **baja** · [google/skills](google_skills.md) — Instrucciones técnicas para asistentes de IA sobre diagnóstico de redes en Google Cloud y seguridad empresarial para agentes de software.
+- **baja** · [NVIDIA/auto-ontology](NVIDIA_auto-ontology.md) — Actualización visual y de diseño en la interfaz web de Auto Ontology con nuevos iconos, estilos estandarizados y soporte para filtrar etiquetas en el explorador de datos.
+- **baja** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — Corrección de un fallo de memoria entre varios hilos y mejoras de velocidad en cálculos matemáticos internos del simulador de física MuJoCo.
+- **baja** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — Reorganización interna de cómo se reparten y transforman las secuencias largas entre varias tarjetas gráficas (paralelismo de contexto) y actualización de pruebas para hardware GB200.
+- **baja** · [NVIDIA/TensorRT-LLM](NVIDIA_TensorRT-LLM.md) — Actualización centrada en optimizar el rendimiento de video con ffmpeg, mejoras en atención para modelos visuales y estabilidad en servidores distribuidos.
+- **baja** · [google/or-tools](google_or-tools.md) — Actualización interna de OR-Tools que reestructura la compilación en bibliotecas modulares y moderniza la lectura de archivos de datos.
+- **baja** · [google/sentencepiece](google_sentencepiece.md) — Herramienta de Google para dividir texto en fragmentos para inteligencia artificial que solo actualizó una dependencia interna de mantenimiento.
+- **media** · [google/osv-scanner](google_osv-scanner.md) — Escáner de seguridad que detecta paquetes vulnerables en tu código y que se actualizó con nuevas versiones de librerías internas.
+- **baja** · [google/skia](google_skia.md) — Actualización de mantenimiento en las herramientas internas de pruebas y robots del proyecto Skia.
