@@ -1,27 +1,33 @@
 # google/sentencepiece
 
-_Se revisaron los cambios: 2 commits, 1 archivos._
+_Se revisaron los cambios: 2 commits, 21 archivos._
 
-EN UNA LÍNEA: Herramienta de Google para dividir texto en fragmentos para inteligencia artificial que solo actualizó una dependencia interna de mantenimiento.
+EN UNA LÍNEA: Actualización técnica del motor ligero en C++ que mejora la velocidad de división de texto, añade el algoritmo experimental MaxMatch y corrige la compilación con FlatBuffers.
 
-UTILIDAD: baja
+UTILIDAD: Baja
 
 ## Qué es
-Es una herramienta que sirve para preparar texto antes de dárselo a un modelo de inteligencia artificial. Lo que hace es partir las frases en trozos pequeños (llamados subpalabras o "tokens") para que la red neuronal pueda procesar el texto.
+Es una herramienta de Google que divide textos en pedacitos pequeños (llamados *tokens*) para que los modelos de inteligencia artificial puedan leerlos y procesarlos. Es la base que usan internamente muchos modelos de lenguaje para entender el texto antes de generar respuestas.
 
 ## Qué cambió
-No cambió nada en la herramienta para los usuarios. Solo se actualizó una pieza interna de desarrollo (`bracex` pasó de la versión 2.4 a la 3.0) que usan los creadores para compilar el programa de forma automática en GitHub.
+* **Mayor velocidad y precisión:** La versión compacta (`sentencepiece_lite`) ahora procesa fragmentos cortos de texto más rápido y utiliza números de doble precisión (`double`) para evitar errores de cálculo en textos largos.
+* **Nuevo algoritmo experimental (MaxMatch):** Se agregó soporte de prueba para el método de división de palabras "MaxMatch" y una opción para omitir coincidencias al azar (*dropout*). Se añade la opción `--temporary_enable_maxmatch` a la herramienta de conversión.
+* **Mejoras en el sistema de memoria caché:** Ahora asigna un identificador único numérico a cada modelo para evitar que compartan o mezclen datos incorrectamente en memoria si se reutilizan direcciones.
+* **Control de versiones de FlatBuffers:** El sistema de construcción (CMake) ahora verifica automáticamente que la herramienta `flatc` y las librerías de FlatBuffers tengan exactamente la misma versión para evitar fallos al compilar, y permite elegir si se descargan o se usan las del sistema (`SPM_FLATBUFFERS_PROVIDER`).
+* **Objetivo de compilación independiente:** Se agregó `sentencepiece_lite_standalone`, una versión de la librería para compilar directamente sin requerir librerías externas adicionales más allá de FlatBuffers y C++ estándar.
 
 ## Cosas útiles
-En esta actualización específica no hay modelos, no hay APIs y no hay ejemplos de código que puedas copiar o usar.
+* **Herramienta `spm_to_fb`:** Permite convertir modelos de SentencePiece clásicos (`.model`) al formato ligero y rápido de FlatBuffers (`.spm.fb`).
+* **Código C++ ligero y aislado:** El código en la carpeta `lite` ofrece ejemplos funcionales de tokenización rápida sin dependencias pesadas, útil si necesitas integrar un tokenizador dentro de un programa en C++20.
 
 ## Avisos
-- No tiene costo (es software de código abierto).
-- Usar esta biblioteca suele requerir programar en C++ o Python.
-- Los cambios de esta revisión no rompen nada ni añaden riesgos, ya que son de mantenimiento interno.
+* **Licencia:** Es software libre bajo licencia Apache 2.0 (gratuito para uso personal y comercial).
+* **Requisitos técnicos:** El código actualizado requiere un compilador moderno compatible con C++20.
+* **Estado experimental:** El algoritmo MaxMatch está marcado explícitamente en el código como provisional; el soporte definitivo está planeado para la versión 0.3.0.
+* **Restricción de compilación:** Si compilas el proyecto tú mismo, fallará intencionalmente si la versión instalada de `flatc` no coincide con las cabeceras de FlatBuffers.
 
 ## ¿Sirve para sus proyectos?
-No. 
-- Para conectores de APIs (usar servicios externos con IA) y automatizaciones: no sirve, porque las empresas de las APIs ya hacen esta división de texto en sus propios servidores de forma automática.
-- Para aplicaciones web normales: tampoco sirve, no aporta funciones visuales ni de flujo de trabajo.
-- Solo te serviría si estuvieras entrenando tus propios modelos de lenguaje desde cero en local y necesitaras crear tu propio procesador de palabras (sin confirmar si tienes planes de hacer esto, ya que normalmente se usan modelos que ya vienen listos).
+**No.** 
+Para crear aplicaciones web, conectores a servicios de IA mediante API (como los de OpenAI, Google o similares) o flujos de automatización, no necesitas manipular la división interna de texto a bajo nivel en C++, ya que las APIs reciben texto normal directamente. 
+
+Solo te serviría (sin confirmar) si tienes pensado programar desde cero tu propio motor local de ejecución de modelos en C++ o si necesitas entrenar tu propio tokenizador personalizado para un modelo entrenado por ti.

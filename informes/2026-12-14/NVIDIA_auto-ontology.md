@@ -1,32 +1,34 @@
 # NVIDIA/auto-ontology
 
-_Se revisaron los cambios: 1 commits, 201 archivos._
+_Se revisaron los cambios: 2 commits, 47 archivos._
 
-EN UNA LÍNEA: Actualización visual y de diseño en la interfaz web de Auto Ontology con nuevos iconos, estilos estandarizados y soporte para filtrar etiquetas en el explorador de datos.
+EN UNA LÍNEA:
+Sistema para procesar y construir grafos de conocimiento a partir de conversaciones en segundo plano, con control de bloqueos y limpieza de imágenes en texto.
 
-UTILIDAD: Baja
+UTILIDAD:
+Baja
 
 ## Qué es
-Auto Ontology es un sistema de NVIDIA desarrollado en Python para crear capas semánticas y razonamiento basado en grafos sobre bases de datos. Su objetivo es ayudar a que agentes y modelos de lenguaje (LLM) generen consultas SQL más precisas y obtengan mejor contexto.
+Es una plataforma de NVIDIA en Python para crear grafos de conocimiento y capas de razonamiento sobre datos. Su objetivo es ayudar a los modelos de lenguaje (LLM) y agentes a obtener contexto más estructurado y exacto. Cuenta con backend, base de datos relacional, almacenamiento de vectores y una interfaz web de administración.
 
 ## Qué cambió
-- **Etiquetas en el backend:** El servidor ahora envía los identificadores de etiquetas (`tag_ids`) dentro de los datos del grafo de exploración (`fetch_data_exploration_graph`), permitiendo filtrar tablas directamente en el navegador sin requerir permisos de administrador.
-- **Estandarización visual (diseño AO):** Se reemplazaron colores y estilos genéricos por las variables oficiales del sistema de diseño (tokens de color de NVIDIA, bordes, divisores y tipografías).
-- **Nuevos iconos y componentes visuales:** Se añadieron más de diez iconos SVG nuevos (como actualizar, cuadrícula, alternar vistas, enfoque y alias).
-- **Mejoras en el visualizador de grafos:** Se incorporaron programas WebGL personalizados (`NodeSquareProgram`) para dibujar tablas como cuadrados redondeados, un nuevo menú flotante de ajustes ("Settings") y tarjetas informativas flotantes para inspeccionar nodos y conexiones.
-- **Ajustes en la cuenta de usuario:** La pantalla de perfil ahora permite el acceso a usuarios comunes (antes exigía rol de administrador para entrar) y adapta qué secciones muestra según los permisos.
+- **Construcción de grafos en segundo plano:** Al subir una conversación, los textos se guardan de inmediato, pero la creación del grafo semántico y sus vectores (proceso que toma varios minutos) ahora corre en segundo plano mediante un planificador (`ConversationGraphScheduler`) que controla cuántas llamadas al modelo se hacen en paralelo.
+- **Control de estado y recuperación:** Se agregaron marcas de tiempo y latidos de vida (*heartbeats*) en la base de datos. Si un proceso muere a mitad de camino, otro trabajador puede retomar la tarea cuando expire el tiempo límite.
+- **Nuevas rutas en la API:** Se incorporaron puntos de acceso para listar subidas de conversaciones, pedir la reconstrucción de un grafo que falló (`/rebuild`) y obtener códigos de error claros (por ejemplo, saber si un fallo se debe a que el archivo ya existe o a que aún se está procesando).
+- **Limpieza de imágenes base64 en texto:** Se añadieron filtros para detectar y reemplazar imágenes codificadas en texto (`data:image/...`) por la etiqueta `[image]`. Esto evita que las APIs de incrustaciones vectoriales (*embeddings*) multimodales fallen por exceso de datos o por rechazar múltiples imágenes en una consulta.
+- **Operaciones atómicas:** La edición de zonas (permisos y miembros) ahora se guarda en una sola transacción segura para evitar datos corruptos o cambios a medias si ocurre un fallo.
+- **Pantalla de gestión de archivos:** La interfaz web ahora permite subir transcripciones de chat en formato JSON, elegir a qué base de datos asociarlas y ver el estado del procesamiento.
 
 ## Cosas útiles
-- **No hay modelos ni APIs de IA gratuitas incluidas** en este cambio.
-- **Componentes de código reutilizables:**
-  - `HighlightedMatch.tsx`: Componente de React útil para resaltar en amarillo/color las letras que coinciden con una búsqueda de texto.
-  - `NodeSquareProgram.ts`: Shader en GLSL y WebGL para dibujar rectángulos redondeados con bordes si trabajas con la librería de grafos *Sigma.js*.
+- **Código reutilizable para limpiar texto antes de pasarlo a una IA:** La función `_no_inline_images` en `auto_ontology/utils/embedding.py` contiene expresiones regulares útiles para detectar y quitar cadenas pesadas de imágenes en base64 de cualquier texto antes de mandarlo a una API de IA.
+- **Patrón de cola de tareas en SQL:** La función `claim_next_build` en `auto_ontology/dal/conversation_uploads.py` muestra cómo usar `with_for_update(skip_locked=True)` en SQLAlchemy para que varios procesos tomen tareas de una base de datos sin chocarse entre sí.
 
 ## Avisos
-- **Requisitos:** Requiere un entorno con Python en el backend y Node.js con Next.js/React en el frontend (*sin confirmar* versiones mínimas a partir del fragmento).
-- **Licencia:** Apache-2.0 (código abierto comercialmente utilizable).
-- **Costos y límites:** El repositorio es gratuito, pero está pensado para infraestructura empresarial; no incluye créditos ni modelos de IA propios.
-- **Riesgos:** La actualización modifica fuertemente estilos y clases CSS de la interfaz gráfica, lo que podría desalinear temas personalizados si ya tenías una instalación previa modificada.
+- **Licencia:** Apache-2.0 (código abierto, permite uso comercial y modificación).
+- **Requisitos de infraestructura:** Requiere un sistema complejo con PostgreSQL, base de datos vectorial (como pgvector), soporte para migraciones con Alembic y varios servicios corriendo en paralelo.
+- **Límites y consumo:** La generación de grafos requiere muchas llamadas a modelos de lenguaje; si se usan claves de APIs gratuitas, es muy fácil agotar las cuotas rápidamente o recibir errores de saturación (código 429).
+- **Riesgos / Hardware:** *(Sin confirmar)* Ejecutar todo el sistema en local con modelos propios probablemente demande equipos con bastante memoria RAM y tarjetas gráficas dedicadas de alta gama.
 
 ## ¿Sirve para sus proyectos?
-No. Tus proyectos están orientados a herramientas personales, automatizaciones y conectores sencillos con IA gratuita. Auto Ontology es una infraestructura empresarial muy pesada diseñada para gobernanza y modelado de datos a gran escala, y este cambio específico solo contiene retoques estéticos y de interfaz web que no aportan utilidad directa a tus flujos de trabajo.
+No.
+- **Por qué:** Es un sistema empresarial demasiado grande, complejo de configurar y con muchos componentes acoplados (Docker, servicios en segundo plano, bases de datos vectoriales y relacionales). Para proyectos personales ligeros, automatizaciones y apps web sencillas con APIs gratuitas, añade una complejidad innecesaria. Solo tienen utilidad práctica pequeños trucos de su código (como la limpieza de texto antes de generar vectores).

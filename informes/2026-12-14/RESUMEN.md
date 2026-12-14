@@ -7,3 +7,13 @@
 - **baja** · [google/sentencepiece](google_sentencepiece.md) — Herramienta de Google para dividir texto en fragmentos para inteligencia artificial que solo actualizó una dependencia interna de mantenimiento.
 - **media** · [google/osv-scanner](google_osv-scanner.md) — Escáner de seguridad que detecta paquetes vulnerables en tu código y que se actualizó con nuevas versiones de librerías internas.
 - **baja** · [google/skia](google_skia.md) — Actualización de mantenimiento en las herramientas internas de pruebas y robots del proyecto Skia.
+- **baja** · [google/styleguide](google_styleguide.md) — Pequeño ajuste en las reglas de Google sobre cómo espaciar y dar formato a los comentarios de documentación (Javadoc) en código Java.
+- **alta** · [NVIDIA/SkillSpector](NVIDIA_SkillSpector.md) — SkillSpector es un escáner de seguridad de NVIDIA para habilidades de agentes de IA que busca riesgos antes de instalarlos.
+- **baja** · [google/skills](google_skills.md) — Actualización de instrucciones y guías para agentes de IA que diagnostican redes y bases de datos BigQuery en Google Cloud, añadiendo medidas de seguridad y control de permisos.
+- **sin dato** · [google/adk-python](google_adk-python.md) — ver informe
+- **sin dato** · [NVIDIA/auto-ontology](NVIDIA_auto-ontology.md) — ver informe
+- **baja** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — Actualización del simulador físico MuJoCo que elimina una función experimental de contacto elástico y añade soporte para compilarlo sin conexión a internet.
+- **baja** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — NVIDIA añadió configuraciones para preentrenar el modelo masivo Beam usando clústeres de 64 y 128 tarjetas gráficas de gama alta, además de ajustes internos en sus pruebas.
+- **baja** · [NVIDIA/TensorRT-LLM](NVIDIA_TensorRT-LLM.md) — El repositorio NVIDIA/TensorRT-LLM lanzó la versión 1.4.0rc8 con correcciones, mejoras de rendimiento para GPUs NVIDIA y soporte para más modelos de lenguaje grande.
+- **baja** · [google/or-tools](google_or-tools.md) — Actualización interna de OR-Tools con nuevo algoritmo de suma precisa, mejoras de velocidad en Python, soporte para leer archivos CPLEX y limpieza de funciones antiguas.
+- **baja** · [google/sentencepiece](google_sentencepiece.md) — Actualización técnica del motor ligero en C++ que mejora la velocidad de división de texto, añade el algoritmo experimental MaxMatch y corrige la compilación con FlatBuffers.

@@ -1,32 +1,31 @@
 # google/skills
 
-_Se revisaron los cambios: 3 commits, 38 archivos._
+_Se revisaron los cambios: 4 commits, 43 archivos._
 
-EN UNA LÍNEA: Instrucciones técnicas para asistentes de IA sobre diagnóstico de redes en Google Cloud y seguridad empresarial para agentes de software.
+EN UNA LÍNEA: Actualización de instrucciones y guías para agentes de IA que diagnostican redes y bases de datos BigQuery en Google Cloud, añadiendo medidas de seguridad y control de permisos.
+
 UTILIDAD: Baja
 
 ## Qué es
-Es un repositorio de Google con "habilidades" (guías técnicas y comandos en texto) pensadas para que asistentes de inteligencia artificial ayuden a ingenieros a configurar, conectar y arreglar problemas en servicios avanzados de Google Cloud (redes, certificados, DNS y pasarelas de seguridad para agentes).
+Es un repositorio de Google que contiene "habilidades" (guías en texto y reglas operativas) para que agentes de inteligencia artificial sepan cómo inspeccionar, diagnosticar y resolver problemas en servicios de Google Cloud (como BigQuery y redes en la nube).
 
 ## Qué cambió
-- **Nuevas guías de diagnóstico de red:** Se añadieron manuales paso a paso para resolver fallos en Cloud DNS (resolución de nombres, dominios que no responden, DNSSEC) y en Cloud CDN con Certificate Manager (certificados SSL/TLS, caché y archivos en Cloud Storage).
-- **Actualización de la plataforma de agentes:** La documentación y los ejemplos en Python se cambiaron para usar la nueva librería `agentplatform` (reemplazando a la anterior basada en `vertexai`), actualizando las funciones a `client.runtimes.create`.
-- **Ajustes en Model Armor:** Se actualizaron las plantillas y esquemas de Model Armor (el sistema de Google para frenar ataques de texto o fuga de datos en modelos de IA) y se corrigió qué cuentas internas de servicio deben tener permisos.
-- **Corrección en el registro de servicios:** Se aclaró que el registro manual de herramientas y agentes sí está permitido en regiones específicas, en multirregiones (`us` y `eu`) y a nivel `global`.
-- **Comandos oficiales:** Varios comandos de la herramienta `gcloud` pasaron de versiones preliminares (alpha/beta) a comandos estables estándar.
+En las últimas 4 actualizaciones se modificaron cuatro habilidades:
+* **Diagnóstico de BigQuery (`bigquery-troubleshooting`):** Se añadieron dos guías completas para investigar errores de permisos (`403 Acceso Denegado`, `401`, fallos de IAM, políticas de organización y llaves de cifrado).
+* **Observabilidad de BigQuery (`bigquery-observability`):** Se cambiaron las consultas SQL para usar parámetros seguros (`@param`) en lugar de insertar texto directamente, protegiendo contra inyecciones de código o fallos en terminales de comandos.
+* **Seguridad y confirmación de acciones (`google-cloud-networking-observability` y `cloud-network-insights`):** Se añadió una regla estricta que exige que el agente pida confirmación humana explícita antes de borrar, crear o modificar cualquier recurso en la nube o ejecutar comandos con costo.
+* **Manejo seguro de secretos y herramientas:** Se corrigieron instrucciones de instalación con herramientas de infraestructura (como Helm o Terraform), evitando que se expongan contraseñas o tokens en el historial de la terminal, y se agregaron límites de cobro (`--maximum_bytes_billed`) para evitar gastos imprevistos al consultar registros grandes en BigQuery.
 
 ## Cosas útiles
-- **Ejemplos de comandos para DNS y CDN:** Comandos listos para copiar con `gcloud`, `curl` y `openssl` para comprobar certificados web, verificar registros de DNS y medir tiempos de respuesta.
-- **Plantillas YAML de seguridad:** Archivos de configuración para Model Armor que muestran cómo definir filtros contra inyecciones de instrucciones maliciosas (*jailbreaks*) y bloqueo de datos sensibles.
-*(Nota: El repositorio no regala modelos, créditos ni APIs gratuitas).*
+* **Plantillas de consultas SQL para BigQuery:** El código dentro de las carpetas de BigQuery muestra cómo consultar tablas internas (`INFORMATION_SCHEMA`) para auditar consumo y tiempos de respuesta de forma segura.
+* **Guías de diagnóstico paso a paso:** Procedimientos detallados para entender por qué falla un permiso en Google Cloud (errores tipo 403) o por qué una red bloquea tráfico.
+* *Nota sobre gratuidad:* No incluye modelos de IA para descargar ni APIs gratuitas nuevas; son instrucciones de texto para asistentes de programación.
 
 ## Avisos
-- **Costos y requisitos:** Todo el material depende de servicios empresariales de Google Cloud Platform (GCP). Requiere tener cuenta con facturación activa; no son servicios de uso libre.
-- **Licencia:** Apache-2.0 (código abierto permisivo).
-- **Límites y riesgos:**
-  - Cambiar configuraciones de red (VPC, DNS, cortafuegos) sin entenderlas puede desconectar aplicaciones completas.
-  - El sistema de revisión de seguridad tiene límites estrictos (por ejemplo, desconexiones si una respuesta tarda más de 60 segundos).
-  - La disponibilidad de modelos concretos (como las referencias a `gemini-3.8-flash`) está restringida a ciertas regiones del centro de datos.
+* **Costos:** Los servicios que analizan estas guías (BigQuery, máquinas virtuales, balanceadores de carga, pruebas de conectividad de red) pertenecen a Google Cloud y pueden generar cobros en su cuenta si se superan los niveles gratuitos.
+* **Requisitos:** Requiere tener instalada la consola de Google Cloud (`gcloud`), la herramienta de BigQuery (`bq`) y permisos administrativos o de visualización en un proyecto de Google Cloud.
+* **Riesgos operativos:** La modificación de reglas de cortafuegos (firewall), tablas o permisos puede interrumpir servicios en producción si se aplica sin precaución.
 
 ## ¿Sirve para sus proyectos?
-No. Está diseñado para infraestructura empresarial compleja dentro de Google Cloud (con redes virtuales privadas, cuentas de servicio corporativas y pasarelas de pago). Si tu enfoque son proyectos personales con modelos propios, herramientas gratuitas y automatizaciones ligeras, este repositorio no te ofrece recursos gratuitos ni conectores sencillos que puedas aprovechar directamente.
+**No.** 
+Estas guías están orientadas específicamente a la gestión y soporte de infraestructura empresarial dentro de Google Cloud (grandes almacenes de datos BigQuery y redes corporativas complejas). No aportan herramientas, conectores ni modelos para proyectos personales con IA gratuita, ni son necesarias para el desarrollo general de aplicaciones web o automatizaciones estándar, salvo que (suposición sin confirmar) su aplicación web utilice específicamente BigQuery o redes de Google Cloud como infraestructura de fondo.

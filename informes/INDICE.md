@@ -5,6 +5,7 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 
 ## Utilidad alta
 
+- [NVIDIA/SkillSpector](2026-12-14/NVIDIA_SkillSpector.md) (2026-12-14) — SkillSpector es un escáner de seguridad de NVIDIA para habilidades de agentes de IA que busca riesgos antes de instalarlos.
 - [google/zx](2026-12-12/google_zx.md) (2026-12-12) — Herramienta para escribir scripts y automatizaciones en JavaScript o TypeScript ejecutando comandos de terminal de forma fácil y segura.
 - [google/adk-python](2026-12-12/google_adk-python.md) (2026-12-12) — El kit de herramientas de Python para agentes de IA de Google recibió muchas correcciones y nuevas funciones, como autenticación por token y reintentos de flujos.
 - [google/fonts](2026-12-12/google_fonts.md) (2026-12-12) — Google Fonts agregó dos nuevas familias de fuentes gratuitas (Metropolitan Line y Sistype) y actualizó etiquetas de muchas tipografías, incluido soporte para escritura sinhala.
@@ -138,6 +139,13 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 - [google/or-tools](2026-12-14/google_or-tools.md) (2026-12-14) — Actualización interna de OR-Tools que reestructura la compilación en bibliotecas modulares y moderniza la lectura de archivos de datos.
 - [google/sentencepiece](2026-12-14/google_sentencepiece.md) (2026-12-14) — Herramienta de Google para dividir texto en fragmentos para inteligencia artificial que solo actualizó una dependencia interna de mantenimiento.
 - [google/skia](2026-12-14/google_skia.md) (2026-12-14) — Actualización de mantenimiento en las herramientas internas de pruebas y robots del proyecto Skia.
+- [google/styleguide](2026-12-14/google_styleguide.md) (2026-12-14) — Pequeño ajuste en las reglas de Google sobre cómo espaciar y dar formato a los comentarios de documentación (Javadoc) en código Java.
+- [google/skills](2026-12-14/google_skills.md) (2026-12-14) — Actualización de instrucciones y guías para agentes de IA que diagnostican redes y bases de datos BigQuery en Google Cloud, añadiendo medidas de seguridad y control de permisos.
+- [google-deepmind/mujoco](2026-12-14/google-deepmind_mujoco.md) (2026-12-14) — Actualización del simulador físico MuJoCo que elimina una función experimental de contacto elástico y añade soporte para compilarlo sin conexión a internet.
+- [NVIDIA/Megatron-LM](2026-12-14/NVIDIA_Megatron-LM.md) (2026-12-14) — NVIDIA añadió configuraciones para preentrenar el modelo masivo Beam usando clústeres de 64 y 128 tarjetas gráficas de gama alta, además de ajustes internos en sus pruebas.
+- [NVIDIA/TensorRT-LLM](2026-12-14/NVIDIA_TensorRT-LLM.md) (2026-12-14) — El repositorio NVIDIA/TensorRT-LLM lanzó la versión 1.4.0rc8 con correcciones, mejoras de rendimiento para GPUs NVIDIA y soporte para más modelos de lenguaje grande.
+- [google/or-tools](2026-12-14/google_or-tools.md) (2026-12-14) — Actualización interna de OR-Tools con nuevo algoritmo de suma precisa, mejoras de velocidad en Python, soporte para leer archivos CPLEX y limpieza de funciones antiguas.
+- [google/sentencepiece](2026-12-14/google_sentencepiece.md) (2026-12-14) — Actualización técnica del motor ligero en C++ que mejora la velocidad de división de texto, añade el algoritmo experimental MaxMatch y corrige la compilación con FlatBuffers.
 - [google/guava](2026-12-13/google_guava.md) (2026-12-13) — Actualización interna en la biblioteca Guava para Java que optimiza cómo se recorren elementos y sus cantidades en varias colecciones.
 - [google/flatbuffers](2026-12-13/google_flatbuffers.md) (2026-12-13) — Biblioteca de serialización de datos de alto rendimiento cuyos cambios recientes solo incluyen mantenimiento de documentación, pruebas automáticas y formularios de GitHub.
 - [google/adk-python](2026-12-13/google_adk-python.md) (2026-12-13) — Correcciones internas en la librería de agentes de Google para acelerar la creación de nodos y mejorar el filtrado de herramientas en conexiones con Apigee.
@@ -289,6 +297,8 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 
 ## Utilidad sin dato
 
+- [google/adk-python](2026-12-14/google_adk-python.md) (2026-12-14) — ver informe
+- [NVIDIA/auto-ontology](2026-12-14/NVIDIA_auto-ontology.md) (2026-12-14) — ver informe
 - [NVIDIA/Megatron-LM](2026-12-13/NVIDIA_Megatron-LM.md) (2026-12-13) — ver informe
 - [NVIDIA/TensorRT-LLM](2026-12-13/NVIDIA_TensorRT-LLM.md) (2026-12-13) — ver informe
 - [google/go-github](2026-12-13/google_go-github.md) (2026-12-13) — ver informe

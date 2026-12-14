@@ -1,28 +1,29 @@
 # google-deepmind/mujoco
 
-_Se revisaron los cambios: 2 commits, 5 archivos._
+_Se revisaron los cambios: 4 commits, 72 archivos._
 
-EN UNA LÍNEA: Corrección de un fallo de memoria entre varios hilos y mejoras de velocidad en cálculos matemáticos internos del simulador de física MuJoCo.
+EN UNA LÍNEA: Actualización del simulador físico MuJoCo que elimina una función experimental de contacto elástico y añade soporte para compilarlo sin conexión a internet.
 
 UTILIDAD: Baja
 
 ## Qué es
-MuJoCo es un simulador de física para robótica y simulación de movimiento (desarrollado por Google DeepMind), escrito en lenguaje C y enfocado en calcular contactos y dinámicas complejas.
+MuJoCo es un motor de simulación física avanzado desarrollado por Google DeepMind. Se utiliza principalmente en investigación de robótica, biomecánica y entrenamiento de inteligencia artificial mediante aprendizaje por refuerzo.
 
 ## Qué cambió
-* **Optimización de cálculos matemáticos:** Se reorganizaron los bucles del solucionador de físicas (`engine_solver.c`) separándolos en funciones pequeñas para que el compilador de código pueda procesar varias operaciones a la vez (vectorización).
-* **Corrección en lectura de memoria:** Se arregló la función `mj_stackBytesAvailable` para evitar fallos si varios hilos de ejecución leen la memoria al mismo tiempo (condición de carrera), y se evitó que el cálculo de memoria libre devuelva un número erróneo si se agota el espacio.
-* **Soporte entre plataformas:** Se añadieron instrucciones seguras para leer datos de memoria atómica en Windows y Linux/macOS.
-* **Pruebas:** Se incluyó una nueva prueba automática para verificar que la memoria no falle bajo uso concurrente.
+* **Eliminación de función:** Se quitó por completo la opción experimental de contacto pasivo para cuerpos deformables (`<contact passive="true"/>` y variables asociadas en C, Python, Unity y WebAssembly). A partir de ahora se deben usar los contactos estándar del simulador o el sistema IPC.
+* **Compilación sin internet:** Se añadió un script en Python (`cmake/populate_dep_cache.py`) y documentación para descargar todas las dependencias previamente y poder compilar el proyecto en computadoras sin acceso a la red.
+* **Archivos para desarrolladores:** Los paquetes descargables para Linux y Windows ahora incluyen metadatos para CMake y `pkg-config`, facilitando su uso en otros programas en C o C++.
+* **Actualización interna:** Se actualizaron los entornos de pruebas automatizadas a Ubuntu 26.04 y el compilador Clang 20.
 
 ## Cosas útiles
-* No incluye modelos de inteligencia artificial listos para descargar ni conectores de API.
-* Código en C/C++ reutilizable: el archivo `engine_crossplatform.h` contiene ejemplos de cómo hacer lecturas de memoria atómicas compatibles tanto para Windows (MSVC) como para Linux/Mac (GCC/Clang).
+* **Script de descarga (`cmake/populate_dep_cache.py`):** Código en Python útil si necesitas un ejemplo de cómo descargar y guardar dependencias de proyectos CMake de forma automatizada para trabajar sin conexión.
+* **Archivos de configuración:** Facilidad para enlazar MuJoCo mediante CMake (`find_package(mujoco)`) en proyectos de C++.
+*(Nota: No contiene modelos de lenguaje, APIs web ni funciones directas para IA generativa).*
 
 ## Avisos
-* **Requisitos:** Requiere saber programar en C o C++ y tener un compilador adecuado si se trabaja desde el código fuente.
-* **Licencia y Costos:** Es de código abierto y gratuito (*sin confirmar en el texto*: habitualmente bajo licencia Apache 2.0).
-* **Riesgos:** Ninguno grave; los cambios son internos para hacer el motor más rápido y estable.
+* **Incompatibilidad (Breaking change):** Si tienes modelos antiguos que usen la etiqueta `passive="true"` en mallas deformables (`<flex>` o `<flexcomp>`), dejarán de funcionar y deberás actualizar el archivo XML.
+* **Requisitos:** Para realizar compilaciones sin internet, aún se requiere tener instalado el programa `git` en el sistema para aplicar parches de código.
+* **Licencia y costo:** Es código abierto bajo la licencia Apache 2.0 (gratuito).
 
 ## ¿Sirve para sus proyectos?
-No. MuJoCo sirve específicamente para simular físicas en robótica o investigación de control de movimiento. No tiene relación con conectores a APIs de IA gratuitas, modelos de lenguaje, creación de páginas/apps web ni automatizaciones generales.
+**No.** MuJoCo está diseñado para simular físicas complejas de robots o articulaciones biomecánicas. No es una herramienta necesaria ni aplicable para crear aplicaciones web, automatizaciones habituales ni conectores con APIs de inteligencia artificial (salvo que en el futuro decidas crear entornos de simulación física para entrenar robots virtuales, suposición sin confirmar).
