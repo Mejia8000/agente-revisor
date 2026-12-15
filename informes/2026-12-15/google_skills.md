@@ -1,31 +1,41 @@
 # google/skills
 
-_Se revisaron los cambios: 13 commits, 73 archivos._
+_Se revisaron los cambios: 3 commits, 13 archivos._
 
-EN UNA LÍNEA: Actualización del catálogo de habilidades de Google Cloud que añade herramientas para búsqueda semántica en BigQuery, solución de problemas en grupos de Compute Engine y remediación de políticas.
+EN UNA LÍNEA: Google agregó nuevas habilidades para sus productos, como detectar anomalías en métricas de monitoreo y crear redes neuronales de grafos, además de mejoras para la API de Google Ads.
 
-UTILIDAD: Baja
+UTILIDAD: media
 
 ## Qué es
-Es el repositorio oficial de habilidades (guías estructuradas, instrucciones en Markdown, esquemas y scripts en Python) diseñado para que asistentes de inteligencia artificial (agentes de código) interactúen con la consola, las APIs y los servicios de Google Cloud Platform (GCP).
+- Es un repositorio público de Google llamado `google/skills` con 26,109 estrellas.
+- Contiene "skills": guías y scripts que ayudan a asistentes de IA a hacer tareas con productos de Google.
+- Las skills cubren Google Cloud, Google Ads, dispositivos y plataformas.
 
 ## Qué cambió
-En los últimos 13 cambios se añadieron y actualizaron varias habilidades:
-* **Nueva habilidad `bigquery-search`**: Instrucciones para crear índices de IA (`CREATE AI INDEX`) y hacer búsquedas semánticas directas sobre columnas de texto usando la función `AI.SEARCH` en BigQuery.
-* **Nueva habilidad `compute-mig-healthcheck-troubleshooting`**: Diagnóstico de fallos en chequeos de salud y ciclos repetitivos de recreación de máquinas virtuales en grupos de instancias administradas (MIG) de Compute Engine.
-* **Nueva habilidad `assuredworkloads-violation-remediation`**: Herramientas y flujos de trabajo paso a paso para diagnosticar, mitigar y verificar violaciones de cumplimiento y políticas de organización en Google Cloud.
-* **Actualizaciones de validadores de OpenAPI / API Gateway**: Se unificaron y mejoraron los scripts en Python (`validate_apigw_openapi.py`) para validar esquemas OpenAPI 2.0 y 3.x antes de desplegarlos en API Gateway.
-* **Mantenimiento y correcciones**: Se acortaron guías de esquemas para Spanner Graph, se actualizaron consultas de métricas en GKE (migrando de MQL a PromQL) y se corrigieron enlaces a la documentación oficial.
+Hechos del material:
+1. Nueva skill `graph-flow-gnn`: entrena Redes Neuronales de Grafos (GNN) con la librería de código abierto Graph Flow (`dgf`). Soporta predicción de nodos y enlaces, importa grafos de BigQuery y Spanner, limpia esquemas, maneja grafos temporales y analiza modelos.
+2. Nuevas opciones en skills de Google Ads (`google-ads-api-quickstart` y `google-ads-api-mcp-setup`): se puede conectar a un servidor MCP de "Developer Knowledge" para buscar documentación oficial de la API de Google Ads.
+3. Nueva skill `cloud-monitoring-metric-anomaly`: detecta picos, caídas y cambios en métricas de series de tiempo de Cloud Monitoring o de un archivo, usando el modelo TimesFM 2.5.
 
 ## Cosas útiles
-* **Scripts de validación de OpenAPI** (`validate_apigw_openapi.py`): Código en Python puro (requiere `PyYAML`) que se puede extraer para validar especificaciones OpenAPI locales sin necesidad de conectarse a Google Cloud.
-* **Ejemplos de sintaxis SQL para BigQuery**: Plantillas de consultas SQL para buscar por significado con `AI.SEARCH` sin tener que calcular ni guardar vectores manualmente.
+- Modelo TimesFM 2.5 (público, licencia Apache-2.0 según el código) para pronóstico de series de tiempo.
+- Scripts de Python reutilizables: `detect_anomalies.py` y `convert_time_series.py`.
+- Librería `dgf` (Graph Flow) de código abierto para crear GNNs con JAX/Flax.
+- Ejemplo de código completo en Python (`script_template.md`) para entrenar un modelo desde archivos CSV.
+- Servidor MCP de Developer Knowledge para consultar documentación oficial de Google Ads API.
+- Conexión a Cloud Monitoring mediante su servidor MCP o su API REST.
 
 ## Avisos
-* **Costes**: La mayoría de estas habilidades asumen cuentas de Google Cloud con facturación activa. Usar BigQuery, Compute Engine, API Gateway o Spanner puede generar cobros si se exceden los límites gratuitos.
-* **Requisitos**: Se depende fuertemente de la herramienta de línea de comandos `gcloud`, permisos IAM específicos y Python 3.10 o superior para ejecutar los scripts auxiliares.
-* **Límites de BigQuery Search**: Los índices de IA aplican únicamente a tablas estándar con hasta 1.000.000 de filas en proyectos bajo demanda (o hasta 100.000.000 si se cuenta con reservas de computación de fondo).
+- Requisitos: muchas skills necesitan un proyecto de Google Cloud con facturación activa, APIs habilitadas y roles de IAM (por ejemplo, Monitoring Viewer o Admin).
+- `dgf` requiere Python 3.11 o superior. Para GPU se necesita instalar JAX con CUDA por separado.
+- El detector de anomalías descarga el modelo TimesFM desde Hugging Face la primera vez que se usa.
+- Algunos comandos (`gcloud`, REST, MCP) deben llevar una etiqueta de atribución que identifica la skill; no se debe poner esa etiqueta en código que se le entregue al usuario.
+- No instalar paquetes ni `gcloud` sin la aprobación explícita del usuario.
+- Límites del modelo de anomalías: pronostica máximo 1,024 puntos; se recomienda investigar como máximo 700 puntos; se necesitan al menos 33 puntos válidos; el historial se limita a 336 horas por defecto.
+- Costos: leer grafos de BigQuery o Spanner genera cargos en Google Cloud; el material no indica precios exactos.
+- Licencia: TimesFM 2.5 es Apache-2.0 (según el código); `dgf` se describe como de código abierto.
 
 ## ¿Sirve para sus proyectos?
-**No.** 
-El repositorio está orientado exclusivamente a la gestión, despliegue y solución de problemas dentro de la infraestructura empresarial de Google Cloud (GCP). Para proyectos personales con IA gratis, modelos locales o propios, y aplicaciones web estándar, el contenido de estas habilidades resulta innecesariamente complejo y ajeno a ese flujo de trabajo.
+No. Hecho: las skills de Cloud Monitoring y BigQuery/Spanner requieren un proyecto de Google Cloud con facturación activa. Hecho: la skill de Google Ads requiere acceso a la API de Google Ads. Suposición sin confirmar: que no existan opciones gratuitas dentro de Google Cloud para estos usos. Solo `dgf` se puede instalar localmente sin Google Cloud (hecho), pero es una librería avanzada de machine learning, no un conector listo para apps web.
+
+_(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_

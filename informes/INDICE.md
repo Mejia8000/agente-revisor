@@ -6,6 +6,9 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 ## Utilidad alta
 
 - [google/adk-python](2026-12-15/google_adk-python.md) (2026-12-15) — google/adk-python es una herramienta de código abierto en Python para crear, evaluar y desplegar agentes de IA con control y flexibilidad.
+- [google/magika](2026-12-15/google_magika.md) (2026-12-15) — Magika es una herramienta de Google que identifica qué tipo de archivo es (imagen, audio, documento, etc.) mirando su contenido y usando inteligencia artificial.
+- [google-gemini/cookbook](2026-12-15/google-gemini_cookbook.md) (2026-12-15) — Este repositorio ofrece ejemplos y guías para usar la API de Gemini de Google.
+- [NVIDIA/TensorRT-LLM](2026-12-15/NVIDIA_TensorRT-LLM.md) (2026-12-15) — TensorRT-LLM es una herramienta de NVIDIA para ejecutar modelos de lenguaje grandes rápido en GPUs NVIDIA.
 - [NVIDIA/SkillSpector](2026-12-14/NVIDIA_SkillSpector.md) (2026-12-14) — SkillSpector es un escáner de seguridad de NVIDIA para habilidades de agentes de IA que busca riesgos antes de instalarlos.
 - [google/zx](2026-12-12/google_zx.md) (2026-12-12) — Herramienta para escribir scripts y automatizaciones en JavaScript o TypeScript ejecutando comandos de terminal de forma fácil y segura.
 - [google/adk-python](2026-12-12/google_adk-python.md) (2026-12-12) — El kit de herramientas de Python para agentes de IA de Google recibió muchas correcciones y nuevas funciones, como autenticación por token y reintentos de flujos.
@@ -32,6 +35,12 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 - [google/fonts](2026-12-15/google_fonts.md) (2026-12-15) — El repositorio de Google Fonts solo corrigió un error de ortografía en dos archivos de información de las fuentes Cascadia Code y Cascadia Mono.
 - [NVIDIA/auto-ontology](2026-12-15/NVIDIA_auto-ontology.md) (2026-12-15) — NVIDIA ajustó Auto Ontology para que sus paneles web y de base de datos sean privados por defecto en Kubernetes, con opción de abrirlos manualmente.
 - [google-deepmind/mujoco](2026-12-15/google-deepmind_mujoco.md) (2026-12-15) — MuJoCo 4.2.0 es una actualización del simulador de física de Google DeepMind que añade fricción de capstan a tendones y mejora el rendimiento de cuerpos deformables.
+- [NVIDIA/SkillSpector](2026-12-15/NVIDIA_SkillSpector.md) (2026-12-15) — SkillSpector es un escáner de seguridad de NVIDIA que revisa habilidades de agentes de IA antes de instalarlas para buscar programas maliciosos, robo de datos y otros riesgos.
+- [google/skills](2026-12-15/google_skills.md) (2026-12-15) — Google agregó nuevas habilidades para sus productos, como detectar anomalías en métricas de monitoreo y crear redes neuronales de grafos, además de mejoras para la API de Google Ads.
+- [google/gson](2026-12-15/google_gson.md) (2026-12-15) — Google Gson es una librería de Java que convierte objetos Java a texto JSON y viceversa, y su cambio más reciente solo actualizó una herramienta de construcción.
+- [google-deepmind/mujoco](2026-12-15/google-deepmind_mujoco.md) (2026-12-15) — El simulador de física MuJoCo recibió correcciones de colisiones, actualizaciones de dependencias y mejoras para funcionar en Python y en la web.
+- [google/libphonenumber](2026-12-15/google_libphonenumber.md) (2026-12-15) — Google actualizó su librería para leer, escribir y validar números de teléfono de muchos países en Java, C++ y JavaScript.
+- [google/ax](2026-12-15/google_ax.md) (2026-12-15) — Google cambió su runtime de agentes AX para esperar a que cada tarea termine antes de responder y para iniciar la base de datos antes de arrancar el sistema.
 - [google/osv-scanner](2026-12-14/google_osv-scanner.md) (2026-12-14) — Escáner de seguridad que detecta paquetes vulnerables en tu código y que se actualizó con nuevas versiones de librerías internas.
 - [google/osv-scanner](2026-12-13/google_osv-scanner.md) (2026-12-13) — Escáner de seguridad para dependencias que mejora el recorte de texto en pantalla, endurece la validación de licencias y actualiza librerías internas por seguridad.
 - [google-gemini/gemini-cli](2026-12-13/google-gemini_gemini-cli.md) (2026-12-13) — Corrección en el análisis de comandos Bash para evitar que órdenes ocultas o maliciosas se salten las políticas de seguridad.
@@ -126,6 +135,11 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 - [google/skills](2026-12-15/google_skills.md) (2026-12-15) — Actualización del catálogo de habilidades de Google Cloud que añade herramientas para búsqueda semántica en BigQuery, solución de problemas en grupos de Compute Engine y remediación de políticas.
 - [google/filament](2026-12-15/google_filament.md) (2026-12-15) — Filament es un motor de renderizado 3D en tiempo real de Google que ahora usa solo el modo multiview para estéreo y corrige errores en Vulkan y Android.
 - [google/cadvisor](2026-12-15/google_cadvisor.md) (2026-12-15) — Herramienta de Google para medir el consumo de recursos de contenedores, que ahora corrige un fallo cuando un contenedor se borra muy rápido.
+- [google/elephant-goldfish-model](2026-12-15/google_elephant-goldfish-model.md) (2026-12-15) — El repositorio google/elephant-goldfish-model agregó una herramienta para evaluar agentes de IA en Google Cloud y mejoró el aislamiento de revisión en Windsurf.
+- [NVIDIA/NemoClaw](2026-12-15/NVIDIA_NemoClaw.md) (2026-12-15) — NVIDIA actualizó NemoClaw, su herramienta para ejecutar agentes de IA como Hermes y OpenClaw de forma más segura en OpenShell, con soporte para búsqueda web en OpenClaw y mejoras en compilación y pruebas.
+- [google/adk-python](2026-12-15/google_adk-python.md) (2026-12-15) — Se actualizó el cliente de red del agente remoto para que no guarde cookies ni comparta sesiones entre llamadas.
+- [NVIDIA/auto-ontology](2026-12-15/NVIDIA_auto-ontology.md) (2026-12-15) — Marco de trabajo en Python y Next.js para crear capas semánticas de datos para agentes de IA, que ahora optimiza la carga vectorial con PostgreSQL y añade filtros avanzados y etiquetas a esquemas.
+- [NVIDIA/Megatron-LM](2026-12-15/NVIDIA_Megatron-LM.md) (2026-12-15) — Actualización de Megatron-LM enfocada en optimizaciones de memoria en inferencia y mejoras para entrenamiento a gran escala en múltiples tarjetas gráficas.
 - [google/skills](2026-12-14/google_skills.md) (2026-12-14) — Instrucciones técnicas para asistentes de IA sobre diagnóstico de redes en Google Cloud y seguridad empresarial para agentes de software.
 - [NVIDIA/auto-ontology](2026-12-14/NVIDIA_auto-ontology.md) (2026-12-14) — Actualización visual y de diseño en la interfaz web de Auto Ontology con nuevos iconos, estilos estandarizados y soporte para filtrar etiquetas en el explorador de datos.
 - [google-deepmind/mujoco](2026-12-14/google-deepmind_mujoco.md) (2026-12-14) — Corrección de un fallo de memoria entre varios hilos y mejoras de velocidad en cálculos matemáticos internos del simulador de física MuJoCo.

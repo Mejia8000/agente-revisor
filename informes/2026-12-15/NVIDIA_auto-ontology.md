@@ -1,50 +1,35 @@
 # NVIDIA/auto-ontology
 
-_Se revisaron los cambios: 2 commits, 5 archivos._
+_Se revisaron los cambios: 129 commits, 161 archivos._
 
-EN UNA LÍNEA: NVIDIA ajustó Auto Ontology para que sus paneles web y de base de datos sean privados por defecto en Kubernetes, con opción de abrirlos manualmente.
+EN UNA LÍNEA: Marco de trabajo en Python y Next.js para crear capas semánticas de datos para agentes de IA, que ahora optimiza la carga vectorial con PostgreSQL y añade filtros avanzados y etiquetas a esquemas.
 
-UTILIDAD: media
+UTILIDAD: Baja
 
 ## Qué es
-Hechos:
-- Auto Ontology es un framework de Python creado por NVIDIA.
-- Sirve para crear capas de razonamiento semántico basadas en grafos sobre datos.
-- Ayuda a generar consultas de forma determinista, recuperar mejor contexto y hacer más explicable la IA en flujos de trabajo con modelos de lenguaje y agentes.
-- El repositorio tiene más de 20 mil estrellas.
-
-Suposiciones:
-- Ninguna confirmada en el material.
+Es un sistema desarrollado por NVIDIA que organiza los datos de bases de datos en un "grafo semántico" (una red de conceptos y relaciones). Su objetivo es que los modelos de lenguaje (LLM) y agentes de IA entiendan la estructura de los datos para generar consultas SQL correctas y explicables, sin inventar datos.
 
 ## Qué cambió
-Hechos:
-- El servicio del frontend y el de pgAdmin ahora son de tipo ClusterIP por defecto (antes eran NodePort).
-- ClusterIP significa que solo se puede acceder desde dentro del clúster; NodePort permite acceder desde fuera mediante un puerto del servidor.
-- Se puede volver a NodePort configurando `frontend.service.type=NodePort` y `pgadmin.service.type=NodePort`.
-- El puerto NodePort por defecto del frontend es 30000 y el de pgAdmin es 30050.
-- Se actualizaron los archivos de instalación Helm y la guía de despliegue para explicar cómo acceder con `kubectl port-forward` o con NodePort.
-- En `values.yaml` los valores por defecto de `type` son `ClusterIP` tanto para frontend como para pgAdmin.
-
-Suposiciones:
-- El cambio busca mejorar la seguridad por defecto (sin confirmar).
+En esta actualización (129 cambios en el código):
+- **Etiquetas en esquemas:** Ahora se pueden asignar etiquetas a esquemas completos de bases de datos, no solo a tablas o columnas.
+- **Auditoría de análisis:** Se añadieron columnas automáticas para registrar la fecha de creación, modificación y el usuario responsable en análisis SQL y PQL.
+- **Búsqueda y filtros avanzados:** El buscador global ahora permite navegar únicamente mediante filtros (sin escribir texto) y filtrar por dueño, fecha de modificación, zona, tipo de datos, certificación y cantidad de consultas vinculadas.
+- **Inserción vectorial ultra rápida con `COPY`:** La base de datos vectorial (PostgreSQL con extensión `pgvector`) ahora usa el comando nativo `COPY` y tablas temporales para guardar y actualizar vectores en lote, evitando bloqueos y errores por caracteres nulos (`NUL`).
+- **Prevención de colisiones al guardar:** Se agregaron bloqueos de fila (`FOR UPDATE`) en la base de datos para evitar que dos usuarios modifiquen o borren el mismo análisis SQL al mismo tiempo.
+- **Correcciones en el catálogo:** Se descartan automáticamente muestras de datos binarias (como geometrías) que rompían la indexación de vectores.
+- **Mejoras visuales en la interfaz:** Nuevo resaltado de sintaxis SQL, vista de tarjetas en la sección de analítica, vista previa rápida y ajustes en el grafo de exploración.
 
 ## Cosas útiles
-- Comandos de instalación y acceso en `DEPLOYMENT.md`, como `kubectl port-forward svc/frontend 3000:3000`.
-- Plantillas de Helm que se pueden copiar y adaptar para servicios de frontend y pgAdmin (`frontend.yaml`, `pgadmin.yaml`, `values.yaml`).
-- Licencia Apache-2.0 (se indica en el encabezado de `NOTES.txt`).
+- **Ejemplo reutilizable de carga masiva en PostgreSQL (`PostgresVDB._upsert_copy`):** Código en Python (`auto_ontology/vdb/postgres.py`) que muestra cómo hacer inserciones y actualizaciones masivas (*upserts*) ultrarrápidas de vectores y metadatos usando `COPY` de `psycopg`.
+- **Componente de coloreado SQL (`HighlightedSql`):** Código en React/TypeScript (`frontend/common/HighlightedSql.tsx`) para resaltar sintaxis SQL en una aplicación web sin depender de librerías externas pesadas.
+- **Modelos o APIs gratis:** Este repositorio no regala modelos ni créditos de API; actúa como software que debes alojar tú mismo.
 
 ## Avisos
-Hechos:
-- Requiere Kubernetes y Helm para instalarlo según los archivos mostrados.
-- Con ClusterIP por defecto, la interfaz web no se expone directamente desde fuera del clúster; se necesita `kubectl port-forward` o un Ingress.
-- Si se actualiza desde una versión anterior que usaba NodePort, hay que configurar manualmente `NodePort` para mantener el acceso.
-- Licencia: Apache-2.0.
-
-Suposiciones:
-- Usar Kubernetes en la nube puede tener costos (sin confirmar).
-- El framework es gratuito para uso personal (sin confirmar).
+- **Requisitos de infraestructura:** Requiere una base de datos PostgreSQL con la extensión `pgvector` instalada, además de dependencias pesadas en Python (SQLAlchemy, LangChain) y Node.js/Next.js para la interfaz.
+- **Licencia:** Apache-2.0 (código abierto, permite uso comercial y modificaciones).
+- **Costos:** El software es gratuito, pero para generar los vectores semánticos y hacer consultas requiere conectarse a modelos de lenguaje o de incrustación (embeddings) que pueden implicar costos de API (como endpoints de NVIDIA o OpenAI).
+- **Complejidad:** No es una librería ligera para scripts simples; está pensada para entornos corporativos con catálogos de datos grandes.
 
 ## ¿Sirve para sus proyectos?
-No. Los cambios mostrados solo ajustan cómo se exponen las interfaces web en Kubernetes; no incluyen conectores a APIs ni modelos listos para usar. Además, requiere instalar y manejar Kubernetes y Helm, lo cual suele ser demasiado complejo para proyectos personales sencillos de IA gratis, apps web o automatizaciones.
-
-_(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_
+**No.** 
+Para proyectos personales, automatizaciones sencillas o aplicaciones web pequeñas con APIs gratuitas, esta herramienta es excesivamente compleja e introduce demasiada sobrecarga de infraestructura (PostgreSQL dedicado, pgvector, esquemas de migración con Alembic y frontend complejo). Solo tendría sentido si tu proyecto específico fuera construir un catálogo empresarial con ontologías de datos para que un agente de IA consulte bases de datos corporativas enormes.
