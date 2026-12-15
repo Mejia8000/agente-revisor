@@ -1,0 +1,14 @@
+- **baja** · [google-gemini/gemini-cli](google-gemini_gemini-cli.md) — Correcciones de seguridad en el filtro de comandos de terminal y mejoras de privacidad al exportar errores con agentes secundarios.
+- **baja** · [google/guava](google_guava.md) — Biblioteca central de herramientas para Java de Google que optimiza el consumo de memoria y la velocidad en listas y mapas inmutables.
+- **baja** · [google/styleguide](google_styleguide.md) — Actualización en la guía de C++ de Google que prohíbe usar ciertas funciones de rangos (`views`) y actualiza ejemplos de texto.
+- **sin dato** · [NVIDIA/SkillSpector](NVIDIA_SkillSpector.md) — ver informe
+- **media** · [google/elephant-goldfish-model](google_elephant-goldfish-model.md) — Google actualizó su plugin gratuito de código abierto para revisar software con agentes y agregó una forma propuesta de probar esos agentes en Google Cloud de forma privada.
+- **media** · [google/flatbuffers](google_flatbuffers.md) — FlatBuffers es una biblioteca gratuita de Google para guardar y enviar datos de forma eficiente en memoria, y esta revisión trae mejoras en su código, pruebas y procesos automáticos.
+- **baja** · [google/skills](google_skills.md) — Actualización del catálogo de habilidades de Google Cloud que añade herramientas para búsqueda semántica en BigQuery, solución de problemas en grupos de Compute Engine y remediación de políticas.
+- **media** · [NVIDIA/NemoClaw](NVIDIA_NemoClaw.md) — NVIDIA NemoClaw permite ejecutar agentes de IA como Hermes y OpenClaw dentro de NVIDIA OpenShell de forma más segura, y evita usar imágenes de contenedor vacías antes de pedir claves.
+- **alta** · [google/adk-python](google_adk-python.md) — google/adk-python es una herramienta de código abierto en Python para crear, evaluar y desplegar agentes de IA con control y flexibilidad.
+- **media** · [google/fonts](google_fonts.md) — El repositorio de Google Fonts solo corrigió un error de ortografía en dos archivos de información de las fuentes Cascadia Code y Cascadia Mono.
+- **baja** · [google/filament](google_filament.md) — Filament es un motor de renderizado 3D en tiempo real de Google que ahora usa solo el modo multiview para estéreo y corrige errores en Vulkan y Android.
+- **media** · [NVIDIA/auto-ontology](NVIDIA_auto-ontology.md) — NVIDIA ajustó Auto Ontology para que sus paneles web y de base de datos sean privados por defecto en Kubernetes, con opción de abrirlos manualmente.
+- **baja** · [google/cadvisor](google_cadvisor.md) — Herramienta de Google para medir el consumo de recursos de contenedores, que ahora corrige un fallo cuando un contenedor se borra muy rápido.
+- **media** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — MuJoCo 4.2.0 es una actualización del simulador de física de Google DeepMind que añade fricción de capstan a tendones y mejora el rendimiento de cuerpos deformables.
