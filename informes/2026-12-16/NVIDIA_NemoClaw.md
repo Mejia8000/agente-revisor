@@ -1,44 +1,33 @@
 # NVIDIA/NemoClaw
 
-_Se revisaron los cambios: 5 commits, 50 archivos._
+_Se revisaron los cambios: 2 commits, 34 archivos._
 
-EN UNA LÍNEA: NVIDIA agregó soporte para ejecutar agentes de IA en RTX Spark con WSL2, reutilizar cachés de inferencia entre pruebas y verificar la identidad de la GPU N1X en desarrollo.
-UTILIDAD: baja
+EN UNA LÍNEA: NemoClaw reemplaza el comando de compilación por una exportación a OpenTofu (HCL) con traspaso de estado y simplifica el inicio rápido con asistentes interactivos para agentes como Hermes.
+
+UTILIDAD: Baja
 
 ## Qué es
-Hecho: NemoClaw es un repositorio de NVIDIA. Según su descripción, permite ejecutar agentes como Hermes, LangChain Deep Agents y OpenClaw dentro de NVIDIA OpenShell con inferencia gestionada.
-Hecho: los archivos nuevos muestran la licencia Apache-2.0 en sus encabezados.
-Hecho: el material reporta 23 213 estrellas.
-Suposición: que el proyecto está listo para usar sin configuración adicional — sin confirmar.
+Es una herramienta de NVIDIA para ejecutar agentes de inteligencia artificial (como Hermes o OpenClaw) dentro de entornos aislados y seguros (contenedores o sandboxes llamados OpenShell), gestionando su infraestructura con motores como Docker y herramientas de despliegue como OpenTofu.
 
 ## Qué cambió
-Hecho: se agregó un archivo para definir el alcance de características nuevas (scope-feature).
-Hecho: se agregó soporte para el hardware "rtx-spark" (RTX Spark bajo WSL2) en los flujos de integración continua y en el código Rust.
-Hecho: se agregó código para guardar y reutilizar cachés del motor de inferencia (vLLM, kernels de FlashInfer y Triton, resultados de autotune) entre casos de prueba.
-Hecho: se agregó detección de la GPU N1X en desarrollo (nombre genérico, ID de PCI 10de:2e2a, compute capability 12.1) solo en hosts ARM64 con WSL2.
-Hecho: se modificó el cálculo de memoria para RTX Spark en WSL2, separando el carveout de GPU de la RAM de Windows/WSL.
-Hecho: se agregaron ejemplos de despliegue para Hermes y OpenClaw en RTX Spark con WSL2.
-Hecho: se actualizó la documentación de límites y se dejaron de citar issues cerrados.
-Suposición: que todos estos cambios están disponibles en una versión publicada — sin confirmar.
+* **Eliminación y unificación de comandos:** Se quitó el comando `nemoclaw compile`. Su función ahora se realiza con `nemoclaw export --format hcl`.
+* **Traspaso de infraestructura a OpenTofu:** Ahora puedes ejecutar `nemoclaw export --format hcl --output <carpeta>` sin especificar un archivo YAML; esto toma un despliegue que ya está funcionando, copia su archivo de estado (`terraform.tfstate`) y crea un proyecto OpenTofu independiente para gestionarlo sin la herramienta CLI de NemoClaw.
+* **Validaciones estrictas:** La exportación a HCL se rechaza si hay procesos de creación o destrucción pendientes, si el estado no coincide o si se intenta usar en clústeres gestionados de Kubernetes u OpenShift.
+* **Mejoras en la guía de inicio:** La guía inicial ahora permite desplegar tanto OpenClaw como Hermes usando el comando asistido `nemoclaw onboard`, evitando tener que descargar y modificar archivos de configuración YAML manualmente.
 
 ## Cosas útiles
-Hecho: ejemplo de YAML para Hermes en RTX Spark con WSL2 (hermes-windows-wsl2-rtx-spark.yaml).
-Hecho: ejemplo de YAML para OpenClaw en RTX Spark con WSL2 (openclaw-windows-wsl2-rtx-spark.yaml).
-Hecho: README del ejemplo con configuración de memoria y GPU.
-Hecho: código en Rust para manejar cachés de motor de inferencia (engine_cache.rs).
-Hecho: licencia Apache-2.0 en los archivos nuevos, que permite reutilización según lo que muestra el material.
-Suposición: que estos ejemplos se pueden copiar y usar en otros proyectos sin cambios — sin confirmar.
+* **Asistente `nemoclaw onboard`:** Una herramienta interactiva en terminal que hace preguntas paso a paso para generar la configuración del despliegue sin escribir código.
+* **Conexión a APIs compatibles con OpenAI:** Permite configurar endpoints propios o externos (locales o en la nube) usando la variable de entorno `COMPATIBLE_API_KEY`.
+* **Comandos de prueba documentados:** Ejemplos listos para terminal que envían una consulta de prueba al agente y extraen la respuesta limpia en formato JSON usando la herramienta `jq`.
 
 ## Avisos
-Hecho: el material menciona requisitos de hardware específicos, como RTX Spark, DGX Station o DGX Spark.
-Hecho: para RTX Spark se requiere host ARM64 con WSL2, una sola GPU observada, identidad de PCI 10de:2e2a y compute capability 12.1.
-Hecho: el material dice que el registro de proveedores (nvidia.github.io/nemoclaw) no está publicado y se instala desde un espejo de archivos del paquete.
-Hecho: el documento de límites del material indica que no hay política de soporte ni calificación empresarial, y que varios estados están "no verificados".
-Suposición: que no hay costos ocultos — sin confirmar (el material no habla de precios).
-Suposición: que los modelos mencionados son gratuitos — sin confirmar.
-Riesgo: requiere hardware NVIDIA específico y no se confirma que funcione en computadoras comunes sin GPU compatible.
+* **Cambio incompatible:** Los scripts o flujos que usaban `nemoclaw compile` fallarán; deben actualizarse a `nemoclaw export --format hcl`.
+* **Requisitos del sistema:** Requiere Linux o macOS (con procesador Apple Silicon), además de Docker en funcionamiento. En Windows es obligatorio usar WSL2 (Ubuntu), no funciona directamente en la consola de Windows.
+* **Requisitos de modelos:** El agente Hermes exige modelos que admitan una ventana de contexto de al menos 64.000 tokens.
+* **Telemetría:** La herramienta envía datos de uso a NVIDIA al terminar operaciones; se puede apagar definiendo la variable de entorno `NEMOCLAW_DISABLE_TELEMETRY=1`.
+* **Costos y consumo:** El uso de APIs externas (como NVIDIA Endpoints u OpenRouter) puede generar cobros según el proveedor que elijas.
+* **Licencia:** Apache-2.0.
 
 ## ¿Sirve para sus proyectos?
-No. Según lo que muestra el material, NemoClaw está enfocado en infraestructura de inferencia para agentes con hardware NVIDIA específico (RTX Spark, DGX, WSL2, ARM64). El material no menciona conectores a APIs gratuitos, modelos propios sin GPU NVIDIA, apps web ni automatizaciones generales. Tampoco confirma que sea gratuito para proyectos personales. Por lo tanto, no parece adecuado para los proyectos descritos.
-
-_(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_
+**No.** 
+Para proyectos personales con APIs gratuitas, consumo de modelos propios, aplicaciones web y automatizaciones habituales, NemoClaw añade demasiada complejidad técnica innecesaria. Es una plataforma orientada a la seguridad e infraestructura empresarial (orquestación mediante Docker/OpenTofu y aislamiento estricto de agentes en contenedores). Para conectar APIs y hacer scripts o automatizaciones estándar, es mucho más directo usar librerías ligeras en Python o Node.js sin montar esta capa de contenedores.

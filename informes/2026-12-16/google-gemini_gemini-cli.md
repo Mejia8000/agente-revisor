@@ -1,33 +1,29 @@
 # google-gemini/gemini-cli
 
-_Se revisaron los cambios: 3 commits, 12 archivos._
+_Se revisaron los cambios: 1 commits, 6 archivos._
 
-EN UNA LÍNEA: Agente de inteligencia artificial oficial de Google para interactuar con Gemini directamente desde la terminal del sistema.
+EN UNA LÍNEA: Se mejoró el sistema que recorta respuestas viejas de herramientas en el historial de chat para ahorrar memoria sin hacer cambios innecesarios.
 
-UTILIDAD: Media
+UTILIDAD: Baja
 
 ## Qué es
-Es una herramienta de línea de comandos (CLI) de código abierto que permite usar los modelos de Gemini en la terminal. Sirve para automatizar tareas, interactuar con el código de tus proyectos, ejecutar herramientas externas mediante protocolos abiertos (como MCP) y correr procesos dentro de entornos aislados (contenedores).
+`gemini-cli` es una herramienta de código abierto que permite interactuar con el modelo de inteligencia artificial Gemini directamente desde la pantalla de comandos (terminal).
 
 ## Qué cambió
-En las versiones recientes (v0.74.0 y vista previa v0.75.0):
-- **Búsqueda web controlada:** Se agregó un límite de tiempo a las búsquedas en la web y se cancelan los reintentos automáticos si el usuario aborta la operación.
-- **Mayor seguridad:** Se exige conexión segura (HTTPS) para el proveedor de credenciales de Google. Además, los archivos locales `.env` ya no pueden sobrescribir variables delicadas de red (como proxies o certificados TLS).
-- **Contenedor más seguro y limpio:** El entorno de pruebas en contenedor (sandbox) se actualizó a Node.js 22 y se eliminaron las herramientas globales `npm` y `npx` por defecto para reducir riesgos (se pueden activar si se necesitan).
-- **Mejoras en agentes y comandos:** Se corrigió el análisis de comandos para evitar riesgos de seguridad, se añadió soporte para archivos de definición de agentes enlazados (symlinks) y se mejoró el reporte de errores en flujos con múltiples agentes.
+En esta actualización se corrigió la forma en que el sistema limpia y recorta el historial de conversación:
+- **Evita repeticiones innecesarias:** Si una respuesta vieja de una herramienta (como la salida de un comando) ya fue recortada, el sistema ya no la vuelve a alterar ni agranda el texto por error.
+- **Límite mínimo de ahorro:** Ahora solo se reescribe el historial por falta de memoria si se pueden recuperar al menos 128 KB de espacio (`COLLAPSE_MIN_RECLAIMABLE_BYTES`), evitando procesamientos innecesarios para ganancias diminutas.
+- **Mejor conteo de datos:** Se calculan con mayor precisión los tamaños en bytes de respuestas que incluyen imágenes o datos binarios anidados.
 
 ## Cosas útiles
-- **Instalación directa:** Se puede instalar mediante Node.js con el comando `npm install -g @google/gemini-cli`.
-- **Paquetes modulares:** Incluye código reutilizable en TypeScript dentro de sus carpetas internas, como `@google/gemini-cli-sdk` y conectores al protocolo de contexto de modelos (MCP).
+- **Ejemplo de gestión de contexto:** El archivo `chatCompressionService.ts` muestra una lógica útil en TypeScript/Node.js para calcular el peso en bytes (`Buffer.byteLength`) y recortar textos largos de historial usando `Intl.Segmenter` (para no romper emojis ni caracteres especiales).
+- *Nota:* Este cambio no incluye nuevos modelos, APIs gratuitas ni herramientas externas listas para usar.
 
 ## Avisos
-- **Requisitos:** Necesita tener instalado Node.js versión 20.0.0 o superior.
-- **Licencia:** Apache-2.0 (código abierto, permite uso personal y comercial).
-- **Costos:** La herramienta y su código son gratis, pero el acceso a la inteligencia artificial depende de las claves y cuotas de la API de Google Gemini o Google Cloud Vertex AI (Google suele ofrecer un nivel gratuito para desarrolladores, pero esto depende de tu cuenta y región: *sin confirmar* según tus límites actuales).
-- **Límites:** Si utilizas el sandbox en contenedores y tus scripts requieren `npm` o `npx`, deberás habilitarlos explícitamente ya que ahora vienen desactivados de fábrica.
+- **Requisitos:** Requiere un entorno con Node.js y TypeScript si deseas estudiar o reutilizar su código fuente.
+- **Riesgos:** La compresión agresiva del historial borra salidas previas de herramientas; si tu aplicación depende de consultar datos antiguos de comandos, el modelo solo verá un mensaje avisando que el texto fue omitido.
+- **Costos y límites:** Es un proyecto de código abierto, pero usar Gemini puede requerir claves de API sujetas a cuotas de uso de Google (sin confirmar en este cambio específico).
 
 ## ¿Sirve para sus proyectos?
-**Sí.** 
-- **Para automatizaciones:** Sí, es ideal para ejecutar comandos, procesar código y crear flujos automáticos desde la consola usando IA.
-- **Para conectores a APIs:** Sí, ayuda a conectar flujos con la API de Gemini y el protocolo MCP.
-- **Para modelos propios o apps web:** No de forma directa; está pensado para usarse como herramienta de terminal y exclusivamente con los servicios de Google Gemini, por lo que no sirve para desplegar modelos propios locales ni funciona como servidor para una aplicación web.
+No.
+Por qué: Es una corrección interna para la gestión de memoria dentro de la herramienta de consola de Gemini. No agrega conectores nuevos, no ofrece modelos gratuitos para tus proyectos ni aporta funciones directas para tus aplicaciones web o automatizaciones, a menos que estés programando desde cero tu propio motor de chat y quieras copiar la forma en que recortan historiales largos.

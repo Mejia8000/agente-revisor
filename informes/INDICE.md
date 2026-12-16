@@ -34,6 +34,9 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 - [google/flatbuffers](2026-12-16/google_flatbuffers.md) (2026-12-16) — FlatBuffers es una librería de serialización eficiente en memoria que corrigió un error en C++ con vectores de uniones y cambió cómo publica sus paquetes de Python.
 - [google/skills](2026-12-16/google_skills.md) (2026-12-16) — El repositorio google/skills se actualizó con mejoras en plugins, habilidades de IA y guías de Google Cloud para desarrolladores.
 - [google-deepmind/mujoco](2026-12-16/google-deepmind_mujoco.md) (2026-12-16) — MuJoCo es un simulador de física de código abierto para cuerpos rígidos y objetos flexibles, y esta versión añade soporte para colisiones con geomas SDF estáticos, mejora el contacto entre cuerdas, telas y cuerpos blandos, y corrige errores en la herramienta sysid.
+- [google/or-tools](2026-12-16/google_or-tools.md) (2026-12-16) — Google actualizó OR-Tools con cambios en macOS, Java, enrutamiento, redondeo de punto flotante y el solucionador SAT.
+- [google/oss-fuzz](2026-12-16/google_oss-fuzz.md) (2026-12-16) — OSS-Fuzz es un sistema gratuito de Google que prueba automáticamente software de código abierto con fuzzing, y esta revisión cubre 24 cambios recientes en proyectos como c-ares, estoraged, gpowerd y otros.
+- [google/sentencepiece](2026-12-16/google_sentencepiece.md) (2026-12-16) — Herramienta de Google para dividir texto en partes para procesarlo con inteligencia artificial, que actualizó dependencias internas y un ejemplo en su documentación.
 - [google/elephant-goldfish-model](2026-12-15/google_elephant-goldfish-model.md) (2026-12-15) — Google actualizó su plugin gratuito de código abierto para revisar software con agentes y agregó una forma propuesta de probar esos agentes en Google Cloud de forma privada.
 - [google/flatbuffers](2026-12-15/google_flatbuffers.md) (2026-12-15) — FlatBuffers es una biblioteca gratuita de Google para guardar y enviar datos de forma eficiente en memoria, y esta revisión trae mejoras en su código, pruebas y procesos automáticos.
 - [NVIDIA/NemoClaw](2026-12-15/NVIDIA_NemoClaw.md) (2026-12-15) — NVIDIA NemoClaw permite ejecutar agentes de IA como Hermes y OpenClaw dentro de NVIDIA OpenShell de forma más segura, y evita usar imágenes de contenedor vacías antes de pedir claves.
@@ -126,6 +129,14 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 - [NVIDIA/NemoClaw](2026-12-16/NVIDIA_NemoClaw.md) (2026-12-16) — NVIDIA agregó soporte para ejecutar agentes de IA en RTX Spark con WSL2, reutilizar cachés de inferencia entre pruebas y verificar la identidad de la GPU N1X en desarrollo.
 - [google/filament](2026-12-16/google_filament.md) (2026-12-16) — Filament es un motor de gráficos 3D en tiempo real para varias plataformas, y ahora sus librerías para Android funcionan en más versiones de ese sistema.
 - [NVIDIA/Megatron-LM](2026-12-16/NVIDIA_Megatron-LM.md) (2026-12-16) — Megatron-LM es un framework de NVIDIA para entrenamiento distribuido de modelos de IA generativa con muchos cambios recientes en comunicación, exportación de modelos y kernels de GPU.
+- [google-gemini/gemini-cli](2026-12-16/google-gemini_gemini-cli.md) (2026-12-16) — Se mejoró el sistema que recorta respuestas viejas de herramientas en el historial de chat para ahorrar memoria sin hacer cambios innecesarios.
+- [google/skills](2026-12-16/google_skills.md) (2026-12-16) — Guías y reglas para que agentes de IA sepan operar y resolver problemas de infraestructura en Google Cloud Run y Kubernetes (GKE).
+- [NVIDIA/NemoClaw](2026-12-16/NVIDIA_NemoClaw.md) (2026-12-16) — NemoClaw reemplaza el comando de compilación por una exportación a OpenTofu (HCL) con traspaso de estado y simplifica el inicio rápido con asistentes interactivos para agentes como Hermes.
+- [NVIDIA/Megatron-LM](2026-12-16/NVIDIA_Megatron-LM.md) (2026-12-16) — Megatron-LM reorganiza sus recetas de modelos y añade operaciones aceleradas de bajo nivel para entrenar arquitecturas complejas en centros de datos.
+- [google/ax](2026-12-16/google_ax.md) (2026-12-16) — Actualización interna de la infraestructura base (Substrate) a la versión estable v1.1.0 con mejoras de seguridad para entornos aislados.
+- [NVIDIA/TensorRT-LLM](2026-12-16/NVIDIA_TensorRT-LLM.md) (2026-12-16) — El repositorio NVIDIA/TensorRT-LLM es una herramienta para optimizar la inferencia de modelos de lenguaje grandes en GPUs NVIDIA con API de Python y runtimes en C++.
+- [NVIDIA/TensorRT](2026-12-16/NVIDIA_TensorRT.md) (2026-12-16) — Se corrigió un error en Polygraphy (herramienta de TensorRT) para evitar que considere iguales dos resultados cuando a uno le faltan datos.
+- [NVIDIA/cosmos](2026-12-16/NVIDIA_cosmos.md) (2026-12-16) — El repositorio NVIDIA/cosmos agregó pruebas, scripts de configuración y un kit de herramientas para ejecutar modelos de IA física en robots y sistemas autónomos.
 - [google-gemini/gemini-cli](2026-12-15/google-gemini_gemini-cli.md) (2026-12-15) — Correcciones de seguridad en el filtro de comandos de terminal y mejoras de privacidad al exportar errores con agentes secundarios.
 - [google/guava](2026-12-15/google_guava.md) (2026-12-15) — Biblioteca central de herramientas para Java de Google que optimiza el consumo de memoria y la velocidad en listas y mapas inmutables.
 - [google/styleguide](2026-12-15/google_styleguide.md) (2026-12-15) — Actualización en la guía de C++ de Google que prohíbe usar ciertas funciones de rangos (`views`) y actualiza ejemplos de texto.
@@ -286,6 +297,7 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 
 ## Utilidad sin dato
 
+- [NVIDIA/auto-ontology](2026-12-16/NVIDIA_auto-ontology.md) (2026-12-16) — ver informe
 - [NVIDIA/SkillSpector](2026-12-15/NVIDIA_SkillSpector.md) (2026-12-15) — ver informe
 - [google/adk-python](2026-12-14/google_adk-python.md) (2026-12-14) — ver informe
 - [NVIDIA/auto-ontology](2026-12-14/NVIDIA_auto-ontology.md) (2026-12-14) — ver informe

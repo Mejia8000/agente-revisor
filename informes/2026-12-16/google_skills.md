@@ -1,56 +1,36 @@
 # google/skills
 
-_Se revisaron los cambios: 5 commits, 19 archivos._
+_Se revisaron los cambios: 3 commits, 9 archivos._
 
-EN UNA LÍNEA: El repositorio google/skills se actualizó con mejoras en plugins, habilidades de IA y guías de Google Cloud para desarrolladores.
+EN UNA LÍNEA: Guías y reglas para que agentes de IA sepan operar y resolver problemas de infraestructura en Google Cloud Run y Kubernetes (GKE).
 
-UTILIDAD: media
+UTILIDAD: Baja
 
 ## Qué es
-Hechos:
-- Es un repositorio público llamado google/skills con 26,136 estrellas.
-- Contiene habilidades y plugins para productos de Google, especialmente Google Cloud.
-- Incluye un servidor MCP (conector a APIs) en la dirección https://developerknowledge.googleapis.com/mcp.
-- Incluye guías de buenas prácticas y de toma de decisiones para servicios como BigQuery, Cloud Run, GKE, bases de datos, seguridad y almacenamiento.
-Suposiciones:
-- Que todo el contenido se puede usar sin pagar: sin confirmar.
+Es un repositorio oficial de Google con instrucciones detalladas («skills») pensadas para que asistentes o agentes de inteligencia artificial ejecuten comandos, desplieguen contenedores y solucionen fallos en la plataforma de Google Cloud (GCP) siguiendo las mejores prácticas del fabricante.
 
 ## Qué cambió
-Hechos:
-- Se arregló el archivo assets/logo.svg porque era muy pesado (~1,047 KiB), tenía imágenes embebidas y referencias no válidas, lo que causaba errores de validación en los plugins.
-- Se subió la versión del plugin google-cloud-developer de 1.1.22 a 1.1.23 en varios archivos de configuración.
-- Se actualizó la habilidad agent-platform-autorater-customization de la versión 1.0.2 a la 1.0.4.
-- Ahora el juez de evaluación usa por defecto la región us-central1 en lugar de global, a menos que el usuario pida otra cosa.
-- Se agregó la opción --allow_cross_region_model al script run_metrics.py; solo debe usarse si el usuario acepta que sus datos salgan de su región.
-- Se actualizó la habilidad google-cloud-recipe-foundation-builder de la versión 1.0.2 a la 1.0.3 con cambios en permisos de facturación y registros (logging).
-- Se actualizó la habilidad google-cloud-solution-architecture de la versión 1.0.9 a la 1.0.10.
-- Muchos enlaces de documentación cambiaron de terminación .md.txt a .md.
-Suposiciones:
-- Que los nuevos enlaces funcionan mejor que los anteriores: sin confirmar.
+- **Novedades en Cloud Run (`cloud-run-basics`):** 
+  - Se incorpora soporte para «instancias» individuales de Cloud Run (`gcloud beta run instances`), sumándose a los servicios, trabajos (*jobs*) y grupos de procesamiento (*worker pools*).
+  - Se aclara que el disco local de estas instancias es efímero (se borra al detener o reiniciar), por lo que se debe montar almacenamiento externo persistente (Cloud Storage o NFS).
+  - Se actualizan los ejemplos a la región `europe-west4`, indicando que regiones como `europe-west1`, `us-central1` o `us-east1` no tienen disponibles estas instancias (el texto menciona la fecha diciembre de 2026, posible errata del documento original *[sin confirmar]*).
+- **Diagnóstico de capacidad en Kubernetes (`gke-capacity-triage`):**
+  - Se añade un nuevo archivo (`change-proposal.md`) con revisiones previas obligatorias de cuota, memoria, CPU y red antes de sugerir cambios en clases de cómputo (*ComputeClass*).
+  - Se integran comprobaciones para reservas de capacidad, aceleradores TPU y búferes de capacidad (*capacity buffers*).
+  - Se refuerza la regla de no aplicar cambios destructivos automáticamente en los clústeres.
 
 ## Cosas útiles
-Hechos:
-- Código de ejemplo en Python (scripts/run_metrics.py) para ejecutar métricas de evaluación con archivos JSONL.
-- Fragmento de código para filtrar eventos de un sub-agente (función is_handoff, detección de transferencias y errores del sistema).
-- Comandos gcloud para asignar roles de IAM en una organización y en una cuenta de facturación (por ejemplo, roles/billing.admin, roles/billing.creator).
-- Comando gcloud logging sinks create con el parámetro --include-children.
-- Servidor MCP de Google Cloud Developer que requiere una API key (variable DEVELOPERKNOWLEDGE_API_KEY).
-- Lista de enlaces a guías de Google Cloud organizadas por tema.
-Suposiciones:
-- Que el código de Python se puede reutilizar en otros proyectos sin cambios grandes: sin confirmar.
-- Que el servidor MCP es gratuito: sin confirmar.
+- **Ejemplos de comandos reutilizables:** Incluye parámetros prácticos de consola (`gcloud`) para crear servidores en contenedores independientes y la sintaxis para vincular almacenamiento (`--add-volume` y `--add-volume-mount`) para no perder datos.
+- **Metodología de diagnóstico:** Pasos lógicos estructurados que puede usar para indicarle a un asistente de IA cómo depurar errores en servidores sin romper configuraciones existentes.
 
 ## Avisos
-Hechos:
-- El servidor MCP necesita una API key (DEVELOPERKNOWLEDGE_API_KEY).
-- Usar regiones distintas a us-central1 o activar --allow_cross_region_model puede enviar datos fuera de la región del usuario.
-- El material no muestra los precios ni si hay un nivel gratuito de los servicios de Google Cloud mencionados.
-- El material no muestra la licencia del repositorio.
-Suposiciones:
-- Que hay un plan gratuito suficiente para proyectos personales: sin confirmar.
-- Que la licencia permite usar el código en proyectos personales y apps web: sin confirmar.
+- **Costos asociados:** Aunque Cloud Run tiene una cuota básica mensual gratuita en GCP, el uso continuo de clústeres de Kubernetes (GKE), discos y ciertas instancias genera cargos directos en la tarjeta de crédito.
+- **Herramientas requeridas:** Necesita tener una cuenta activa en Google Cloud Platform, facturación habilitada y las herramientas de terminal `gcloud` y `kubectl` instaladas.
+- **Comandos en pruebas:** Las instancias de Cloud Run dependen de comandos en fase beta (`gcloud beta`), lo que significa que su comportamiento o sintaxis puede cambiar en el futuro.
+- **Idioma:** Todo el contenido del repositorio está escrito originalmente en inglés.
 
 ## ¿Sirve para sus proyectos?
-Sí. Sirve porque incluye ejemplos de código para conectores a APIs (servidor MCP de Google Cloud) y automatización (comandos gcloud), útiles para apps web y automatizaciones. Sin embargo, requiere una API key y depende de Google Cloud, que puede tener costos; no se confirma que todo sea gratis para proyectos personales.
-
-_(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_
+**No.**
+- **Por qué:** El repositorio no proporciona modelos de inteligencia artificial propios ni conectores o APIs gratuitas para integrar en sus proyectos. 
+- La mayor parte de los cambios se centran en la gestión de infraestructura compleja y empresarial (Kubernetes a gran escala, cuotas de cómputo y TPUs).
+- La única parte que podría tener algún contacto con sus proyectos es el despliegue de apps web o automatizaciones en contenedores mediante Cloud Run, pero se limita a ser una guía de comandos y no una plataforma lista para usar. Para proyectos personales con IA gratuita existen opciones mucho más directas y sin riesgo de costes de infraestructura.
