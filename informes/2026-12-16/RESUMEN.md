@@ -1,0 +1,12 @@
+- **media** · [google-gemini/gemini-cli](google-gemini_gemini-cli.md) — Agente de inteligencia artificial oficial de Google para interactuar con Gemini directamente desde la terminal del sistema.
+- **media** · [google/guava](google_guava.md) — Guava actualizó sus pruebas internas y reescribió partes de sus mapas y conjuntos ordenados para Java.
+- **baja** · [google/styleguide](google_styleguide.md) — Se corrigió un texto descriptivo en los comentarios de ejemplo de la guía de estilo para Objective-C.
+- **media** · [NVIDIA/SkillSpector](NVIDIA_SkillSpector.md) — Herramienta de seguridad de NVIDIA que analiza extensiones y herramientas para agentes de IA para detectar código dañino o robo de datos antes de instalarlas.
+- **media** · [google/flatbuffers](google_flatbuffers.md) — FlatBuffers es una librería de serialización eficiente en memoria que corrigió un error en C++ con vectores de uniones y cambió cómo publica sus paquetes de Python.
+- **media** · [google/skills](google_skills.md) — El repositorio google/skills se actualizó con mejoras en plugins, habilidades de IA y guías de Google Cloud para desarrolladores.
+- **baja** · [NVIDIA/NemoClaw](NVIDIA_NemoClaw.md) — NVIDIA agregó soporte para ejecutar agentes de IA en RTX Spark con WSL2, reutilizar cachés de inferencia entre pruebas y verificar la identidad de la GPU N1X en desarrollo.
+- **alta** · [google/adk-python](google_adk-python.md) — Google actualizó su kit gratuito de Python para crear agentes de inteligencia artificial, con mejoras en almacenamiento, autenticación y evaluación.
+- **baja** · [google/filament](google_filament.md) — Filament es un motor de gráficos 3D en tiempo real para varias plataformas, y ahora sus librerías para Android funcionan en más versiones de ese sistema.
+- **media** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — MuJoCo es un simulador de física de código abierto para cuerpos rígidos y objetos flexibles, y esta versión añade soporte para colisiones con geomas SDF estáticos, mejora el contacto entre cuerdas, telas y cuerpos blandos, y corrige errores en la herramienta sysid.
+- **baja** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — Megatron-LM es un framework de NVIDIA para entrenamiento distribuido de modelos de IA generativa con muchos cambios recientes en comunicación, exportación de modelos y kernels de GPU.
+- **alta** · [google-gemini/cookbook](google-gemini_cookbook.md) — Este repositorio de Google tiene ejemplos y guías para usar la API de Gemini, incluyendo modelos de música, imágenes y agentes.
