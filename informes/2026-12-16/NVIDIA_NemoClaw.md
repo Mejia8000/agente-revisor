@@ -1,33 +1,26 @@
 # NVIDIA/NemoClaw
 
-_Se revisaron los cambios: 2 commits, 34 archivos._
+_Se revisaron los cambios: 2 commits, 7 archivos._
 
-EN UNA LÍNEA: NemoClaw reemplaza el comando de compilación por una exportación a OpenTofu (HCL) con traspaso de estado y simplifica el inicio rápido con asistentes interactivos para agentes como Hermes.
+EN UNA LÍNEA: Se agregaron pruebas automatizadas y correcciones de documentación para ejecutar agentes de IA en equipos con chips ARM64 y tarjetas NVIDIA RTX bajo Windows/WSL2.
 
 UTILIDAD: Baja
 
 ## Qué es
-Es una herramienta de NVIDIA para ejecutar agentes de inteligencia artificial (como Hermes o OpenClaw) dentro de entornos aislados y seguros (contenedores o sandboxes llamados OpenShell), gestionando su infraestructura con motores como Docker y herramientas de despliegue como OpenTofu.
+NemoClaw es un sistema de NVIDIA diseñado para ejecutar agentes de inteligencia artificial (como Hermes u OpenClaw) dentro de entornos aislados y seguros, gestionando la ejecución de los modelos de IA.
 
 ## Qué cambió
-* **Eliminación y unificación de comandos:** Se quitó el comando `nemoclaw compile`. Su función ahora se realiza con `nemoclaw export --format hcl`.
-* **Traspaso de infraestructura a OpenTofu:** Ahora puedes ejecutar `nemoclaw export --format hcl --output <carpeta>` sin especificar un archivo YAML; esto toma un despliegue que ya está funcionando, copia su archivo de estado (`terraform.tfstate`) y crea un proyecto OpenTofu independiente para gestionarlo sin la herramienta CLI de NemoClaw.
-* **Validaciones estrictas:** La exportación a HCL se rechaza si hay procesos de creación o destrucción pendientes, si el estado no coincide o si se intenta usar en clústeres gestionados de Kubernetes u OpenShift.
-* **Mejoras en la guía de inicio:** La guía inicial ahora permite desplegar tanto OpenClaw como Hermes usando el comando asistido `nemoclaw onboard`, evitando tener que descargar y modificar archivos de configuración YAML manualmente.
+* **Pruebas automáticas en CI:** Se incluyó el entorno `rtx-spark` (máquinas con procesador ARM64 corriendo Windows con WSL2) en las pruebas automáticas que se ejecutan al enviar propuestas de código (Pull Requests). Antes, estas pruebas debían lanzarse de forma manual.
+* **Estado de compatibilidad:** Se actualizó la documentación indicando que los agentes OpenClaw y Hermes ya pasaron las pruebas de inferencia local y limpieza de recursos en hardware RTX. El agente "Deep Agents" todavía no está certificado para este hardware.
+* **Documentación técnica:** Se corrigieron notas sobre el funcionamiento de la memoria caché de los modelos, aclarando que la persistencia al reiniciar Windows o WSL2 aún no está validada.
 
 ## Cosas útiles
-* **Asistente `nemoclaw onboard`:** Una herramienta interactiva en terminal que hace preguntas paso a paso para generar la configuración del despliegue sin escribir código.
-* **Conexión a APIs compatibles con OpenAI:** Permite configurar endpoints propios o externos (locales o en la nube) usando la variable de entorno `COMPATIBLE_API_KEY`.
-* **Comandos de prueba documentados:** Ejemplos listos para terminal que envían una consulta de prueba al agente y extraen la respuesta limpia en formato JSON usando la herramienta `jq`.
+* Referencia a configuraciones de despliegue usando contenedores Docker con vLLM y modelos comprimidos en formato NVFP4 (específicamente ejemplos con Qwen3.6 35B). *(Nota: no incluye APIs gratuitas nuevas ni código directamente copiable para proyectos estándar).*
 
 ## Avisos
-* **Cambio incompatible:** Los scripts o flujos que usaban `nemoclaw compile` fallarán; deben actualizarse a `nemoclaw export --format hcl`.
-* **Requisitos del sistema:** Requiere Linux o macOS (con procesador Apple Silicon), además de Docker en funcionamiento. En Windows es obligatorio usar WSL2 (Ubuntu), no funciona directamente en la consola de Windows.
-* **Requisitos de modelos:** El agente Hermes exige modelos que admitan una ventana de contexto de al menos 64.000 tokens.
-* **Telemetría:** La herramienta envía datos de uso a NVIDIA al terminar operaciones; se puede apagar definiendo la variable de entorno `NEMOCLAW_DISABLE_TELEMETRY=1`.
-* **Costos y consumo:** El uso de APIs externas (como NVIDIA Endpoints u OpenRouter) puede generar cobros según el proveedor que elijas.
-* **Licencia:** Apache-2.0.
+* **Hardware especializado:** Todo lo modificado se enfoca en arquitecturas muy particulares (ARM64 con aceleración NVIDIA RTX y WSL2, o sistemas DGX).
+* **Limitaciones técnicas:** No está comprobado el consumo máximo de memoria con cargas de trabajo libres, ni la recuperación de la caché de modelos tras reiniciar el sistema operativo.
+* **Licencia / Costos:** Requiere infraestructura con tarjetas gráficas NVIDIA dedicadas y configuraciones complejas de hardware. El tipo de licencia del repositorio no se menciona en estos cambios (*sin confirmar*).
 
 ## ¿Sirve para sus proyectos?
-**No.** 
-Para proyectos personales con APIs gratuitas, consumo de modelos propios, aplicaciones web y automatizaciones habituales, NemoClaw añade demasiada complejidad técnica innecesaria. Es una plataforma orientada a la seguridad e infraestructura empresarial (orquestación mediante Docker/OpenTofu y aislamiento estricto de agentes en contenedores). Para conectar APIs y hacer scripts o automatizaciones estándar, es mucho más directo usar librerías ligeras en Python o Node.js sin montar esta capa de contenedores.
+No. Los cambios son de mantenimiento interno (pruebas de integración continua y documentación de compatibilidad) dirigidos a infraestructura corporativa de hardware especializado de NVIDIA. No ofrece herramientas para automatizaciones comunes, ni APIs gratuitas, ni componentes web que puedas reutilizar directamente en proyectos personales pequeños.

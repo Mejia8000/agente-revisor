@@ -7,6 +7,8 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 
 - [google/adk-python](2026-12-16/google_adk-python.md) (2026-12-16) — Google actualizó su kit gratuito de Python para crear agentes de inteligencia artificial, con mejoras en almacenamiento, autenticación y evaluación.
 - [google-gemini/cookbook](2026-12-16/google-gemini_cookbook.md) (2026-12-16) — Este repositorio de Google tiene ejemplos y guías para usar la API de Gemini, incluyendo modelos de música, imágenes y agentes.
+- [google/fonts](2026-12-16/google_fonts.md) (2026-12-16) — El repositorio de Google Fonts corrige enlaces de diseñadores y la ruta de una imagen de perfil.
+- [NVIDIA/auto-ontology](2026-12-16/NVIDIA_auto-ontology.md) (2026-12-16) — NVIDIA/auto-ontology es un framework Python de código abierto para crear capas de razonamiento semántico basadas en grafos sobre datos, con conectores a bases de datos, exploración de grafos y notas de conversación para flujos de IA.
 - [google/adk-python](2026-12-15/google_adk-python.md) (2026-12-15) — google/adk-python es una herramienta de código abierto en Python para crear, evaluar y desplegar agentes de IA con control y flexibilidad.
 - [google/magika](2026-12-15/google_magika.md) (2026-12-15) — Magika es una herramienta de Google que identifica qué tipo de archivo es (imagen, audio, documento, etc.) mirando su contenido y usando inteligencia artificial.
 - [google-gemini/cookbook](2026-12-15/google-gemini_cookbook.md) (2026-12-15) — Este repositorio ofrece ejemplos y guías para usar la API de Gemini de Google.
@@ -37,6 +39,11 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 - [google/or-tools](2026-12-16/google_or-tools.md) (2026-12-16) — Google actualizó OR-Tools con cambios en macOS, Java, enrutamiento, redondeo de punto flotante y el solucionador SAT.
 - [google/oss-fuzz](2026-12-16/google_oss-fuzz.md) (2026-12-16) — OSS-Fuzz es un sistema gratuito de Google que prueba automáticamente software de código abierto con fuzzing, y esta revisión cubre 24 cambios recientes en proyectos como c-ares, estoraged, gpowerd y otros.
 - [google/sentencepiece](2026-12-16/google_sentencepiece.md) (2026-12-16) — Herramienta de Google para dividir texto en partes para procesarlo con inteligencia artificial, que actualizó dependencias internas y un ejemplo en su documentación.
+- [google/styleguide](2026-12-16/google_styleguide.md) (2026-12-16) — Este repositorio reúne las guías de estilo de Google para escribir código en proyectos abiertos, y se agregó un enlace en la guía de Objective-C.
+- [google/skills](2026-12-16/google_skills.md) (2026-12-16) — Google actualizó su repositorio de habilidades para agentes de IA con nuevas guías de Google Cloud, un cambio de nombre en herramientas de dispositivos remotos y una nueva habilidad para calcular permisos IAM a partir de código.
+- [google/libphonenumber](2026-12-16/google_libphonenumber.md) (2026-12-16) — Google agregó una tarea automática que cierra solicitudes de cambios que editan archivos de metadatos de números de teléfono en su librería libphonenumber.
+- [google/ax](2026-12-16/google_ax.md) (2026-12-16) — Google actualizó ax, su runtime de orquestación de agentes, para ejecutar sesiones de AgentService en tareas separadas con contenedores que incluyen agy, Claude Code o Codex.
+- [NVIDIA/TensorRT-LLM](2026-12-16/NVIDIA_TensorRT-LLM.md) (2026-12-16) — TensorRT-LLM es una herramienta de NVIDIA para ejecutar modelos de lenguaje grandes de forma eficiente en tarjetas gráficas NVIDIA.
 - [google/elephant-goldfish-model](2026-12-15/google_elephant-goldfish-model.md) (2026-12-15) — Google actualizó su plugin gratuito de código abierto para revisar software con agentes y agregó una forma propuesta de probar esos agentes en Google Cloud de forma privada.
 - [google/flatbuffers](2026-12-15/google_flatbuffers.md) (2026-12-15) — FlatBuffers es una biblioteca gratuita de Google para guardar y enviar datos de forma eficiente en memoria, y esta revisión trae mejoras en su código, pruebas y procesos automáticos.
 - [NVIDIA/NemoClaw](2026-12-15/NVIDIA_NemoClaw.md) (2026-12-15) — NVIDIA NemoClaw permite ejecutar agentes de IA como Hermes y OpenClaw dentro de NVIDIA OpenShell de forma más segura, y evita usar imágenes de contenedor vacías antes de pedir claves.
@@ -137,6 +144,11 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 - [NVIDIA/TensorRT-LLM](2026-12-16/NVIDIA_TensorRT-LLM.md) (2026-12-16) — El repositorio NVIDIA/TensorRT-LLM es una herramienta para optimizar la inferencia de modelos de lenguaje grandes en GPUs NVIDIA con API de Python y runtimes en C++.
 - [NVIDIA/TensorRT](2026-12-16/NVIDIA_TensorRT.md) (2026-12-16) — Se corrigió un error en Polygraphy (herramienta de TensorRT) para evitar que considere iguales dos resultados cuando a uno le faltan datos.
 - [NVIDIA/cosmos](2026-12-16/NVIDIA_cosmos.md) (2026-12-16) — El repositorio NVIDIA/cosmos agregó pruebas, scripts de configuración y un kit de herramientas para ejecutar modelos de IA física en robots y sistemas autónomos.
+- [NVIDIA/NemoClaw](2026-12-16/NVIDIA_NemoClaw.md) (2026-12-16) — Se agregaron pruebas automatizadas y correcciones de documentación para ejecutar agentes de IA en equipos con chips ARM64 y tarjetas NVIDIA RTX bajo Windows/WSL2.
+- [google/adk-python](2026-12-16/google_adk-python.md) (2026-12-16) — Correcciones internas y mejoras de seguridad en el kit de Google para crear agentes con Gemini en Python.
+- [google-deepmind/mujoco](2026-12-16/google-deepmind_mujoco.md) (2026-12-16) — MuJoCo es un simulador de física de Google DeepMind que pasó a la versión 4.2.1 con mejoras en contacto de objetos flexibles, campos de altura y velocidad.
+- [NVIDIA/Megatron-LM](2026-12-16/NVIDIA_Megatron-LM.md) (2026-12-16) — NVIDIA Megatron-LM agregó soporte nativo para ajuste fino eficiente con LoRA, mejoras en exportación de modelos cuantificados y optimizaciones de entrenamiento distribuido para IA generativa.
+- [google-gemini/cookbook](2026-12-16/google-gemini_cookbook.md) (2026-12-16) — Corrección de dos faltas gramaticales en el texto explicativo de la integración con MLflow.
 - [google-gemini/gemini-cli](2026-12-15/google-gemini_gemini-cli.md) (2026-12-15) — Correcciones de seguridad en el filtro de comandos de terminal y mejoras de privacidad al exportar errores con agentes secundarios.
 - [google/guava](2026-12-15/google_guava.md) (2026-12-15) — Biblioteca central de herramientas para Java de Google que optimiza el consumo de memoria y la velocidad en listas y mapas inmutables.
 - [google/styleguide](2026-12-15/google_styleguide.md) (2026-12-15) — Actualización en la guía de C++ de Google que prohíbe usar ciertas funciones de rangos (`views`) y actualiza ejemplos de texto.
@@ -298,6 +310,8 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 ## Utilidad sin dato
 
 - [NVIDIA/auto-ontology](2026-12-16/NVIDIA_auto-ontology.md) (2026-12-16) — ver informe
+- [google/guava](2026-12-16/google_guava.md) (2026-12-16) — ver informe
+- [google/elephant-goldfish-model](2026-12-16/google_elephant-goldfish-model.md) (2026-12-16) — ver informe
 - [NVIDIA/SkillSpector](2026-12-15/NVIDIA_SkillSpector.md) (2026-12-15) — ver informe
 - [google/adk-python](2026-12-14/google_adk-python.md) (2026-12-14) — ver informe
 - [NVIDIA/auto-ontology](2026-12-14/NVIDIA_auto-ontology.md) (2026-12-14) — ver informe

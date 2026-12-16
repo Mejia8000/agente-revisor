@@ -1,58 +1,35 @@
 # google/adk-python
 
-_Se revisaron los cambios: 24 commits, 84 archivos._
+_Se revisaron los cambios: 7 commits, 24 archivos._
 
-EN UNA LÍNEA: Google actualizó su kit gratuito de Python para crear agentes de inteligencia artificial, con mejoras en almacenamiento, autenticación y evaluación.
+EN UNA LÍNEA: Correcciones internas y mejoras de seguridad en el kit de Google para crear agentes con Gemini en Python.
 
-UTILIDAD: alta
+UTILIDAD: Baja
 
 ## Qué es
-- Es un kit de herramientas de código abierto escrito en Python.
-- Sirve para crear, evaluar y desplegar agentes de inteligencia artificial con control sobre el código.
-- El repositorio tiene 22,680 estrellas.
-- Incluye conexiones con Google Cloud Storage, Amazon S3, BigQuery, Firestore y otros servicios.
-- Permite usar modelos de IA, herramientas externas y flujos de trabajo automáticos.
+Es el código del kit de herramientas de Google (ADK) para programar agentes de inteligencia artificial en Python. Permite crear asistentes capaces de ejecutar tareas, usar herramientas (como búsquedas o código) y comunicarse entre sí, diseñados principalmente para funcionar con los modelos Gemini de Google.
 
 ## Qué cambió
-Hechos del material:
-- Se corrigió el proceso de autenticación OAuth cuando se reanuda un flujo de trabajo.
-- Se agregó documentación y código para guardar archivos en Google Cloud Storage y Amazon S3 con una sola clase llamada FsspecArtifactService.
-- La evaluación de agentes ahora muestra el razonamiento del juez y metadatos adicionales.
-- Se corrigió el envío de operaciones OpenAPI a los servidores que cada operación declara.
-- Se corrigió el acceso a la cola de solicitudes en flujos simulados.
-- Se corrigió la memoria de MongoDB para guardar cada texto como su propio contenido.
-- Se agregó una guía y ejemplos para usar BigQuery con credenciales explícitas de Google.
-- Los optimizadores GEPA ahora están detrás de una opción llamada GEPA_OPTIMIZER.
-- Se agregó una opción para incluir el esquema de salida de una herramienta dentro de su descripción (desactivada por defecto).
-- Se mejoró la confirmación de herramientas para mostrar un aviso personalizado al usuario.
-- Se corrigió la serialización de modelos de Pydantic en el estado del agente.
-- Se agregaron muchas pruebas automáticas para estas funciones.
-
-Suposiciones:
-- Que estos cambios ya estén disponibles para instalar (sin confirmar).
-- Que todas las integraciones funcionen igual en cualquier computadora (sin confirmar).
+- **Filtro de seguridad entre agentes (A2A):** Ahora, cuando un agente recibe un mensaje externo, se limpian los datos para que el usuario no pueda enviar llamadas directas a funciones del sistema, se borran los "pensamientos" internos del modelo y el código a ejecutar se convierte en texto plano citado.
+- **Herramientas combinadas en Gemini 3:** Se activa automáticamente la opción que permite mezclar herramientas propias (tus funciones de código) con herramientas internas de Google (como el buscador web o Google Maps) si se usa Gemini 3 o superior.
+- **Validación más estricta al cargar herramientas:** Al crear herramientas desde archivos de configuración (como YAML), ahora se usa la librería Pydantic para revisar que los parámetros y rutas existan y tengan el tipo de dato correcto.
+- **Corrección en flujos de trabajo (workflows):** Se arregló un error que impedía reanudar un proceso interactivo si la respuesta contenía un campo llamado exactamente `result`.
+- **Validación en bases de datos Spanner:** Se agregaron filtros para rechazar nombres extraños o mal formados al pedir modelos de texto integrado (embeddings) en Vertex AI y Spanner.
+- **Avisos de depuración más claros:** En la pantalla de pruebas ahora se muestra correctamente el nombre del lenguaje de programación que se está ejecutando (por ejemplo, Python).
+- **Correcciones menores en el código:** Se corrigieron anotaciones de tipos de Python para evitar fallos al inspeccionar funciones.
 
 ## Cosas útiles
-- Código de ejemplo para instalar el kit con Python 3.11.
-- Código de ejemplo para usar FsspecArtifactService con Amazon S3 y Google Cloud Storage.
-- Código de ejemplo para conectar un agente a BigQuery usando credenciales de Google.
-- Ejemplos de código para crear agentes que guardan reportes como archivos.
-- El kit es gratuito y de código abierto; algunas integraciones con servicios en la nube pueden tener costo según el uso.
+- **Ejemplo de limpieza de mensajes:** El archivo `src/google/adk/a2a/converters/_user_parts.py` contiene lógica reutilizable para desinfectar entradas de texto antes de mandarlas a un modelo de lenguaje.
+- **Validación de rutas con Pydantic:** En `src/google/adk/tools/base_tool.py` hay un método útil para convertir automáticamente nombres de carpetas y archivos en objetos reales (`pathlib.Path`) al leer configuraciones.
+- *(Nota: Esta actualización no incluye modelos nuevos ni APIs gratuitas añadidas).*
 
 ## Avisos
-- FsspecArtifactService es experimental y está apagado por defecto; hay activarlo con la variable de entorno ADK_ENABLE_FSSPEC_ARTIFACT_SERVICE=1.
-- Hay que instalar por separado librerías como fsspec, s3fs o gcsfs según el servicio de almacenamiento.
-- Algunas operaciones de BigQuery requieren credenciales explícitas de Google.
-- Los optimizadores GEPA requieren instalar paquetes adicionales ("google-adk[eval]" y "gepa").
-- El uso de Google Cloud, Amazon S3 u otros servicios en la nube puede generar costos según el proveedor.
-- Algunas funciones están marcadas como experimentales y pueden cambiar en el futuro.
-- No se menciona una licencia específica en el material revisado.
-
-Suposiciones:
-- Que el usuario tenga cuenta en Google Cloud o Amazon para usar esas integraciones (sin confirmar).
+- **Requisitos:** Requiere Python moderno y librerías auxiliares como Pydantic y el SDK oficial `google-genai`.
+- **Licencia:** Apache 2.0 (código abierto, gratuita para uso personal y comercial).
+- **Costos:** La librería es gratis, pero conectarla a los modelos de Gemini mediante Vertex AI o Google Cloud puede costar dinero si superas el uso de prueba. La API de Google AI Studio ofrece una capa gratuita *(sin confirmar si la mantendrán sin cambios para Gemini 3)*.
+- **Riesgos:** Si ya usabas este kit y creabas herramientas mediante archivos de configuración con campos sobrantes o mal escritos, la nueva validación estricta hará que el programa falle de inmediato en lugar de ignorar el error.
 
 ## ¿Sirve para sus proyectos?
-Sí.
-Por qué: es un kit de Python para crear agentes de inteligencia artificial, conectores a APIs y automatizaciones, lo que encaja con proyectos personales, apps web y flujos automáticos. Tiene ejemplos de código reutilizables y es gratuito. Algunas funciones avanzadas de almacenamiento o análisis de datos pueden requerir cuentas de nube y podrían tener costo.
+No para esta actualización específica, a menos que ya uses este kit en particular. 
 
-_(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_
+Por qué: Estos cambios son solo ajustes técnicos internos. Si tus proyectos personales usan modelos propios locales (en tu propia máquina) o APIs gratuitas de otros proveedores, este kit no te aporta mucho porque está muy enfocado en los servicios de Google (Gemini y Vertex AI). Solo te servirá si decides montar tus automatizaciones o aplicaciones web usando específicamente la API de Gemini y necesitas una estructura avanzada de agentes.

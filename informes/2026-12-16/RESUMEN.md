@@ -22,3 +22,17 @@
 - **media** · [google/oss-fuzz](google_oss-fuzz.md) — OSS-Fuzz es un sistema gratuito de Google que prueba automáticamente software de código abierto con fuzzing, y esta revisión cubre 24 cambios recientes en proyectos como c-ares, estoraged, gpowerd y otros.
 - **baja** · [NVIDIA/cosmos](NVIDIA_cosmos.md) — El repositorio NVIDIA/cosmos agregó pruebas, scripts de configuración y un kit de herramientas para ejecutar modelos de IA física en robots y sistemas autónomos.
 - **media** · [google/sentencepiece](google_sentencepiece.md) — Herramienta de Google para dividir texto en partes para procesarlo con inteligencia artificial, que actualizó dependencias internas y un ejemplo en su documentación.
+- **sin dato** · [google/guava](google_guava.md) — ver informe
+- **media** · [google/styleguide](google_styleguide.md) — Este repositorio reúne las guías de estilo de Google para escribir código en proyectos abiertos, y se agregó un enlace en la guía de Objective-C.
+- **sin dato** · [google/elephant-goldfish-model](google_elephant-goldfish-model.md) — ver informe
+- **media** · [google/skills](google_skills.md) — Google actualizó su repositorio de habilidades para agentes de IA con nuevas guías de Google Cloud, un cambio de nombre en herramientas de dispositivos remotos y una nueva habilidad para calcular permisos IAM a partir de código.
+- **baja** · [NVIDIA/NemoClaw](NVIDIA_NemoClaw.md) — Se agregaron pruebas automatizadas y correcciones de documentación para ejecutar agentes de IA en equipos con chips ARM64 y tarjetas NVIDIA RTX bajo Windows/WSL2.
+- **baja** · [google/adk-python](google_adk-python.md) — Correcciones internas y mejoras de seguridad en el kit de Google para crear agentes con Gemini en Python.
+- **alta** · [google/fonts](google_fonts.md) — El repositorio de Google Fonts corrige enlaces de diseñadores y la ruta de una imagen de perfil.
+- **alta** · [NVIDIA/auto-ontology](NVIDIA_auto-ontology.md) — NVIDIA/auto-ontology es un framework Python de código abierto para crear capas de razonamiento semántico basadas en grafos sobre datos, con conectores a bases de datos, exploración de grafos y notas de conversación para flujos de IA.
+- **baja** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — MuJoCo es un simulador de física de Google DeepMind que pasó a la versión 4.2.1 con mejoras en contacto de objetos flexibles, campos de altura y velocidad.
+- **baja** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — NVIDIA Megatron-LM agregó soporte nativo para ajuste fino eficiente con LoRA, mejoras en exportación de modelos cuantificados y optimizaciones de entrenamiento distribuido para IA generativa.
+- **media** · [google/libphonenumber](google_libphonenumber.md) — Google agregó una tarea automática que cierra solicitudes de cambios que editan archivos de metadatos de números de teléfono en su librería libphonenumber.
+- **baja** · [google-gemini/cookbook](google-gemini_cookbook.md) — Corrección de dos faltas gramaticales en el texto explicativo de la integración con MLflow.
+- **media** · [google/ax](google_ax.md) — Google actualizó ax, su runtime de orquestación de agentes, para ejecutar sesiones de AgentService en tareas separadas con contenedores que incluyen agy, Claude Code o Codex.
+- **media** · [NVIDIA/TensorRT-LLM](NVIDIA_TensorRT-LLM.md) — TensorRT-LLM es una herramienta de NVIDIA para ejecutar modelos de lenguaje grandes de forma eficiente en tarjetas gráficas NVIDIA.
