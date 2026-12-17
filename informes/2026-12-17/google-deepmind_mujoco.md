@@ -1,48 +1,31 @@
 # google-deepmind/mujoco
 
-_Se revisaron los cambios: 6 commits, 10 archivos._
+_Se revisaron los cambios: 24 commits, 97 archivos._
 
-EN UNA LÍNEA: MuJoCo, un simulador de física de Google DeepMind, recibió mejoras de velocidad, correcciones de errores y cambios en el manejo de materiales y contacto para archivos USD.
+EN UNA LÍNEA: Actualización del motor de física MuJoCo que incorpora partículas 0D para materiales granulares, optimizaciones en Python y mejoras en el visor web.
 
-UTILIDAD: baja
+UTILIDAD: Baja
 
 ## Qué es
-- MuJoCo es un simulador de física de propósito general para dinámica de múltiples articulaciones con contacto.
-- Es un repositorio público de Google DeepMind en GitHub con 19 044 estrellas.
-- El material muestra cambios de una versión futura que aún no se ha liberado.
+MuJoCo (desarrollado por Google DeepMind) es un motor de simulación física avanzada orientado a la robótica, biomecánica y el aprendizaje por refuerzo. Es software libre y gratuito.
 
 ## Qué cambió
-Hechos:
-- Se documentó que las versiones pre-compiladas para Windows usarán optimización Clang IR PGO, con aproximadamente 6 % más de velocidad en la simulación y un archivo mujoco.dll aproximadamente 8 % más pequeño.
-- Se agregó soporte para textura en campos de altura (hfield) mediante mjsHField.texture.
-- Se corrigió un error en mujoco.sysid: apply_param_modifiers_spec ya no modifica el MjSpec del llamador y save_results guarda los parámetros identificados, no el spec inicial.
-- Se dejó de convertir newton:contactAdhesion (una distancia) a geom.adhesion (una fuerza) en el decodificador y exportador OpenUSD, porque las unidades no son compatibles (issue 3472).
-- Se eliminó el token newtonContactAdhesion y su escritura en el exportador MJCF a USD.
-- En Python, MjSpec.from_string ahora acepta assets como bytes, bytearray o texto sin hacer una copia temporal innecesaria al construir el sistema de archivos virtual (VFS).
-- En sysid, la función move_off_bound ahora mueve valores hacia adentro cuando hay un límite finito solo en un lado (por ejemplo, solo mínimo o solo máximo).
-- Se reescribió el código del motor de colisión SDF (octree) para buscar la hoja que contiene un punto, calcular distancia y gradiente juntos, y usar una pista de nodo inicial para acelerar la fase narrowphase de contacto sin perder precisión.
-- Se agregaron y actualizaron pruebas para los cambios anteriores.
-
-Suposiciones (sin confirmar):
-- Que la mejora de velocidad del 6 % en Windows se nota en proyectos reales.
-- Que la reescritura del motor de colisión no causa errores en simulaciones existentes.
+* **Partículas 0D (`dim="0"`)**: Se añadió soporte para simular nubes de partículas esféricas (útil para materiales granulares como arena o perlas vertiéndose, como muestra el nuevo ejemplo `pour.xml`). Incluye colisión rápida $O(N)$, representación gráfica en OpenGL/Filament y compatibilidad con aceleración en GPU (MuJoCo Warp).
+* **Visor Web**: Se separó la lógica de la página web del visor en un módulo JavaScript independiente y testeable (`web_client_page.js`), se aceleró la verificación de descargas de modelos (CRC-32) y se actualizó la herramienta web interna Vite a la versión 8.1.7.
+* **Precisión en colisiones**: Se corrigieron errores de redondeo que causaban fallos en colisiones entre cápsulas y esferas cuando los objetos estaban ubicados lejos del centro del mundo simulado.
+* **Optimizaciones en Python**: Se agilizaron 43 funciones matemáticas internas para que operen más rápido sin bloquear el intérprete de Python, y se mejoró la lectura de arreglos de datos fijos.
+* **Cámaras y luces**: Se corrigió un problema donde las cámaras que siguen el centro de masa se quedaban congeladas al activarse el modo de ahorro/reposo ("sleep").
+* **Compilación y dependencias**: Se actualizó la dependencia de Bazel `rules_python` a 2.5.0 y se añadió compatibilidad con herramientas de compilación C++ en sistemas anfitriones.
 
 ## Cosas útiles
-- Ejemplo de código Python en specs_test.py: pasar un archivo mesh.obj como bytes, bytearray o texto a spec.assets y compilarlo con spec.compile().
-- Código en specs_wrapper.cc: cómo leer assets de Python sin copiar el buffer dos veces (útil para integraciones Python con C++).
-- Código en parameter.py: lógica para mover valores dentro de límites unilaterales en procesos de identificación de sistemas (sysid).
-- Funciones en engine_collision_sdf.c: búsqueda optimizada de octree SDF y proyección de superficie (avanzado, lenguaje C).
-- APIs mencionadas: mujoco.MjSpec, mujoco.sysid, mujoco.dll (versiones de Windows).
+* **Ejemplo listo para usar**: El archivo `model/flex/pour.xml` muestra cómo configurar una simulación de cientos de partículas granulares vertiéndose entre recipientes.
+* **Módulo web reutilizable**: El archivo `web_client_page.js` contiene lógica en JavaScript para descargas paralelas por bloques, reintentos con pausa y control de caché en memoria del navegador (LRU).
+* **Cálculo rápido de CRC-32**: Implementación en C++ de suma de verificación mediante técnica de corte en 8 bloques (*slicing-by-8*) en `state_payload.cc`.
 
 ## Avisos
-- Los cambios descritos pertenecen a una versión que aún no se ha liberado.
-- Algunas mejoras de rendimiento son específicas de versiones pre-compiladas para Windows.
-- El cambio en USD puede afectar archivos que usaban newton:contactAdhesion como fuerza; ahora se ignora ese mapeo.
-- Licencia: no se indica en el material proporcionado.
-- Costos: no se indican en el material proporcionado.
-- Riesgos: modificar límites unilaterales en sysid puede cambiar los resultados de ajuste de parámetros; la refactorización del motor de colisión no tiene evidencia de regresiones en este material (sin confirmar).
+* **Cambio incompatible (Breaking change)**: En el módulo de Python `mujoco.sysid`, ahora se lanza un error (`ValueError`) si la opción `inertiafromgeom` tiene el valor `"true"`. La migración exige cambiarla a `"auto"` o `"false"` con una inercia explícita.
+* **Límites de las partículas 0D**: No admiten propiedades de elasticidad continua (como estiramiento o flexión), mallas intermedias ni ciertas restricciones de igualdad mecánica.
+* **Licencia y costo**: Gratuito, bajo licencia Apache 2.0.
 
 ## ¿Sirve para sus proyectos?
-No. Los proyectos mencionados (IA gratis con conectores a APIs, modelos propios, apps web y automatizaciones) no usan directamente un simulador de física como MuJoCo, a menos que el proyecto incluya simulación de robots o entornos físicos, lo cual no se indica en el material. No es una API de IA ni una herramienta para automatización web.
-
-_(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_
+No. Su enfoque son aplicaciones web generales, automatizaciones y conectores de IA con APIs o modelos propios. MuJoCo está diseñado para simular físicas complejas, fuerzas de contacto y cinemática de robots en 3D. Salvo que en el futuro requiera integrar un simulador de física interactivo en 3D dentro del navegador (suposición sin confirmar), esta herramienta añade una complejidad innecesaria a sus proyectos actuales.

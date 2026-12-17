@@ -9,3 +9,18 @@
 - **baja** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — MuJoCo, un simulador de física de Google DeepMind, recibió mejoras de velocidad, correcciones de errores y cambios en el manejo de materiales y contacto para archivos USD.
 - **baja** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — NVIDIA corrigió problemas de tiempo de espera en las pruebas automáticas de su framework Megatron-LM.
 - **baja** · [google/ax](google_ax.md) — Google cambió su herramienta AX para que solo cree recursos y no los actualice, renombrando el comando `ax apply` a `ax create`.
+- **baja** · [google/guava](google_guava.md) — Google actualizó su librería Java Guava para rechazar ciertos identificadores de alcance en direcciones IP y actualizó una lista de dominios públicos.
+- **media** · [NVIDIA/SkillSpector](NVIDIA_SkillSpector.md) — SkillSpector es un escáner de seguridad de NVIDIA que revisa skills de agentes de IA (Claude Code, Codex y MCP) antes de instalarlos.
+- **baja** · [google/elephant-goldfish-model](google_elephant-goldfish-model.md) — Mejoras internas en las pruebas para validar enlaces de documentación y un ajuste estricto al verificar identificadores de espacios de trabajo.
+- **media** · [google/skills](google_skills.md) — El repositorio google/skills actualizó varias habilidades de Google Cloud y Firebase, incluyendo cambios en versiones, documentación y comandos de gcloud.
+- **alta** · [NVIDIA/NemoClaw](NVIDIA_NemoClaw.md) — NVIDIA/NemoClaw permite ejecutar agentes de IA como Hermes, OpenClaw y LangChain Deep Agents dentro de NVIDIA OpenShell con inferencia gestionada, y esta versión agrega controles de lanzamiento, presets de red, búsqueda web como API y diagnóstico de fallos.
+- **media** · [google/adk-python](google_adk-python.md) — ver informe
+- **baja** · [google/fonts](google_fonts.md) — Corrección de enlaces biográficos y adición de etiquetas de clasificación estilística para fuentes en alfabeto griego.
+- **sin dato** · [NVIDIA/auto-ontology](NVIDIA_auto-ontology.md) — ver informe
+- **baja** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — Actualización del motor de física MuJoCo que incorpora partículas 0D para materiales granulares, optimizaciones en Python y mejoras en el visor web.
+- **baja** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — Actualización técnica de Megatron-LM que añade soporte para entrenar el modelo Xiaomi MiMo V2 y optimiza el reparto de datos entre varias tarjetas gráficas.
+- **media** · [google/libphonenumber](google_libphonenumber.md) — Actualización (versión 9.0.46) de la herramienta de Google para validar y dar formato a números telefónicos de todo el mundo.
+- **baja** · [NVIDIA/TensorRT-LLM](NVIDIA_TensorRT-LLM.md) — Herramienta de NVIDIA para acelerar la ejecución de modelos de lenguaje gigantes en tarjetas gráficas empresariales.
+- **baja** · [google/or-tools](google_or-tools.md) — Actualización interna de Google OR-Tools que añade validaciones en la biblioteca para C# (.NET), corrige un error en el procesador FlatZinc y reorganiza código interno.
+- **baja** · [NVIDIA/TensorRT](NVIDIA_TensorRT.md) — Se corrigió un error en la herramienta GraphSurgeon de TensorRT para que no se pierdan las dimensiones ni el tipo de los tensores dispersos al manipular modelos ONNX.
+- **baja** · [google/oss-fuzz](google_oss-fuzz.md) — Google actualizó OSS-Fuzz con nuevos fuzzers y correcciones de compilación para cuatro proyectos de código abierto en C, C++, Java y Python.

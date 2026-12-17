@@ -1,57 +1,53 @@
 # NVIDIA/NemoClaw
 
-_Se revisaron los cambios: 5 commits, 59 archivos._
+_Se revisaron los cambios: 14 commits, 126 archivos._
 
-EN UNA LÍNEA: NemoClaw es una herramienta de NVIDIA para instalar y ejecutar agentes de IA de forma segura con OpenShell, ahora con instalación por un comando y mejoras en credenciales y Kubernetes.
+EN UNA LÍNEA: NVIDIA/NemoClaw permite ejecutar agentes de IA como Hermes, OpenClaw y LangChain Deep Agents dentro de NVIDIA OpenShell con inferencia gestionada, y esta versión agrega controles de lanzamiento, presets de red, búsqueda web como API y diagnóstico de fallos.
 
-UTILIDAD: media
+UTILIDAD: alta
 
 ## Qué es
-Hechos:
-- Es un repositorio de NVIDIA con más de 23 000 estrellas.
-- Permite ejecutar agentes como Hermes, LangChain Deep Agents y OpenClaw dentro de NVIDIA OpenShell con inferencia gestionada.
-- Se configura con un archivo YAML y se despliega mediante una línea de comandos o un kit de desarrollo de Rust.
-- Incluye un instalador para Linux y macOS (Apple silicon) que se ejecuta con un solo comando tipo `curl | sh`.
-
-Suposiciones (sin confirmar):
-- Que es gratuito para proyectos personales.
+- Repositorio de NVIDIA llamado NemoClaw con 23.228 estrellas.
+- Descripción del material: ejecutar agentes como Hermes, LangChain Deep Agents y OpenClaw de forma más segura dentro de NVIDIA OpenShell con inferencia gestionada.
+- Proyecto escrito principalmente en Rust, con flujos de automatización en GitHub Actions, imágenes de Docker, documentación y ejemplos de configuración YAML.
 
 ## Qué cambió
-Hechos:
-- Se agregó un instalador de un comando que descarga la versión, verifica su suma de verificación SHA-256, la instala y puede iniciar la configuración guiada (onboarding).
-- Las credenciales ahora se pueden leer desde un archivo cuyo camino está en una variable `NOMBRE_FILE`, además de las variables de entorno. El archivo tiene límite de 64 kilobytes y los errores no revelan su camino ni contenido.
-- En Kubernetes y OpenShift, si no se indica un kubeconfig, la herramienta se conecta directamente al servicio interno de la pasarela en lugar de abrir siempre un reenvío de puerto local.
-- Se mejoró la validación de archivos de modelos para detectar conflictos entre carpetas y archivos sin escaneos lentos.
-- Al destruir recursos, se muestran los nombres esperados de volúmenes, redes, contenedores y la subred configurada, aunque ya no existan.
-- Se agregaron pruebas automáticas del instalador para Linux y macOS.
+Hechos (lo que muestra el material):
+- Se agregó una habilidad de mantenedor para cortar etiquetas de lanzamiento de NemoClaw v1.
+- Se agregó el comando `cargo release-check` para revisar candidatos a lanzamiento y versiones finales sin crear etiquetas.
+- Se modificó el flujo de lanzamiento (`release.yml`) para incluir rescan de seguridad de candidatos, verificación de inventario y SBOMs antes de firmar y publicar.
+- Se agregó un archivo de excepción de seguridad para v0.1.1 que expira el 18 de diciembre de 2026 a las 11:59 p.m. hora del Pacífico, con CVEs específicos de Debian y Go.
+- Se actualizó `nemo-fabric-core` de la versión 0.7.1 a la 0.8.0 en varios componentes y en el catálogo de imágenes.
+- Se agregaron presets de red portátiles (github, npm, pypi, huggingface, brave, weather, public-reference) para OpenClaw y Hermes.
+- Se eliminó el tipo de integración `webSearch` y se reemplazó por `api` con reglas REST que limitan qué solicitudes pueden usar la clave.
+- Se agregó el comando `nemoclaw diagnostics --output FILE` para guardar fallos de configuración en un archivo tar.
+- Se agregó Pi (`nvidia.fabric.pi`) como opción de harness en la incorporación, con terminal UI experimental.
+- Se agregaron herramientas interactivas (git, curl, gh, ripgrep, fd-find) a la imagen de Fabric.
+- Se actualizaron ejemplos y documentación para usar `kind: api` en lugar de `kind: webSearch`.
 
 Suposiciones (sin confirmar):
-- Que estos cambios ya están disponibles en una versión publicada para usuarios finales.
+- Que los presets de red funcionen igual en imágenes que no sean OpenClaw o Hermes.
+- Que la excepción de seguridad v0.1.1 se renueve después de diciembre de 2026.
+- Que los despliegues existentes con `webSearch` no tengan migración automática.
 
 ## Cosas útiles
-Hechos:
-- Instalador `curl | sh` para Linux y Apple silicon macOS, incluido en el repositorio bajo `tools/release/curl-installer`.
-- Código de ejemplo en Rust para leer credenciales desde variables de entorno o archivos.
-- Documentación de referencia para la línea de comandos, configuración, proveedor y Kubernetes.
-- Ejemplos de despliegue en Kubernetes, OpenShift y Podman.
-
-Suposiciones (sin confirmar):
-- Que ese código se puede reutilizar en otros proyectos sin cambios importantes.
+- Comando `cargo release-check` para revisar lanzamientos (código reutilizable).
+- Script `.github/scripts/select-pr-images.sh` para seleccionar imágenes en solicitudes de extracción.
+- Presets de red YAML listos para usar en `crates/nemoclaw-authoring/src/network_presets/`.
+- Ejemplos de configuración YAML en `examples/features/` y `examples/agents/`.
+- Comando CLI `nemoclaw diagnostics --output` para archivar fallos de instalación.
+- Documentación sobre APIs, búsqueda web, interfaces de agente y estado de archivos.
+- Licencia Apache-2.0.
 
 ## Avisos
-Hechos:
-- Requiere Linux AMD64 o ARM64 con glibc 2.35 o superior, o Apple silicon macOS.
-- Se necesitan `curl`, `tar`, `gzip`, `mktemp` y `sha256sum` o `shasum`.
-- Windows no tiene paquete nativo; se recomienda WSL2 o el instalador de Windows por separado.
-- El instalador verifica la suma de verificación, pero no verifica comprobaciones de origen por defecto.
-- Las credenciales desde archivo deben ser texto UTF-8, no vacías tras quitar saltos de línea, y máximo 64 kilobytes.
-- La subred de una red se reserva solo mientras esa red exista.
-- Algunos archivos nuevos indican licencia Apache-2.0, pero no se confirma que todo el repositorio use esa licencia.
-
-Suposiciones (sin confirmar):
-- Que usar la inferencia gestionada no tiene costo adicional.
+- Requisitos: Rust, Cargo, Docker Buildx y jq para algunas verificaciones de imágenes.
+- Licencia: Apache-2.0.
+- Costos: el material no menciona costos directos.
+- Límites: la excepción de seguridad v0.1.1 expira el 18 de diciembre de 2026. Seleccionar muchos presets de red puede superar un límite de 8.192 bytes en la entrada de política de OpenShell.
+- Riesgos: el flujo de lanzamiento es complejo; un error en el rescan o el inventario puede bloquear la publicación final.
+- El tipo `webSearch` ya no se admite; hay que reescribir esas definiciones como `api`.
 
 ## ¿Sirve para sus proyectos?
-Sí, si sus proyectos personales usan o pueden usar NVIDIA OpenShell y necesitan instalar agentes fácilmente en Linux o macOS, sobre todo si manejan credenciales desde archivos o variables de entorno. No, si buscan una herramienta genérica para conectar cualquier API de IA sin usar OpenShell o si trabajan principalmente en Windows sin WSL2.
+Sí. Porque soporta conectores a APIs mediante integraciones `kind: api`, permite usar modelos propios y agentes como Hermes, OpenClaw y Pi, e incluye herramientas para automatización (CLI, exportación a OpenTofu/HCL y diagnósticos de fallos) útiles en proyectos personales con IA gratis, apps web y automatizaciones.
 
 _(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_

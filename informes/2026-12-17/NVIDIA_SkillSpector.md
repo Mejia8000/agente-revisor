@@ -1,55 +1,69 @@
 # NVIDIA/SkillSpector
 
-_Se revisaron los cambios: 4 commits, 4 archivos._
+_Se revisaron los cambios: 245 commits, 33 archivos._
 
-EN UNA LÍNEA: SkillSpector es un escáner de seguridad de NVIDIA que revisa habilidades de agentes de IA antes de instalarlas.
+EN UNA LÍNEA: SkillSpector es un escáner de seguridad de NVIDIA que revisa skills de agentes de IA (Claude Code, Codex y MCP) antes de instalarlos.
 
 UTILIDAD: media
 
 ## Qué es
 Hechos:
-- Es un repositorio público de NVIDIA en GitHub con 29.899 estrellas.
-- Es un escáner de seguridad para habilidades (skills) de agentes de IA.
-- Detecta vulnerabilidades, patrones maliciosos, riesgos de seguridad, inyección de prompts, extracción de datos y riesgos de la cadena de suministro.
-- Está diseñado para habilidades de Claude Code, Codex y MCP.
-- Se usa antes de instalar esas habilidades.
+- Es un escáner de seguridad para skills de agentes de IA.
+- Detecta vulnerabilidades, patrones maliciosos, inyección de prompts, extracción de datos y riesgos de la cadena de suministro.
+- Funciona con skills de Claude Code, Codex y MCP.
+- Está desarrollado por NVIDIA y forma parte del pipeline NVIDIA Verified Skills.
+- Tiene 29,940 estrellas en el repositorio.
+- Puede escanear carpetas, archivos SKILL.md, repositorios Git y archivos zip.
+- Tiene modo estático (sin modelo de IA) y modo semántico (con modelo de IA configurado).
+- Genera reportes en JSON, Markdown y SARIF.
+- Tiene un servidor MCP para usar como herramienta dentro de sesiones de agentes.
 
-Suposiciones:
-- Es gratuito (sin confirmar).
-- Es de código abierto (sin confirmar).
+Suposición: sin confirmar que es gratuito para todos los usos.
 
 ## Qué cambió
 Hechos:
-- Se agregó una plantilla para reportar errores o resultados incorrectos (falsos positivos) del escáner.
-- Se agregó una opción para reportar problemas de seguridad de forma privada a NVIDIA.
-- Se modificó el código de la puerta de enlace OpenAI para que también funcione con el modelo "aws/anthropic/bedrock-claude-sonnet-5".
-- Se agregaron pruebas automáticas para ese modelo de Bedrock.
-- Se corrigió cómo se pide la salida con nombre de herramienta para Bedrock Sonnet 5.
+- 245 commits desde la última revisión, con muchos merges de ramas y solicitudes de extracción.
+- Cambio en permisos de OpenCode: no guarda aprobaciones "always" para rutas, URLs o binarios con caracteres comodín literales (*, ?, \ fuera de Windows).
+- Nueva regla para archivos GIF/PDF con texto legible que supera el límite de inspección: el veredicto pasa de SAFE a CAUTION.
+- Mejora en el rendimiento de reglas estáticas P2, P5 y TM1 (ahora coinciden en tiempo lineal).
+- Nuevo archivo CODE_OF_CONDUCT.md (Contributor Covenant 3.0).
+- Cambios en la guía de contribución (CONTRIBUTING.md), incluyendo una ruta de borrador (draft PR) si no se pueden ejecutar pruebas de integración.
+- Cambios en la instalación: recomienda Python 3.12 o 3.13, uv o pip, y opciones con o sin soporte MCP.
+- Nuevo modo de escaneo: solo estático con --no-llm, o estático y semántico por defecto.
+- Cambios en el escáner TP4: considera el contexto del flujo de trabajo del agente, no solo el código.
+- Nuevas pruebas y límites de recursos para análisis de documentos y cadenas de Python.
 
-Suposiciones:
-- Estos cambios evitan errores al leer respuestas de los modelos de IA (sin confirmar).
-- La plantilla de reporte ayuda a encontrar fallos más rápido (sin confirmar).
+Suposición: sin confirmar que todos estos cambios están publicados en una versión estable (el changelog dice "Unreleased").
 
 ## Cosas útiles
+(modelos, APIs o herramientas gratis, ejemplos de código que se puedan reutilizar)
 Hechos:
-- Plantilla de reporte de bugs y falsos positivos en .github/ISSUE_TEMPLATE/bug_or_false_positive.md.
-- Código de prueba en tests/unit/test_structured_response.py que muestra cómo conectar con modelos vía puerta de enlace OpenAI y validar respuestas estructuradas.
-- Función _gateway_output_preference en src/skillspector/llm_utils.py para configurar la salida de modelos compatibles con OpenAI.
+- Repositorio público y código de ejemplo para instalar y escanear.
+- Ejemplo de comando: `skillspector scan ./mi-skill/ --no-llm`.
+- Ejemplo de reporte JSON: `skillspector scan ./mi-skill/ --no-llm --format json --output reporte.json`.
+- Ejemplo de script en Python para usar como gate de instalación antes de permitir una skill.
+- Servidor MCP: `skillspector mcp` o con HTTP en `127.0.0.1:8000`.
+- Soporte para Docker sin instalar Python.
+- Código de ejemplo para crear analizadores estáticos propios.
 
-Suposiciones:
-- Ese código se puede reutilizar en otros proyectos sin cambios grandes (sin confirmar).
+Suposición: sin confirmar que los ejemplos funcionan sin cambios en cualquier sistema operativo.
 
 ## Avisos
+(requisitos, licencia, costos, límites, riesgos)
 Hechos:
-- El material no menciona el costo, la licencia ni los requisitos de instalación.
-- El escáner se enfoca en habilidades de Claude Code, Codex y MCP, no en cualquier programa de IA.
-- Para reportar vulnerabilidades de seguridad se debe usar un canal privado de NVIDIA, no el formulario público de errores.
+- Requiere Python 3.12 o 3.13 para instalación con ruedas precompiladas de YARA.
+- El análisis semántico envía contenidos de archivos al proveedor de LLM configurado.
+- El análisis de cadena de suministro envía nombres y versiones de dependencias a OSV.dev por defecto.
+- No ejecuta la skill escaneada, pero no es un sandbox: no aísla una skill si decides instalarla.
+- Algunos análisis pueden quedar incompletos por límites de tiempo o tamaño; el CLI puede salir con código 1 o 2.
+- Hay un Código de Conducta para contribuir al proyecto.
+- Las vulnerabilidades de seguridad se deben reportar de forma privada a NVIDIA PSIRT, no por GitHub issues.
 
-Suposiciones:
-- Puede requerir claves de API o cuentas de NVIDIA para funcionar con ciertos modelos (sin confirmar).
-- Puede tener límites de uso o costos ocultos (sin confirmar).
+Suposición: sin confirmar la licencia de uso y si hay costos asociados (el material no muestra un archivo LICENSE ni precios).
 
 ## ¿Sirve para sus proyectos?
-Sí, solo si usan o planean instalar habilidades de Claude Code, Codex o MCP, porque entonces pueden revisarlas en busca de riesgos de seguridad antes de usarlas. Si sus proyectos personales son solo conectores a APIs, modelos propios, apps web o automatizaciones sin esas habilidades específicas, la utilidad es limitada.
+(sus proyectos: proyectos personales con IA gratis (conectores a APIs, modelos propios), apps web y automatizaciones). Di sí o no y por qué.
+
+Sí, si instalan skills de agentes de terceros (MCP, Claude Code o Codex) en sus automatizaciones; incluye un modo estático gratuito que no requiere credenciales de IA. No es un escáner general para código de apps web propias ni para conectores API que no estén empaquetados como skills.
 
 _(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_

@@ -6,6 +6,7 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 ## Utilidad alta
 
 - [google/adk-python](2026-12-17/google_adk-python.md) (2026-12-17) — Google actualizó su kit de herramientas de Python para crear agentes de IA, con mejoras en seguridad, velocidad y compatibilidad con Windows y servicios de Google.
+- [NVIDIA/NemoClaw](2026-12-17/NVIDIA_NemoClaw.md) (2026-12-17) — NVIDIA/NemoClaw permite ejecutar agentes de IA como Hermes, OpenClaw y LangChain Deep Agents dentro de NVIDIA OpenShell con inferencia gestionada, y esta versión agrega controles de lanzamiento, presets de red, búsqueda web como API y diagnóstico de fallos.
 - [google/adk-python](2026-12-16/google_adk-python.md) (2026-12-16) — Google actualizó su kit gratuito de Python para crear agentes de inteligencia artificial, con mejoras en almacenamiento, autenticación y evaluación.
 - [google-gemini/cookbook](2026-12-16/google-gemini_cookbook.md) (2026-12-16) — Este repositorio de Google tiene ejemplos y guías para usar la API de Gemini, incluyendo modelos de música, imágenes y agentes.
 - [google/fonts](2026-12-16/google_fonts.md) (2026-12-16) — El repositorio de Google Fonts corrige enlaces de diseñadores y la ruta de una imagen de perfil.
@@ -36,6 +37,10 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 - [google/styleguide](2026-12-17/google_styleguide.md) (2026-12-17) — Google actualizó su guía de estilo de TypeScript para explicar cuándo escribir los tipos de datos de forma explícita.
 - [NVIDIA/SkillSpector](2026-12-17/NVIDIA_SkillSpector.md) (2026-12-17) — SkillSpector es un escáner de seguridad de NVIDIA que revisa habilidades de agentes de IA antes de instalarlas.
 - [NVIDIA/NemoClaw](2026-12-17/NVIDIA_NemoClaw.md) (2026-12-17) — NemoClaw es una herramienta de NVIDIA para instalar y ejecutar agentes de IA de forma segura con OpenShell, ahora con instalación por un comando y mejoras en credenciales y Kubernetes.
+- [NVIDIA/SkillSpector](2026-12-17/NVIDIA_SkillSpector.md) (2026-12-17) — SkillSpector es un escáner de seguridad de NVIDIA que revisa skills de agentes de IA (Claude Code, Codex y MCP) antes de instalarlos.
+- [google/skills](2026-12-17/google_skills.md) (2026-12-17) — El repositorio google/skills actualizó varias habilidades de Google Cloud y Firebase, incluyendo cambios en versiones, documentación y comandos de gcloud.
+- [google/adk-python](2026-12-17/google_adk-python.md) (2026-12-17) — ver informe
+- [google/libphonenumber](2026-12-17/google_libphonenumber.md) (2026-12-17) — Actualización (versión 9.0.46) de la herramienta de Google para validar y dar formato a números telefónicos de todo el mundo.
 - [google-gemini/gemini-cli](2026-12-16/google-gemini_gemini-cli.md) (2026-12-16) — Agente de inteligencia artificial oficial de Google para interactuar con Gemini directamente desde la terminal del sistema.
 - [google/guava](2026-12-16/google_guava.md) (2026-12-16) — Guava actualizó sus pruebas internas y reescribió partes de sus mapas y conjuntos ordenados para Java.
 - [NVIDIA/SkillSpector](2026-12-16/NVIDIA_SkillSpector.md) (2026-12-16) — Herramienta de seguridad de NVIDIA que analiza extensiones y herramientas para agentes de IA para detectar código dañino o robo de datos antes de instalarlas.
@@ -132,6 +137,15 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 - [google-deepmind/mujoco](2026-12-17/google-deepmind_mujoco.md) (2026-12-17) — MuJoCo, un simulador de física de Google DeepMind, recibió mejoras de velocidad, correcciones de errores y cambios en el manejo de materiales y contacto para archivos USD.
 - [NVIDIA/Megatron-LM](2026-12-17/NVIDIA_Megatron-LM.md) (2026-12-17) — NVIDIA corrigió problemas de tiempo de espera en las pruebas automáticas de su framework Megatron-LM.
 - [google/ax](2026-12-17/google_ax.md) (2026-12-17) — Google cambió su herramienta AX para que solo cree recursos y no los actualice, renombrando el comando `ax apply` a `ax create`.
+- [google/guava](2026-12-17/google_guava.md) (2026-12-17) — Google actualizó su librería Java Guava para rechazar ciertos identificadores de alcance en direcciones IP y actualizó una lista de dominios públicos.
+- [google/elephant-goldfish-model](2026-12-17/google_elephant-goldfish-model.md) (2026-12-17) — Mejoras internas en las pruebas para validar enlaces de documentación y un ajuste estricto al verificar identificadores de espacios de trabajo.
+- [google/fonts](2026-12-17/google_fonts.md) (2026-12-17) — Corrección de enlaces biográficos y adición de etiquetas de clasificación estilística para fuentes en alfabeto griego.
+- [google-deepmind/mujoco](2026-12-17/google-deepmind_mujoco.md) (2026-12-17) — Actualización del motor de física MuJoCo que incorpora partículas 0D para materiales granulares, optimizaciones en Python y mejoras en el visor web.
+- [NVIDIA/Megatron-LM](2026-12-17/NVIDIA_Megatron-LM.md) (2026-12-17) — Actualización técnica de Megatron-LM que añade soporte para entrenar el modelo Xiaomi MiMo V2 y optimiza el reparto de datos entre varias tarjetas gráficas.
+- [NVIDIA/TensorRT-LLM](2026-12-17/NVIDIA_TensorRT-LLM.md) (2026-12-17) — Herramienta de NVIDIA para acelerar la ejecución de modelos de lenguaje gigantes en tarjetas gráficas empresariales.
+- [google/or-tools](2026-12-17/google_or-tools.md) (2026-12-17) — Actualización interna de Google OR-Tools que añade validaciones en la biblioteca para C# (.NET), corrige un error en el procesador FlatZinc y reorganiza código interno.
+- [NVIDIA/TensorRT](2026-12-17/NVIDIA_TensorRT.md) (2026-12-17) — Se corrigió un error en la herramienta GraphSurgeon de TensorRT para que no se pierdan las dimensiones ni el tipo de los tensores dispersos al manipular modelos ONNX.
+- [google/oss-fuzz](2026-12-17/google_oss-fuzz.md) (2026-12-17) — Google actualizó OSS-Fuzz con nuevos fuzzers y correcciones de compilación para cuatro proyectos de código abierto en C, C++, Java y Python.
 - [google/styleguide](2026-12-16/google_styleguide.md) (2026-12-16) — Se corrigió un texto descriptivo en los comentarios de ejemplo de la guía de estilo para Objective-C.
 - [NVIDIA/NemoClaw](2026-12-16/NVIDIA_NemoClaw.md) (2026-12-16) — NVIDIA agregó soporte para ejecutar agentes de IA en RTX Spark con WSL2, reutilizar cachés de inferencia entre pruebas y verificar la identidad de la GPU N1X en desarrollo.
 - [google/filament](2026-12-16/google_filament.md) (2026-12-16) — Filament es un motor de gráficos 3D en tiempo real para varias plataformas, y ahora sus librerías para Android funcionan en más versiones de ese sistema.
@@ -299,6 +313,7 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 
 ## Utilidad sin dato
 
+- [NVIDIA/auto-ontology](2026-12-17/NVIDIA_auto-ontology.md) (2026-12-17) — ver informe
 - [NVIDIA/auto-ontology](2026-12-16/NVIDIA_auto-ontology.md) (2026-12-16) — ver informe
 - [google/guava](2026-12-16/google_guava.md) (2026-12-16) — ver informe
 - [google/elephant-goldfish-model](2026-12-16/google_elephant-goldfish-model.md) (2026-12-16) — ver informe

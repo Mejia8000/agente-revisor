@@ -1,52 +1,41 @@
 # google/adk-python
 
-_Se revisaron los cambios: 7 commits, 21 archivos._
+_Se revisaron los cambios: 10 commits, 30 archivos._
 
-EN UNA LÍNEA: Google actualizó su kit de herramientas de Python para crear agentes de IA, con mejoras en seguridad, velocidad y compatibilidad con Windows y servicios de Google.
+EN UNA LÍNEA:
+Actualización a la versión 2.17.0 de la librería de Google para crear agentes de inteligencia artificial en Python, con mejoras de seguridad, soporte para servidores MCP y correcciones en herramientas y autenticación.
 
-UTILIDAD: alta
+UTILIDAD: Media
 
 ## Qué es
-Hechos:
-- Es un kit de herramientas de código abierto escrito en Python.
-- Sirve para crear, evaluar y desplegar agentes de IA con control y flexibilidad.
-- El repositorio tiene 22,689 estrellas en GitHub.
-- Incluye ejemplos y documentación para conectar con servicios de Google como BigQuery y Gemini.
+Es el kit oficial de desarrollo de Google en Python (`google/adk-python`) para programar, evaluar y desplegar agentes de inteligencia artificial interactivos, flujos de trabajo multiagente y conexiones con herramientas externas o protocolos como MCP (Model Context Protocol).
 
 ## Qué cambió
-Hechos:
-- El clasificador de decisiones ahora usa por defecto el modelo `gemini-decision-2` en lugar de `gemini-decision-1`.
-- Se agregaron filas de autenticación, configuración y guardias al documento de BigQuery.
-- El historial de BigQuery muestra cambios desde mayo de 2025 hasta noviembre de 2026, incluyendo nuevas herramientas y guardias de seguridad.
-- El servicio de archivos ahora rechaza en Windows nombres con caracteres que Windows no permite (como `<`, `>`, `:`, `"`, `|`, `?`, `*` o caracteres de control).
-- Se agregó una opción opcional (apagada por defecto) para revisar eventos duplicados más rápido en sesiones largas.
-- Al cargar una sesión con pocos eventos recientes, ahora se conservan los eventos que quedaban fuera de ese grupo.
-- Se corrigió el cierre de sesiones y conexiones seguras (mTLS) de MCP cuando se cancela el cierre, para evitar bloqueos.
-- Se actualizó el límite de la librería `litellm` a la versión 1.109.1 y se bloqueó la versión 1.107.0 porque el código la marca como comprometida.
-
-Suposiciones:
-- Que `gemini-decision-2` es más rápido y barato que `gemini-decision-1` en todos los casos: sin confirmar.
-- Que todas las versiones de BigQuery listadas ya están disponibles para descargar: sin confirmar.
+En esta actualización (versión 2.17.0 y últimos cambios):
+- **Exportación a MCP**: Ahora se puede exportar una aplicación entera (`App`) como un servidor del protocolo MCP (`to_mcp_server`).
+- **Actualización de contexto en vivo**: Se pueden actualizar las instrucciones del sistema y las herramientas en sesiones en directo de Gemini sin tener que reconectar (`RunConfig.enable_live_context_updates`).
+- **Clasificadores y decisiones**: `ClassifierNode` permite agrupar varias preguntas de clasificación en una sola llamada, y el clasificador por defecto pasa a ser `gemini-decision-2`.
+- **Correcciones en autenticación OAuth2**: El canje de códigos OAuth2 ahora es asíncrono (evita congelar el bucle principal de la aplicación) y añade un bloqueo para evitar que dos llamadas simultáneas intenten canjear el mismo código de un solo uso a la vez.
+- **Manejo de archivos y almacenamiento (Artifacts)**: Se añadieron URLs firmadas y autenticadas en `FsspecArtifactService`. Se bloquean choques de nombres en sistemas de archivos locales/jerárquicos (por ejemplo, guardar un archivo llamado `report` y una carpeta `report/0`).
+- **Seguridad en agentes y modelos**:
+  - Por defecto se bloquean las rutas de archivos elegidas por llamadas externas en agentes A2A (`FileUriPolicy`).
+  - Las llamadas a funciones sin argumentos en LiteLLM ahora envían `{}` en lugar de `null`.
+  - Los valores de enumeraciones que no son texto (como números en `IntEnum`) se convierten a texto para cumplir con el esquema que espera la API de Gemini.
+  - Corrección en la cancelación de conexiones MCP para no dejar conexiones abiertas colgadas.
+  - Optimización en `ask_data_agent` eliminando una petición previa redundante.
 
 ## Cosas útiles
-- Ejemplo de código para pedir confirmación antes de borrar datos con una herramienta SQL (`run_sql` con `DELETE`).
-- Ejemplo de nodo clasificador (`ClassifierNode`) para enrutar tickets según respuestas de opción múltiple o sí/no.
-- Documentación para usar la API de Decisiones de Gemini con clave de API (`GOOGLE_API_KEY` o `GEMINI_API_KEY`) o con Google Cloud (Vertex AI).
-- Herramientas de BigQuery para consultas SQL, pronósticos (`AI.FORECAST`), detección de anomalías y análisis de datos.
-- Código de Python para manejar sesiones en memoria y evitar guardar eventos duplicados.
-- Ejemplos para cerrar conexiones de MCP de forma segura.
+- **Exportación directa a servidores MCP**: Código útil si necesitas que tus agentes de IA expongan sus funciones a otros programas compatibles con MCP (como clientes de escritorio o editores).
+- **Compatibilidad con LiteLLM y OpenAI SDK 3.x**: Permite conectar no solo modelos de Google, sino también modelos locales u otros proveedores compatibles a través de LiteLLM.
+- **Manejo asíncrono y seguro de OAuth2**: Código de referencia probado en `src/google/adk/auth/` para gestionar autenticaciones de usuarios hacia APIs de terceros en entornos asíncronos (`asyncio`).
 
 ## Avisos
-- Requiere instalar Python y posiblemente librerías opcionales.
-- Algunas funciones necesitan una clave de API de Google (`GOOGLE_API_KEY` o `GEMINI_API_KEY`) o una cuenta de Google Cloud.
-- La API de Decisiones en Vertex AI está en vista previa y solo para proyectos autorizados.
-- En Vertex AI, la API de Decisiones solo funciona en las ubicaciones `global`, `us` y `eu`.
-- La versión 1.107.0 de `litellm` fue reportada como comprometida; no se debe usar.
-- La opción de índice de eventos es experimental y puede cambiar.
-- En Windows, ciertos nombres de archivo serán rechazados.
-- El material no muestra el tipo de licencia ni los costos exactos de los servicios de Google: sin confirmar.
+- **Costos de APIs**: Aunque la API de Gemini para desarrolladores ofrece un nivel gratuito con límites de uso, varias funciones avanzadas del repositorio están orientadas a Google Cloud (Vertex AI, BigQuery, Firestore) y pueden generar costos si se activan.
+- **Requisitos de versiones**: Requiere `gcsfs >= 2026.12.0` si se guarda en Google Cloud Storage y actualiza compatibilidad con `k8s-agent-sandbox >= 0.5`.
+- **Cambios que pueden romper código previo**: El clasificador ahora usa por defecto `gemini-decision-2` (lo que puede alterar umbrales previamente calibrados) y se marcaron funciones obsoletas como `@a2a_experimental`.
+- **Licencia**: Apache 2.0 (código abierto permisivo).
 
 ## ¿Sirve para sus proyectos?
-Sí. La herramienta es de código abierto y sirve para crear agentes de IA, conectores a APIs y automatizaciones en Python, lo que encaja con proyectos personales, apps web y automatizaciones. Sin embargo, usar APIs de Google como Gemini o BigQuery puede tener costos o requerir cuenta de Google Cloud, por lo que no todo es gratis.
-
-_(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_
+**Sí**, con reservas.
+- **Por qué sí**: Sirve si vas a desarrollar agentes en Python que automaticen tareas mediante llamadas a herramientas, conectores MCP o flujos con la API gratuita de Gemini (Google AI Studio) o modelos locales usando LiteLLM.
+- **Por qué con reservas**: Si tu objetivo es una arquitectura simple o ligera para apps web personales, esta librería añade bastante complejidad y abstracciones muy pensadas para la infraestructura empresarial de Google Cloud (Vertex AI), por lo que para proyectos pequeños puede resultar excesiva frente a alternativas más directas.
