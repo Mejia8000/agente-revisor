@@ -1,0 +1,11 @@
+- **media** · [google-gemini/gemini-cli](google-gemini_gemini-cli.md) — Actualización centrada en la seguridad que valida la integridad de las extensiones instaladas y evita fallos al recortar textos largos o no confiables.
+- **media** · [google/guava](google_guava.md) — Guava, una librería de Java de Google, recibió mejoras de seguridad en la deserialización, cambios en el manejo de caché y limpieza de código de pruebas.
+- **media** · [google/styleguide](google_styleguide.md) — Google actualizó su guía de estilo de TypeScript para explicar cuándo escribir los tipos de datos de forma explícita.
+- **baja** · [google/googletest](google_googletest.md) — GoogleTest agregó una opción para evitar que las pruebas de falla creen archivos de volcadura de memoria.
+- **media** · [NVIDIA/SkillSpector](NVIDIA_SkillSpector.md) — SkillSpector es un escáner de seguridad de NVIDIA que revisa habilidades de agentes de IA antes de instalarlas.
+- **baja** · [google/skills](google_skills.md) — El repositorio google/skills actualizó varias habilidades para Google Cloud (Apigee, GKE, TPU y Cloud Storage) con nuevos scripts, métricas y configuraciones de red.
+- **media** · [NVIDIA/NemoClaw](NVIDIA_NemoClaw.md) — NemoClaw es una herramienta de NVIDIA para instalar y ejecutar agentes de IA de forma segura con OpenShell, ahora con instalación por un comando y mejoras en credenciales y Kubernetes.
+- **alta** · [google/adk-python](google_adk-python.md) — Google actualizó su kit de herramientas de Python para crear agentes de IA, con mejoras en seguridad, velocidad y compatibilidad con Windows y servicios de Google.
+- **baja** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — MuJoCo, un simulador de física de Google DeepMind, recibió mejoras de velocidad, correcciones de errores y cambios en el manejo de materiales y contacto para archivos USD.
+- **baja** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — NVIDIA corrigió problemas de tiempo de espera en las pruebas automáticas de su framework Megatron-LM.
+- **baja** · [google/ax](google_ax.md) — Google cambió su herramienta AX para que solo cree recursos y no los actualice, renombrando el comando `ax apply` a `ax create`.

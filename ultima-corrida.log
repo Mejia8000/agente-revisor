@@ -2,28 +2,41 @@
   inicio_corrida = dt.datetime.utcnow().isoformat() + "Z"
 /home/runner/work/agente-revisor/agente-revisor/revisor.py:183: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   limite = (dt.datetime.utcnow() - dt.timedelta(days=14)).isoformat() + "Z"
-Por revisar: 15 | en cola total: 374
+Por revisar: 15 | en cola total: 377
+→ google-gemini/gemini-cli
+  429: espero 60s y reintento
 → google/guava
-→ google/styleguide
-  503: espero 60s y reintento
-  503: espero 120s y reintento
+  429: espero 60s y reintento
+  429: espero 120s y reintento
   Gemini falló: HTTP Error 429: Too Many Requests
-→ google/elephant-goldfish-model
+→ google/styleguide
+  429: espero 60s y reintento
+  429: espero 120s y reintento
+  Gemini falló: HTTP Error 429: Too Many Requests
+→ google/googletest
+  429: espero 60s y reintento
+  429: espero 120s y reintento
+  Gemini falló: HTTP Error 429: Too Many Requests
+→ google/langextract
+→ NVIDIA/SkillSpector
+  429: espero 60s y reintento
+  429: espero 120s y reintento
+  Gemini falló: HTTP Error 429: Too Many Requests
 → google/skills
   429: espero 60s y reintento
-  503: espero 120s y reintento
+  429: espero 120s y reintento
   Gemini falló: HTTP Error 429: Too Many Requests
 → NVIDIA/NemoClaw
   429: espero 60s y reintento
+  429: espero 120s y reintento
+  Gemini falló: HTTP Error 429: Too Many Requests
 → google/adk-python
+  429: espero 60s y reintento
+  429: espero 120s y reintento
+  Gemini falló: HTTP Error 429: Too Many Requests
 → google/fonts
-  429: espero 60s y reintento
-  429: espero 120s y reintento
-  Gemini falló: HTTP Error 429: Too Many Requests
+→ google/filament
 → NVIDIA/auto-ontology
-  429: espero 60s y reintento
-  429: espero 120s y reintento
-  Gemini falló: HTTP Error 429: Too Many Requests
 → google-deepmind/mujoco
   429: espero 60s y reintento
   429: espero 120s y reintento
@@ -32,20 +45,8 @@ Por revisar: 15 | en cola total: 374
   429: espero 60s y reintento
   429: espero 120s y reintento
   Gemini falló: HTTP Error 429: Too Many Requests
-→ google/libphonenumber
-  429: espero 60s y reintento
-  429: espero 120s y reintento
-  Gemini falló: HTTP Error 429: Too Many Requests
-→ google-gemini/cookbook
-  429: espero 60s y reintento
-  429: espero 120s y reintento
 → google/ax
   429: espero 60s y reintento
   429: espero 120s y reintento
   Gemini falló: HTTP Error 429: Too Many Requests
-→ NVIDIA/TensorRT-LLM
-  429: espero 60s y reintento
-  429: espero 120s y reintento
-  Gemini falló: HTTP Error 429: Too Many Requests
-→ google/brotli
-Pendientes en cola: 359
+Pendientes en cola: 362
