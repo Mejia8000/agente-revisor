@@ -12,3 +12,17 @@
 - **baja** · [NVIDIA/TensorRT-LLM](NVIDIA_TensorRT-LLM.md) — TensorRT-LLM de NVIDIA optimiza la inferencia de modelos de lenguaje en GPUs NVIDIA y sus cambios recientes abarcan kernels de cuantización, decodación especulativa, generación de video y compilación.
 - **media** · [google/or-tools](google_or-tools.md) — Google actualizó las validaciones de su librería OR-Tools para .NET, enfocándose en problemas de rutas y asignaciones.
 - **media** · [google/guice](google_guice.md) — Guice es un framework gratuito de Java para inyección de dependencias que se actualizó con mejoras de velocidad y seguridad en rutas web.
+- **baja** · [google/guava](google_guava.md) — Google Guava deshizo un cambio interno que protegía su sistema de caché contra ataques de saturación por colisiones de claves (hash flooding).
+- **baja** · [google/elephant-goldfish-model](google_elephant-goldfish-model.md) — Se añadió un script de pruebas para evaluar y calificar automáticamente (y sin conexión a internet) las decisiones que toman los agentes de software.
+- **media** · [google/skills](google_skills.md) — El repositorio de Google "skills" agregó una herramienta para revisar cumplimiento de Google Cloud, un agente para mover datos y actualizó sus complementos para desarrolladores.
+- **baja** · [NVIDIA/NemoClaw](NVIDIA_NemoClaw.md) — NVIDIA NemoClaw renueva su asistente de configuración en terminal con animaciones y atajos, actualiza su telemetría a la versión 6.0 y mejora el diagnóstico de pruebas.
+- **media** · [google/adk-python](google_adk-python.md) — Actualización del marco de agentes de Google que añade soporte para llamadas a herramientas con DeepSeek-V3.1, automatiza la autenticación OAuth2 de servidor y optimiza el guardado en bases de datos.
+- **baja** · [google/fonts](google_fonts.md) — Google Fonts actualizó sus pruebas automáticas para enviar reportes de fuentes a GitHub sin que se corten por ser demasiado largos.
+- **media** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — MuJoCo es un simulador de física de código abierto que agregó funciones para despertar objetos, partículas 0D con adhesión, secciones SDF y cambios en su API de renderizado y Python.
+- **baja** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — Herramienta avanzada de NVIDIA para entrenar y ajustar modelos gigantes de IA en grandes clústeres de tarjetas gráficas empresariales.
+- **baja** · [google-gemini/cookbook](google-gemini_cookbook.md) — Pequeñas correcciones de texto, enlaces rotos y nombres de variables en ejemplos de código de Gemini.
+- **baja** · [google/ax](google_ax.md) — Corrección en la documentación para usar el comando `ax apply` en la versión v0.4.0 y actualización interna de la librería que procesa archivos YAML.
+- **baja** · [NVIDIA/TensorRT-LLM](NVIDIA_TensorRT-LLM.md) — Sistema de NVIDIA para optimizar y ejecutar modelos de lenguaje propios a máxima velocidad en tarjetas gráficas NVIDIA.
+- **baja** · [google/or-tools](google_or-tools.md) — Google OR-Tools agrega el algoritmo "sifting" a su optimizador lineal Glop, mejora el enrutamiento con CP-SAT y añade validaciones en Python.
+- **baja** · [google/oss-fuzz](google_oss-fuzz.md) — Actualización de pruebas de seguridad automatizadas (fuzzing) para bibliotecas de OpenBMC, nsmd y Assimp dentro de la plataforma OSS-Fuzz de Google.
+- **baja** · [NVIDIA/cosmos](NVIDIA_cosmos.md) — Actualización del entorno de modelos físicos de NVIDIA que mejora la ayuda de coordenadas en consola, permite reanudar tareas de inferencia y ajusta la compatibilidad con controladores gráficos.

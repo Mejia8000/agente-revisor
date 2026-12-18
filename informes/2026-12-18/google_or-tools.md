@@ -1,41 +1,31 @@
 # google/or-tools
 
-_Se revisaron los cambios: 1 commits, 4 archivos._
+_Se revisaron los cambios: 11 commits, 30 archivos._
 
-EN UNA LÍNEA: Google actualizó las validaciones de su librería OR-Tools para .NET, enfocándose en problemas de rutas y asignaciones.
-UTILIDAD: media
+EN UNA LÍNEA: Google OR-Tools agrega el algoritmo "sifting" a su optimizador lineal Glop, mejora el enrutamiento con CP-SAT y añade validaciones en Python.
+
+UTILIDAD: Baja (para los proyectos descritos).
 
 ## Qué es
-Hechos:
-- OR-Tools es una colección de herramientas de Google para investigación de operaciones (optimización, rutas, programación).
-- El repositorio tiene 14.683 estrellas.
-- El cambio más reciente mostrado es un rework de la parte de .NET (C#) del módulo de routing.
+Es una biblioteca de código abierto creada por Google para resolver problemas matemáticos complejos: optimización combinatoria, programación lineal (LP), problemas de rutas de vehículos (VRP) y programación por restricciones (CP-SAT). Cuenta con soporte para C++, Python, Java y .NET.
 
 ## Qué cambió
-Hechos:
-- Se agregaron pruebas en C# que rechazan soluciones iniciales parciales, sin valores asignados o con índices fuera de rango en la función SolveModelWithSat.
-- Se agregaron controles para lanzar InvalidOperationException si se llaman funciones como AddResourceGroup, AddDisjunction, AssignmentToRoutes o CompactAssignment antes o después de cerrar el modelo, según corresponda.
-- Se agregó la función CheckAssignmentRoutesBound para verificar que una asignación de rutas pertenezca al solucionador correcto, que sus índices estén dentro del rango y que no tenga ciclos.
-- Se corrigió la validación de índices en IndexManager para lanzar error cuando un índice está fuera de rango.
-- Se eliminaron directivas que exponían ciertas funciones a C# (AddResourceGroup, SetMaximumNumberOfActiveVehicles, SetPickupAndDeliveryPolicyOfAllVehicles).
-- Se hicieron cambios menores de formato en el código de envoltura para C#.
-
-Suposiciones:
-- Estos cambios hacen que la librería sea más segura al evitar errores comunes al usar .NET (sin confirmar).
-- El rework de .NET está listo para usarse en proyectos reales (sin confirmar).
+- **Nuevo algoritmo "sifting" en Glop:** Se implementó una técnica de generación de columnas para resolver problemas lineales donde hay muchísimas más variables que restricciones (matrices muy anchas). Incluye parámetros nuevos de configuración en Protobuf.
+- **Enrutamiento (VRP) con CP-SAT:** Se rediseñó la integración de restricciones de disyunción y penalizaciones en modelos homogéneos, y se corrigió el cálculo de cotas inferiores del objetivo (`inner_objective_lower_bound`).
+- **Validaciones en Python:** Las funciones `new_var_series` y `new_int_var_series` ahora comprueban elemento por elemento que el límite inferior no sea mayor que el superior, lanzando un error claro (`ValueError`) si no es válido.
+- **Corrección en FlatZinc:** Se cambió el tipo del valor derecho (`rhs`) a entero de 64 bits (`int64_t`) para evitar posibles desbordamientos de datos.
+- **Sistema de compilación y limpieza:** Ajustes en CMake para exportar símbolos (`OR_MATH_OPT_EXPORT`), soporte actualizado de dependencias como HiGHS (1.16.1) y nuevas funciones matemáticas de bajo nivel (`TwoAdicValuation`).
 
 ## Cosas útiles
-- Ejemplos de código de prueba en C# que muestran cómo usar SolveModelWithSat y cómo capturar excepciones como ArgumentException e InvalidOperationException.
-- Lógica de validación de asignaciones de rutas que se puede reutilizar para evitar ciclos o índices inválidos en proyectos propios.
-- Funciones de envoltura (wrapper) para conectar C++ con C#.
+- **Herramienta gratuita y abierta:** Todo el código y los algoritmos son gratuitos.
+- **Validación en Python:** Si usas la biblioteca en Python, la validación temprana de límites en series (`lower_bound <= upper_bound`) ayuda a detectar fallos antes de ejecutar el optimizador.
 
 ## Avisos
-- Se requiere conocimiento de C# y .NET para usar estos cambios.
-- Es una librería de optimización operativa, no un modelo de inteligencia artificial generativa.
-- Algunas funciones solo se pueden llamar antes o después de cerrar el modelo; usarlas en el momento incorrecto genera una excepción.
-- Este material no muestra información sobre licencia, costos ni límites de uso.
+- **Licencia:** Apache 2.0 (permite uso comercial y privado sin costo).
+- **No es IA generativa:** No incluye modelos de lenguaje (LLMs), visión artificial ni conectores a APIs externas de IA. Es software puramente matemático y algorítmico.
+- **Requisitos técnicos:** Para compilar desde fuentes requiere C++ moderno, CMake o Bazel, y dependencias externas de optimización matemática.
+- **Límites:** El nuevo método *sifting* se activa automáticamente sólo bajo ciertas dimensiones mínimas (por defecto: al menos 50 filas, 5000 columnas y una proporción de 18 columnas por fila).
 
 ## ¿Sirve para sus proyectos?
-No. Los proyectos descritos se centran en IA gratis, conectores a APIs, modelos propios, apps web y automatizaciones generales. OR-Tools sirve para optimizar rutas y logística, no para IA ni conectores de IA. Solo sería útil si una automatización necesita específicamente planificar rutas o asignar recursos.
-
-_(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_
+**No.** 
+Sus proyectos están orientados a inteligencia artificial gratuita (APIs de LLMs, modelos propios), aplicaciones web y automatizaciones. OR-Tools no ofrece herramientas para conectar APIs de IA ni ejecutar modelos de aprendizaje automático. Solo le serviría si dentro de su aplicación web o automatización necesitara resolver un problema muy específico de logística (rutas óptimas de camiones, horarios de personal o empaquetado de objetos).

@@ -1,71 +1,29 @@
 # google/ax
 
-_Se revisaron los cambios: 4 commits, 32 archivos._
+_Se revisaron los cambios: 2 commits, 27 archivos._
 
-EN UNA LÍNEA: Google publicó cambios en ax, su sistema gratuito para organizar tareas de agentes de IA, ahora con control de versiones de la base de datos PostgreSQL y un ejemplo de auto-reparación con verificación independiente.
+EN UNA LÍNEA: Corrección en la documentación para usar el comando `ax apply` en la versión v0.4.0 y actualización interna de la librería que procesa archivos YAML.
 
-UTILIDAD: alta
+UTILIDAD: Baja
 
 ## Qué es
-Hechos:
-- ax es un runtime de código abierto de Google para orquestar agentes de IA (Agent Executor).
-- El repositorio tiene más de 15 000 estrellas en GitHub.
-- Usa PostgreSQL para guardar tareas, espacios de trabajo, puertas de enlace, modelos, sesiones y eventos.
-- Se puede ejecutar localmente con "ax local start" o en clústeres Kubernetes.
-- Los archivos nuevos tienen licencia Apache 2.0, que permite usar y modificar el código gratis.
-
-Suposiciones:
-- Es un proyecto oficial de Google mantenido activamente (sin confirmar).
-- Es apto para uso en producción (sin confirmar).
+Es un sistema de Google de código abierto llamado Agent Executor (AX), programado en Go, que sirve como entorno para orquestar y ejecutar agentes de inteligencia artificial dentro de contenedores y clústeres locales (como Kubernetes/kind).
 
 ## Qué cambió
-Hechos:
-- Se agregó un ejemplo de referencia llamado "verifier" donde un agente escribe código y otro agente independiente lo verifica en un entorno aislado, con reintentos hasta que pasa.
-- La base de datos PostgreSQL ahora usa migraciones versionadas con la herramienta Goose. Cada cambio se guarda en un archivo SQL con número (por ejemplo, 000001_initial.sql).
-- Se agregó una tabla schema_compat para indicar la versión mínima de ax-server que puede usar la base de datos.
-- ax-server tiene un nuevo comando "ax-server migrate" para aplicar migraciones sin límite de tiempo, aparte del inicio normal que espera máximo un minuto.
-- Se agregaron pruebas automáticas para verificar que una versión nueva y la anterior pueden usar la misma base de datos (rollback y roll-forward).
-- Se agregaron scripts de revisión (hack/verify-migrations.sh y hack/test-postgres-rollback.sh) que se ejecutan en GitHub Actions.
-- Se agregó un sondeo de inicio (startupProbe) en Kubernetes para que no detengan el servidor mientras aplica migraciones.
-- Se actualizaron archivos de configuración (go.mod, Makefile, AGENTS.md, documentación).
-
-Suposiciones:
-- Los cambios ya están fusionados en la rama principal (sin confirmar).
-- Todas las pruebas nuevas pasan en el entorno de Google (sin confirmar).
+- **Cambio de comando:** En la documentación y en los scripts de prueba se aclara que en la versión `v0.4.0` se debe usar `ax apply` en lugar de `ax create`.
+- **Actualización interna:** Se cambió la librería de programación que lee y procesa archivos YAML (pasó de `gopkg.in/yaml.v3` a `go.yaml.in/yaml/v4`).
+- **Pruebas añadidas:** Se incorporaron pruebas automáticas para verificar que los textos de varias líneas dentro de archivos YAML se procesen correctamente al definir tareas.
 
 ## Cosas útiles
-Hechos:
-- Ejemplo reutilizable en examples/verifier: archivos YAML para workspace, tarea, gateway y un script run.sh que muestra cómo hacer auto-reparación con verificación oculta.
-- Código de migración de PostgreSQL en internal/store/postgres/migrations que se puede estudiar o adaptar.
-- Scripts de prueba de rollback y verificación de migraciones en hack/.
-- Licencia Apache 2.0, por lo que se puede usar y modificar gratis.
-- El ejemplo usa la API de Gemini a través de un Gateway que inyecta la clave desde un secreto de Kubernetes.
-
-Suposiciones:
-- El código de ejemplo se puede copiar para proyectos personales sin pagar a Google (salvo el uso de la API de Gemini, sin confirmar costos).
-- Las herramientas de migración sirven para otros proyectos que usen PostgreSQL y Go (sin confirmar).
+- **Scripts y ejemplos:** Incluye scripts para instalación local (`install.sh`) y archivos de ejemplo en YAML para definir tareas.
+- **Herramienta visual:** Se menciona una aplicación de escritorio llamada AX Studio para gestionar tareas sin usar la terminal (su funcionamiento exacto queda *sin confirmar* en este cambio).
+- *Nota:* En esta actualización no se incluyen modelos de IA gratis ni conectores nuevos para APIs.
 
 ## Avisos
-Hechos:
-- Requiere PostgreSQL para ax-server.
-- El inicio de ax-server falla si las migraciones tardan más de un minuto; entonces hay que ejecutar "ax-server migrate" por separado.
-- Las migraciones solo avanzan hacia adelante; no se pueden deshacer con una migración "down".
-- No se debe editar ni borrar una migración ya fusionada; los errores se corrigen con una migración nueva.
-- El ejemplo de verifier necesita una clave de API de Gemini y un clúster de ax en ejecución (por ejemplo, "ax local start").
-- Los límites del ejemplo son 16 KiB para spec.config y 31 KiB para la tarea codificada.
-- La documentación dice que las versiones N y N+1 pueden compartir la base de datos, pero se debe actualizar una versión a la vez.
-
-Suposiciones:
-- Puede haber costos al usar la API de Gemini según el uso (sin confirmar precios).
-- No está claro si ax-server funciona sin Kubernetes en entornos de producción (sin confirmar).
-- La compatibilidad de versiones anteriores no está garantizada para todos los casos posibles (sin confirmar).
+- **Requisitos de máquina:** Para usarlo de forma local necesitas Docker o Podman activo, sistema Linux (versión de kernel 6.8 o superior) y un mínimo de 4 GB de RAM (se recomiendan 6 GB).
+- **Riesgo de confusión con comandos:** Si usas la versión `v0.4.0`, seguir tutoriales viejos que usen `ax create` fallará o dará error; debes escribir `ax apply`.
+- **Costos y licencia:** El código es abierto y gratuito para descargar, pero la licencia exacta de este proyecto queda *sin confirmar* en este texto.
 
 ## ¿Sirve para sus proyectos?
-Sí.
-Por qué:
-- Es gratuito y de código abierto (Apache 2.0), adecuado para proyectos personales con IA.
-- El ejemplo de verifier es directamente reutilizable para conectores a APIs y automatizaciones que necesiten revisar el trabajo de un agente.
-- Las migraciones de PostgreSQL ayudan a guardar estado de automatizaciones y apps web sin perder datos al actualizar.
-- Requiere saber usar PostgreSQL y, para desplegar en la nube, Kubernetes; puede ser complejo si solo se busca algo muy simple.
-
-_(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_
+**No.**
+Para proyectos personales de automatizaciones simples, páginas web o conexiones directas a APIs de IA gratuitas, esta herramienta añade demasiada complicación innecesaria. Exige instalar Docker, configurar clústeres locales y consume bastante memoria RAM (4 a 6 GB). Además, los cambios de esta actualización son solo ajustes técnicos de mantenimiento interno.

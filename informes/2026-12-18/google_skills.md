@@ -1,41 +1,57 @@
 # google/skills
 
-_Se revisaron los cambios: 4 commits, 40 archivos._
+_Se revisaron los cambios: 4 commits, 22 archivos._
 
-EN UNA LÍNEA: Google agregó una skill para solucionar problemas de Artifact Registry y actualizó varias skills y plugins de su repositorio público de habilidades para agentes.
-
+EN UNA LÍNEA: El repositorio de Google "skills" agregó una herramienta para revisar cumplimiento de Google Cloud, un agente para mover datos y actualizó sus complementos para desarrolladores.
 UTILIDAD: media
 
 ## Qué es
-Hecho: Es el repositorio público google/skills de Google, con 26 210 estrellas, que contiene "Agent Skills" para productos y tecnologías de Google.
-Hecho: Incluye skills para Google Cloud, Google Ads, Google Health y Google Home, con archivos de configuración para asistentes de IA como Claude, Codex, MCP y Gemini.
-Suposición (sin confirmar): Ninguna necesaria a partir del material.
+Hechos:
+- Es un repositorio público llamado google/skills con 26 231 estrellas.
+- Su descripción dice que contiene "habilidades" (skills) para productos y tecnologías de Google.
+- Incluye una nueva skill llamada Assured Workloads Violation Assessor, que solo lee (no cambia nada) y revisa violaciones de cumplimiento en Google Cloud.
+- Incluye un nuevo complemento llamado Data Analytics Migration Agent (versión 0.1.0) para mover almacenes de datos a Google Data Cloud (BigQuery, Spark, Airflow y Lakehouse Catalog).
+- Incluye actualizaciones al complemento google-cloud-developer (versión 1.1.26) con avisos de privacidad y términos de servicio de Google Cloud.
+- Incluye una corrección en la skill de observabilidad de redes de Google Cloud (Cloud Armor).
+
+Suposiciones:
+- sin confirmar: que este es un repositorio oficial de Google (las direcciones web y la descripción lo sugieren, pero el material no lo dice explícitamente).
 
 ## Qué cambió
-Hecho: Se agregó la skill artifact-registry-troubleshooting para diagnosticar fallos de Google Cloud Artifact Registry (errores de autenticación, permisos, imágenes, paquetes y políticas de limpieza).
-Hecho: Se registró el plugin data-analytics-migration-agent en los manifiestos del marketplace, vinculado al repositorio GoogleCloudPlatform/data-analytics-migration-agent versión 0.1.0.
-Hecho: Se actualizó la skill google-ads-api-account-diagnostics (versión 1.0.5) para enfocarse en la API pública de Google Ads y el Google Ads MCP Server.
-Hecho: Se actualizó la skill finding-google-skills (versión 1.2.0) para guardar archivos descargados en carpetas temporales antes de leerlos y mejorar el manejo de errores.
-Hecho: Se subieron versiones de los plugins google-cloud-developer (1.1.25), google-health-developer (1.0.2) y google-home-developer (1.0.2).
-Suposición (sin confirmar): Que los cambios de versión en los plugins no traen cambios funcionales importantes más allá de lo mostrado en el material.
+Hechos:
+- Se agregó la skill Assured Workloads Violation Assessor con scripts de Python, plantillas de reporte y reglas de filtrado.
+- Se agregó el submódulo data-analytics-migration-agent en la carpeta de complementos de datos.
+- Se actualizaron varios archivos del complemento google-cloud-developer: versión de 1.1.25 a 1.1.26, enlaces de privacidad y términos, y una sección "Privacy" en los archivos README.
+- Se corrigió la sintaxis de Cloud Armor en la skill de redes: ahora usa comparaciones explícitas (por ejemplo, método igual a POST) en lugar de un operador de lista no soportado.
+
+Suposiciones:
+- sin confirmar: que los cambios funcionan igual en todas las versiones de Google Cloud.
 
 ## Cosas útiles
-Hecho: Skill finding-google-skills con ejemplos de código en bash y PowerShell para buscar en el catálogo de Google usando curl, jq y mktemp.
-Hecho: Skill artifact-registry-troubleshooting con comandos gcloud, lectura de registros de auditoría, verificación de IAM y guías para Docker, Helm, pip, npm, Maven, apt y yum.
-Hecho: Script lint_cleanup_policy.py para validar archivos JSON de políticas de limpieza de Artifact Registry sin usar internet.
-Hecho: Plugins con configuración MCP para conectar a servidores de Google Cloud, Google Health y Google Home.
-Hecho: Todo está en un repositorio público de GitHub.
+Hechos:
+- Dos scripts de Python incluidos: fetch_violations.py y summarize_violations.py. Usan solo librerías estándar de Python (no se necesitan paquetes externos).
+- Ejemplos de comandos gcloud y llamadas a la API pública de Assured Workloads.
+- Plantillas de reporte para mostrar scorecards de cumplimiento y detalles de una violación específica.
+- Complementos y conectores para servicios de Google Cloud como Cloud SQL, Firestore, Dataproc, BigQuery, Cloud Run, GKE y Gemini.
+
+Suposiciones:
+- sin confirmar: que los scripts se pueden copiar y usar sin cambios en cualquier computadora.
 
 ## Avisos
-Hecho: La skill de Artifact Registry requiere Google Cloud CLI (gcloud) versión 595.0.0.
-Hecho: Requiere autenticación con gcloud y habilitar la API artifactregistry.googleapis.com.
-Hecho: Algunos cambios requieren aprobación explícita del usuario antes de aplicarse.
-Hecho: Los plugins de Google Cloud Developer, Health y Home usan claves de API en sus cabeceras (por ejemplo DEVELOPERKNOWLEDGE_API_KEY).
-Hecho: La skill de Artifact Registry no cubre Artifact Analysis, fallos de Cloud Build, errores de ejecución de pods de GKE ni diseño de CI/CD.
-Suposición (sin confirmar): Que el repositorio es gratuito, porque no se muestra una licencia en el material.
-Suposición (sin confirmar): Que usar los servicios de Google Cloud puede generar costos, aunque el material no detalla precios.
+Hechos:
+- La skill de cumplimiento requiere instalar Google Cloud CLI (gcloud), curl y Python 3.9 o superior.
+- Requiere iniciar sesión con gcloud (gcloud auth login) o usar una cuenta de servicio.
+- Requiere un proyecto de Google Cloud con cuenta de facturación activa y la API assuredworkloads.googleapis.com habilitada.
+- Requiere permisos: rol assuredworkloads.viewer en la organización y rol serviceusage.serviceUsageConsumer en el proyecto de facturación.
+- Es de solo lectura: no corrige ni acepta violaciones.
+- Hay dos formas de ver las violaciones (Assured Workloads y Data Boundary) con regiones distintas (45 y 39 regiones).
+- El complemento google-cloud-developer usa una clave de API (DEVELOPERKNOWLEDGE_API_KEY) para su servidor de conocimiento.
+- Leer violaciones no se factura según el material, pero se necesita un proyecto con facturación activa. Otros servicios de Google Cloud pueden tener costo.
+
+Suposiciones:
+- sin confirmar: que no hay costo por usar los scripts o complementos en sí (solo posible costo de los servicios de Google Cloud subyacentes).
 
 ## ¿Sirve para sus proyectos?
-Sí, con condiciones. Sirve si sus proyectos personales, apps web o automatizaciones se conectan a APIs de Google (como Google Ads, Artifact Registry, Cloud o Home) y pueden usar una cuenta de Google Cloud. No es completamente gratis porque depende de servicios de Google Cloud que pueden cobrar por uso, y requiere configurar claves de API y autenticación.
+No. Requiere cuenta de Google Cloud, proyecto con facturación, CLI gcloud y permisos de administrador, por lo que no es una herramienta de inteligencia artificial gratis sin cuenta de nube. Puede ser útil solo si ya usan Google Cloud y necesitan revisar cumplimiento, migrar datos o automatizar tareas en esa nube.
 
 _(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_

@@ -1,44 +1,46 @@
 # google-deepmind/mujoco
 
-_Se revisaron los cambios: 26 commits, 58 archivos._
+_Se revisaron los cambios: 26 commits, 155 archivos._
 
-EN UNA LÍNEA: MuJoCo recibió 26 commits que mejoran su motor de física, el visor web Studio, el soporte para Windows (MinGW) y el filtrado de objetos durmientes.
-UTILIDAD: alta
+EN UNA LÍNEA: MuJoCo es un simulador de física de código abierto que agregó funciones para despertar objetos, partículas 0D con adhesión, secciones SDF y cambios en su API de renderizado y Python.
+
+UTILIDAD: media
 
 ## Qué es
-MuJoCo es un simulador de física de propósito general para dinámica de múltiples articulaciones con contacto. Incluye motor en C/C++, enlaces para Python, aceleración en GPU con MuJoCo Warp y un visor web llamado Studio.
+- MuJoCo es un simulador de física de propósito general para dinámica con contacto (hecho del material).
+- Es desarrollado por Google DeepMind (hecho).
+- El repositorio tiene 19,077 estrellas (hecho).
+- Incluye enlaces para Python y C++ (hecho).
+- Los archivos nuevos mostrados tienen licencia Apache 2.0 (hecho).
+- (sin confirmar) Es adecuado para proyectos de robótica o IA que necesiten simulación física realista.
 
 ## Qué cambió
-Hechos del material:
-- 26 commits desde la última revisión.
-- Se agregaron fuerzas de adhesión para contactos flexibles y fuerzas pasivas balanceadas.
-- Se corrigió el escalado de distancia y la verificación de duplicados en ccd_hfield_kernel.
-- El visor web Studio ahora registra activos pre-cargados (MEMFS), descarga modelos por partes con chunking equilibrado y valida tamaños de fragmentos HTTP.
-- Se agregaron materiales PBR tipo cubemap (pbr_cube, pbr_cube_transparent, pbr_cube_reflect) para metalicidad y rugosidad escalar.
-- Se corrigieron errores de compilación en MinGW.
-- Se optimizó la detección de contactos IPC con pre-culling por AABB barrido y extracción perezosa de vértices y aristas de geométricas estáticas (se afirma hasta 2.01x más rápido en escenas densas estáticas: sin confirmar).
-- Se filtran objetos flexibles y tendones durmientes en el integrador discreto y en el cálculo de fuerzas.
-- Se validan y limitan las cajas envolventes (AABB) al cargar mallas SDF definidas por el usuario.
-- Se actualizó la documentación de devoluciones de llamada (callbacks) de mjwarp.
-- Se agregaron pruebas nuevas para colisiones continuas, IPC, sueño de objetos y mallas SDF.
+- Se agregó la función `mj_wake` para despertar objetos dormidos en la simulación en el siguiente paso de posición (hecho).
+- Se agregaron partículas 0D (`dim="0"`) con colisión de esfera y adhesión tipo Mohr-Coulomb (hecho).
+- Se cambió la API de renderizado: ahora se usa `mjrfRenderOpts` por solicitud y se eliminaron funciones antiguas como `mjrf_configureSceneFromModel` y `mjrf_setSceneMsaa` (hecho).
+- Se renombró `mjVIS_SDFITER` a `mjVIS_SDF` y se agregó visualización de sección transversal SDF con eje, posición y opacidad (hecho).
+- El solucionador PGS es un poco más rápido (~1.8 % a 2.5 %) (hecho).
+- Se agregó el ejemplo `sand_castle.xml` y soporte para partículas 0D en MJWarp/GPU (hecho).
+- En Python, `sysid.SignalTransform` ahora usa `target="predicted"` por defecto en lugar de `"both"` (hecho).
+- Se eliminó el alias `websockets` de la construcción de PyPI (hecho).
+- (sin confirmar) Estos cambios requieren saber programar en C++ o Python para usarlos.
+- (sin confirmar) El rendimiento de GPU reportado en H100 no se garantiza en otro hardware.
 
 ## Cosas útiles
-- Código fuente en C/C++ y Python (reutilizable).
-- Enlaces oficiales para Python (mujoco) y MuJoCo Warp (GPU).
-- Visor web Studio para apps web.
-- Ejemplos de código en la carpeta test/.
-- Materiales Filament PBR (pbr_cube, pbr_cube_transparent, pbr_cube_reflect).
-- Archivo de prueba para mallas SDF (test/render/testdata/pbr_cube.xml).
+- Función `mj_wake` para C y Python (hecho).
+- Ejemplos de modelos: `pour.xml` y `sand_castle.xml` (hecho).
+- Bindings de Python para MuJoCo (hecho).
+- Ejemplo de código `filament_multiopts.py` para renderizado con varias opciones (hecho).
+- Visualización de secciones SDF en MuJoCo Studio (hecho).
+- Código bajo licencia Apache 2.0, gratis para usar (hecho de los encabezados de archivo).
 
 ## Avisos
-- Requiere compilar con CMake o Bazel para usar desde C++.
-- Algunos cambios son específicos de MinGW (Windows) y pueden no aplicar en otros sistemas.
-- El visor web Studio depende de Emscripten/WASM.
-- La licencia general del repositorio no se muestra completa en el material; los archivos nuevos tienen encabezado Apache 2.0 (sin confirmar para todo el repositorio).
-- Los cambios en el núcleo de colisiones (IPC/CCD) pueden cambiar el comportamiento de simulaciones existentes; se recomienda probar antes de actualizar.
-- No se mencionan costos de uso (software de código abierto).
+- Hay cambios que rompen la compatibilidad con versiones anteriores (breaking changes) en renderizado y `sysid` (hecho).
+- No es una herramienta para crear apps web ni conectores de API por sí sola (sin confirmar).
+- Algunos límites de buffers en MJWarp pueden necesitar ajuste manual, como `nconmax`, `njmax` y `njmax_nnz` (hecho del material).
+- No se mencionan costos de licencia, pero el hardware GPU usado en los benchmarks (H100) es caro (sin confirmar que sea necesario para usar el software).
 
 ## ¿Sirve para sus proyectos?
-Sí. Sirve para proyectos personales con IA gratis, apps web y automatizaciones porque tiene enlaces oficiales para Python, un visor web (Studio) y es software de código abierto. Se puede usar para conectores a APIs y modelos propios de física o IA.
+- No. Sus proyectos son personales con IA gratis, conectores a APIs, apps web y automatizaciones. MuJoCo es un simulador de física, no un conector de APIs ni una herramienta para apps web. Solo sería útil si sus proyectos de IA necesitan simulación física realista (sin confirmar que sea su caso).
 
 _(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_

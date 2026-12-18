@@ -1,36 +1,35 @@
 # google/adk-python
 
-_Se revisaron los cambios: 28 commits, 171 archivos._
+_Se revisaron los cambios: 5 commits, 20 archivos._
 
-EN UNA LÍNEA: Actualización menor (v2.17.1) del framework de agentes de Google que corrige el manejo de nombres de modelos Gemini, propagación de sesiones a LiteLLM y limpieza de credenciales en registros.
+EN UNA LÍNEA: Actualización del marco de agentes de Google que añade soporte para llamadas a herramientas con DeepSeek-V3.1, automatiza la autenticación OAuth2 de servidor y optimiza el guardado en bases de datos.
+
 UTILIDAD: Media
 
 ## Qué es
-Es el SDK oficial en Python de Google para crear, evaluar y desplegar agentes de inteligencia artificial avanzados, con soporte para múltiples modelos (Gemini, OpenAI, Anthropic, LiteLLM), llamadas a herramientas (tools) y flujos de trabajo (workflows).
+Es un conjunto de herramientas de código abierto en Python creado por Google (Agent Development Kit o ADK) para diseñar, evaluar y desplegar agentes de inteligencia artificial mediante código, gestionando sesiones, llamadas a herramientas y flujos de trabajo.
 
 ## Qué cambió
-- **Soporte de nombres Gemini sin versión:** Nombres directos como `gemini-flash-latest` ahora se reconocen automáticamente como modelos modernos y reciben la configuración adecuada de pensamiento/razonamiento (`thinking_level`).
-- **Trazabilidad en LiteLLM:** Envía automáticamente el ID de sesión de ADK (`x-litellm-session-id`) a proxies de LiteLLM para poder correlacionar llamadas.
-- **Corrección de conteo de tokens:** Evita duplicar el conteo de tokens de razonamiento (`reasoning_tokens`) en las respuestas recibidas a través de LiteLLM.
-- **Seguridad en logs y telemetría:** Se ocultan automáticamente contraseñas, claves privadas y credenciales en nombres de variables en formato camelCase (como `apiKey`) en BigQuery y logs de depuración.
-- **Herramientas y MCP:**
-  - Evita bloqueos en llamadas a servidores MCP si el transporte falla a mitad de una llamada.
-  - La herramienta `load_mcp_resource` ahora respeta la confirmación del usuario si está configurada.
-  - Se corrigió la integración con LangChain para que las herramientas estándar no soliciten configuraciones no deseadas al modelo.
-- **Compatibilidad con esquemas JSON:** Respeta los valores que pueden ser nulos (`nullable`) al interactuar con proveedores externos como OpenAI o Anthropic.
-- **Normalización en Windows:** Protege el guardado de archivos frente a nombres reservados de dispositivos (como `NUL`, `CON`) o nombres terminados en punto o espacio.
+- **Autenticación OAuth2 desatendida:** Al conectar con APIs externas mediante OpenAPI que usan el flujo de credenciales de cliente (`client_credentials`), el sistema ya no pide confirmación interactiva al usuario; obtiene y renueva el token directamente en segundo plano. Además, oculta la clave secreta (`client_secret`) al guardarla.
+- **Soporte de herramientas para DeepSeek-V3.1:** El conector con LiteLLM ahora puede leer el formato específico de llamadas a herramientas que utiliza DeepSeek-V3.1 y maneja mejor los errores si aparecen caracteres especiales o textos incompletos dentro del JSON.
+- **Guardado en base de datos en una sola transacción:** La clase `DatabaseSessionService` ahora procesa listas de eventos por lotes (`append_events`) dentro de una única transacción SQL en lugar de hacer una por cada evento. Si falla la escritura o la sesión cambió en el almacenamiento, se cancela todo el lote para no dejar datos corruptos.
+- **Emisión de eventos en funciones de respuesta (callbacks):** Si un callback (`before_agent_callback` o `after_agent_callback`) solo define acciones (como detener el ciclo con `escalate` o pasar el control a otro agente), ahora se emite el evento correspondiente aunque no devuelva texto ni modifique variables.
+- **Relleno automático de URLs en OpenAPI:** Al procesar especificaciones de APIs con direcciones que tienen variables (por ejemplo `{region}` o `{basePath}`), el sistema las sustituye automáticamente por los valores por defecto configurados en la especificación.
 
 ## Cosas útiles
-- **Conectores y modelos:** Conexión estandarizada a modelos de Google (Gemini), Anthropic (Claude), OpenAI y cualquier modelo servido mediante LiteLLM Proxy.
-- **Patrón de configuración extensible:** Nueva guía en la documentación interna para definir clases base con argumentos de tipo `config: MethodConfig | None = None` para evitar errores al extender servicios como bases de datos de sesiones o memoria.
+- **Compatibilidad con modelos abiertos/económicos:** El analizador de LiteLLM ahora interpreta correctamente las llamadas a funciones de DeepSeek-V3 y DeepSeek-V3.1.
+- **Conectores a APIs sin costo adicional:** El módulo `OpenApiSpecParser` y `RestApiTool` permiten enlazar cualquier API web externa usando su archivo de especificación OpenAPI.
+- **Persistencia local gratis:** Puedes guardar las sesiones y estados de tus agentes en SQLite local mediante `DatabaseSessionService('sqlite+aiosqlite:///...')` sin necesidad de pagar por bases de datos en la nube.
 
 ## Avisos
-- **Requisitos:** Requiere Python 3.11, 3.12, 3.13 o 3.14 (con dependencias fijadas actualizadas).
-- **Licencia:** Apache 2.0 (código abierto y permisivo).
-- **Costos:** La librería es gratuita, pero conectarse a las APIs de Gemini, OpenAI o Anthropic requiere sus respectivas claves y puede generar cobros según el proveedor.
-- **Riesgos:** Ninguno grave; la versión 2.17.1 no introduce cambios incompatibles (*breaking changes*) y se enfoca en corrección de errores.
+- **Requisitos:** Requiere Python y librerías auxiliares como SQLAlchemy (para persistencia), FastAPI/Pydantic y LiteLLM (para modelos que no sean de Google).
+- **Licencia:** Apache 2.0 (código abierto, de uso libre).
+- **Costos:** La biblioteca es gratuita, pero conectarse a modelos mediante APIs externas comerciales puede generar costos del proveedor (sin confirmar si planeas usarla únicamente con modelos locales o APIs de nivel gratuito).
+- **Límites en llamadas a funciones:** Si DeepSeek genera argumentos con errores de sintaxis JSON o anidaciones excesivas, la llamada a la herramienta se descarta y se ignora para evitar que el programa se cuelgue.
+- **Comportamiento de interrupción:** Activar `escalate` en un `before_agent_callback` no cancela la ejecución del agente actual inmediatamente; este se ejecuta una vez a menos que el callback devuelva contenido de forma explícita.
 
 ## ¿Sirve para sus proyectos?
-**Sí.**
-- **Conectores a APIs y modelos:** Sirve como base si buscas orquestar agentes que alternen entre Gemini y proveedores compatibles con OpenAI o LiteLLM.
-- **Automatizaciones y herramientas:** Muy útil si necesitas flujos que llamen funciones externas (herramientas locales o servidores MCP) y requieran guardar el estado de las conversaciones de manera confiable.
+Sí.
+- **Para conectores a APIs y automatizaciones:** Permite conectar cualquier servicio web mediante OpenAPI de forma automática, resolviendo tokens OAuth2 de servidor a servidor sin requerir que una persona inicie sesión manualmente.
+- **Para modelos propios o gratuitos:** Su integración con LiteLLM facilita trabajar con modelos como DeepSeek-V3.1 para ejecutar acciones y herramientas estructuradas.
+- **Para aplicaciones web:** El sistema de sesiones optimizado para bases de datos (incluyendo SQLite local) permite guardar el historial de conversaciones y estados de los usuarios de forma segura y eficiente.

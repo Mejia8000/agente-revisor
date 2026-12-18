@@ -1,30 +1,31 @@
 # google/elephant-goldfish-model
 
-_Se revisaron los cambios: 3 commits, 11 archivos._
+_Se revisaron los cambios: 1 commits, 2 archivos._
 
-EN UNA LÍNEA: Actualización interna centrada en asegurar dependencias de publicación, ignorar archivos temporales de Claude Code y validar que la web coincida con las instrucciones de los agentes.
+EN UNA LÍNEA: Se añadió un script de pruebas para evaluar y calificar automáticamente (y sin conexión a internet) las decisiones que toman los agentes de software.
 
 UTILIDAD: Baja
 
 ## Qué es
-Es un complemento (plugin) de código abierto para diseñar y revisar código o software utilizando agentes de inteligencia artificial.
+Es un proyecto de código abierto de Google (según la descripción, un complemento para diseñar y revisar software mediante agentes de inteligencia artificial). *(Propósito general del repositorio según la descripción; sin confirmar en este cambio específico).*
 
 ## Qué cambió
-- **Validación de documentación:** Se añadieron pruebas automáticas (`test_site_skill_pages.py`) para revisar que las páginas web del proyecto coincidan con las instrucciones reales de cada habilidad (`SKILL.md`), verificando nombres de comandos y nombres de archivos generados.
-- **Nombres de reportes explícitos:** Se detallaron los nombres de los reportes en la documentación (por ejemplo, `{YYYY-MM-DD}_DRIFT_REPORT.md` y `consolidated_review_report.md`).
-- **Omisión de carpetas de Claude Code:** Los scripts que revisan y escanean el repositorio ahora ignoran la carpeta `.claude` para no analizar copias de trabajo temporales.
-- **Seguridad en dependencias:** El proceso de publicación (`release.yml`) ahora instala paquetes de Python exigiendo la comprobación de huellas digitales de seguridad (`--require-hashes`), evitando la instalación de librerías manipuladas.
+Se agregaron dos archivos en Python enfocados en la evaluación interna del sistema:
+* **Script de evaluación (`scripts/score_review_evals.py`):**
+  * Lee archivos de prueba en texto (Markdown) con casos que esperan una decisión: `"proceed"` (continuar) o `"hold"` (detener/esperar).
+  * Califica si la respuesta fue correcta, si incluyó justificaciones válidas (evidencia), si hizo preguntas al responsable o si bloqueó el proceso sin soporte válido.
+  * Calcula el porcentaje de aciertos o recuperación (*recall*) de respuestas correctas frente a casos defectuosos.
+* **Pruebas automáticas (`tests/unit/test_review_eval_scorer.py`):** Pruebas unitarias para verificar que el evaluador funcione localmente y sin conexión a internet.
 
 ## Cosas útiles
-- **Ejemplo de prueba para documentación:** El archivo `tests/unit/test_site_skill_pages.py` sirve como ejemplo reutilizable en Python para verificar automáticamente que los textos de ayuda o páginas web no queden desalineados con respecto al código.
-- **Comando seguro de instalación:** El uso de `python -m pip install --require-hashes --only-binary=:all: -r requirements/ci-test.txt` muestra cómo bloquear dependencias por seguridad en scripts de automatización.
-- *(Nota: Este cambio no incluye modelos propios descargables ni APIs gratuitas listas para usar).*
+* **Ejemplo de código reutilizable:** La función `score_case` y `compute_dataset_recall` en `score_review_evals.py` puede servir como plantilla en Python si necesitas medir qué tan bien clasifica un agente entre dos opciones ("avanzar" o "detener") y verificar que no genere bloqueos inventados.
+* No se incluyen nuevos modelos ni conectores a APIs externas en esta actualización.
 
 ## Avisos
-- **Licencia:** Apache 2.0 (código abierto permisivo de Google).
-- **Requisitos:** Utiliza Python (versión 3.12 según sus archivos de flujo) y librerías como `pytest` y `pyyaml`.
-- **Costos y consumo:** El proyecto aclara en sus textos que utiliza varios agentes a la vez, por lo que consume más cuota de uso de modelos de IA que una consulta normal (el proveedor de IA específico o costo exacto queda *sin confirmar* según las credenciales que configure el usuario).
+* **Licencia:** Apache-2.0 (permite uso comercial y modificaciones).
+* **Requisitos:** Python moderno (utiliza sintaxis reciente de tipos como `list[dict]`) y `pytest` si se quieren ejecutar las pruebas.
+* **Costos:** No tiene costo; el script corre en local de forma desconectada (*offline*).
+* **Límites:** El código está diseñado de forma muy rígida para las etiquetas y casos específicos de este repositorio (`proceed`, `hold`).
 
 ## ¿Sirve para sus proyectos?
-No.
-**Por qué:** Este proyecto está diseñado específicamente para asistir en el diseño y revisión de arquitectura de software mediante múltiples agentes, y esta actualización solo incluye mantenimiento interno (pruebas y seguridad de CI). No ofrece conectores listos para APIs gratuitas, plantillas para apps web ni modelos propios, y su arquitectura multiagente tiende a agotar con rapidez los límites de uso de las cuentas gratuitas de IA.
+**No.** Este cambio contiene únicamente herramientas internas de evaluación y pruebas (*benchmarks/evals*) para el propio proyecto de Google. No ofrece conectores listos para APIs gratis, no incluye modelos de IA para descargar, ni añade funciones prácticas para montar aplicaciones web o flujos de automatización cotidianos.

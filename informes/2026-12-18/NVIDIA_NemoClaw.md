@@ -1,32 +1,37 @@
 # NVIDIA/NemoClaw
 
-_Se revisaron los cambios: 9 commits, 55 archivos._
+_Se revisaron los cambios: 7 commits, 39 archivos._
 
-EN UNA LÍNEA: Sistema de NVIDIA para desplegar agentes de IA en entornos aislados y seguros, que ahora facilita la configuración de contenedores y añade modos rápidos para servidores DGX.
+EN UNA LÍNEA: NVIDIA NemoClaw renueva su asistente de configuración en terminal con animaciones y atajos, actualiza su telemetría a la versión 6.0 y mejora el diagnóstico de pruebas.
 
 UTILIDAD: Baja
 
 ## Qué es
-NemoClaw es una herramienta de línea de comandos de NVIDIA diseñada para configurar y ejecutar agentes autónomos de inteligencia artificial (como OpenClaw, Hermes o Pi) dentro de contenedores seguros (Docker o Kubernetes). Permite conectar estos agentes tanto a modelos locales (mediante Ollama, llama.cpp, vLLM) como a proveedores de modelos en la nube.
+NemoClaw es una herramienta desarrollada por NVIDIA diseñada para ejecutar agentes de inteligencia artificial (como OpenClaw o Hermes) dentro de entornos cerrados y seguros (sandboxes) usando NVIDIA OpenShell y motores de inferencia.
 
 ## Qué cambió
-- **Selección automática de contenedores:** El asistente de configuración interactivo (`onboard`) ahora detecta y asigna automáticamente la imagen de contenedor adecuada para cada agente y motor de inferencia (vLLM, Ollama, llama.cpp, NIM), evitando tener que buscar y escribir identificadores largos manualmente.
-- **Modo Express para servidores DGX:** Se añadió el comando rápido `--express`, que detecta si el equipo es un servidor especializado de NVIDIA (DGX Spark o DGX Station con GPUs GB10 o GB300) y deja todo listo automáticamente con modelos locales Nemotron.
-- **Mensajes de error más claros:** Si la herramienta no puede conectarse a Docker o Podman, ahora muestra exactamente qué archivo de conexión falló y sugiere si el problema es falta de permisos de usuario o si el servicio está apagado.
-- **Mejoras de estabilidad en disco:** Advierte claramente si el disco duro se queda sin espacio al guardar configuraciones, evita errores si un archivo de receta supera 1 MB y avisa antes de volver a descargar modelos en formato GGUF si estos se borraron de la caché.
-- **Caché para modelos Qwen:** Añadida optimización interna para reutilizar archivos del modelo Qwen 3.6 en entornos de prueba con GPUs RTX.
+* **Nuevo diseño del asistente en terminal (`onboard`):**
+  * Se añadió un logotipo animado del "ojo" de NVIDIA y efectos visuales usando caracteres Braille y líneas de progreso.
+  * Muestra una barra lateral o riel con los pasos ya respondidos para no perder el contexto.
+  * Mejoras al escribir: ahora admite pegar texto, mover el cursor con las flechas, inicio/fin, borrar palabras con atajos (Ctrl+W, Ctrl+U) y saltar pasos opcionales.
+  * Menús más prácticos: permite filtrar listas largas presionando la tecla `/` y elegir opciones rápidamente con las teclas del 1 al 9 en listas cortas.
+  * Opciones más simples: por defecto ofrece Docker y Podman locales; simplifica los nombres técnicos de las imágenes de contenedores para que sean más legibles.
+  * Deja un resumen final ("recibo") visible en la consola cuando termina el proceso.
+* **Modo sin animaciones:** Si se detecta la variable `REDUCED_MOTION` o entornos de pruebas (`CI`), se apagan las animaciones para evitar parpadeos y ahorrar recursos.
+* **Telemetría 6.0:**
+  * Se actualizó la estructura de datos que la herramienta recopila. Ahora detecta automáticamente el dominio del proveedor de IA (usando la lista de dominios públicos) en lugar de una lista fija de empresas.
+  * Los datos de hardware y sistema operativo se limpian y envían en texto plano estandarizado (hasta 128 caracteres).
+* **Diagnóstico de pruebas (CI):** Si una prueba con hardware falla, ahora se guardan los últimos 32 KB de registros del contenedor para poder revisar el error antes de que se borre.
 
 ## Cosas útiles
-- **Soporte de motores locales gratis:** Permite orquestar directamente herramientas gratuitas como Ollama y llama.cpp (para modelos en formato `.gguf`).
-- **Comandos directos:** Uso de `nemoclaw onboard` para crear archivos de despliegue mediante un cuestionario interactivo en la terminal.
-- **Modelos referenciados:** Compatibilidad documentada con modelos abiertos como `Qwen3.6-35B-A3B-NVFP4` y la familia `NVIDIA-Nemotron-3`.
+* **No hay modelos ni APIs gratuitas nuevas** en esta actualización.
+* **Ideas de código reutilizables (en Rust):**
+  * Lógica para interfaces de consola avanzadas con `ratatui` (cómo implementar un filtro con `/`, edición de cursor en línea y soporte para pegar texto).
+  * Uso de la librería `psl` (Public Suffix List) para extraer dominios principales limpios a partir de URLs completas.
 
 ## Avisos
-- **Requisitos de sistema:** Requiere tener instalado y corriendo Docker o Podman en Linux, macOS o Windows (bajo WSL2).
-- **Hardware exigente:** Gran parte de las novedades (modo Express y perfiles de hardware) están pensadas exclusivamente para servidores de gama empresarial de NVIDIA (DGX), no para ordenadores personales estándar.
-- **Licencia:** Código abierto bajo licencia Apache 2.0.
-- **Límites:** El asistente para imágenes locales exige que el motor de contenedores tenga activado el almacenamiento por identificador seguro (`digest`), lo que en Docker Desktop puede requerir activar manualmente el sistema *containerd*.
+* **Envío de datos (Telemetría):** El programa envía métricas a NVIDIA al terminar ciertas acciones (incluye qué dominio de IA usas, sistema operativo y tipo de procesador, aunque no envía contraseñas, claves API ni nombres de usuario). *(Sin confirmar: cómo desactivar completamente este envío mediante variables de entorno).*
+* **Requisitos:** Requiere entornos basados en contenedores (Docker o Podman) y está optimizado principalmente para equipos con hardware NVIDIA.
 
 ## ¿Sirve para sus proyectos?
-**No.** 
-Para proyectos personales basados en APIs gratuitas, pequeñas aplicaciones web y automatizaciones, esta herramienta añade demasiada complejidad innecesaria. NemoClaw está orientada a la infraestructura empresarial, aislamiento estricto mediante contenedores y hardware de muy alto rendimiento de NVIDIA. Para tus objetivos es mucho más rápido y sencillo conectar tus aplicaciones web directamente a las APIs (mediante scripts o librerías estándar) o usar Ollama de forma directa en tu equipo.
+**No.** Esta actualización no incluye funciones aplicables a proyectos personales comunes, automatizaciones ligeras ni aplicaciones web. Los cambios son exclusivos del asistente visual de instalación de NemoClaw, ajustes de telemetría interna y correcciones para las pruebas automáticas del repositorio.
