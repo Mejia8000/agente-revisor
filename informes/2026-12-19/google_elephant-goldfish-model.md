@@ -1,33 +1,28 @@
 # google/elephant-goldfish-model
 
-_Se revisaron los cambios: 2 commits, 16 archivos._
+_Se revisaron los cambios: 1 commits, 7 archivos._
 
-EN UNA LÍNEA:
-Se incorpora una validación previa obligatoria de archivos (texto, imágenes y adjuntos) antes de iniciar revisiones con agentes y se añaden módulos para soportar documentos en formato clásico y OpenSpec.
+EN UNA LÍNEA: Se actualizó la documentación para aclarar que el plugin EGM ya se puede instalar y usar en la versión web de ChatGPT, no solo en la de escritorio.
 
-UTILIDAD:
-Baja
+UTILIDAD: Baja
 
 ## Qué es
-Es un complemento (*plugin*) de código abierto desarrollado para entornos de desarrollo con agentes de IA (como Claude Code o herramientas internas basadas en LLMs). Su objetivo es estructurar, redactar y auditar documentos de arquitectura y especificaciones técnicas de software utilizando agentes especializados.
+Es un plugin de código abierto (`elephant-goldfish-model` o EGM) creado por Google. Sirve para revisar especificaciones, planes y código de software utilizando agentes de inteligencia artificial en varias aplicaciones compatibles (como ChatGPT, Codex, Claude Code o Antigravity).
 
 ## Qué cambió
-* **Comprobación previa de entradas (*Input Preflight*)**: Antes de que los agentes comiencen a revisar un documento, el sistema ahora inventaría y verifica que todos los archivos (texto, imágenes y adjuntos) existan y se puedan leer. Si falta un archivo o tiene un formato/codificación ilegible, la ejecución se detiene de inmediato para no desperdiciar turnos ni llamadas a la IA.
-* **Módulos de formato (*Format Modules*)**:
-  * `classic.md`: Gestiona el flujo tradicional de documentos de diseño en un único archivo Markdown dentro de `docs/designs/`.
-  * `openspec.md`: Agrega compatibilidad con la herramienta externa OpenSpec (versiones 1.x entre 1.2.0 y menor a 2.0.0) para estructurar cambios de especificación en múltiples archivos.
-  * `resolver.md`: Resuelve automáticamente qué formato usar según las carpetas detectadas en el repositorio.
-* **Empaquetado y pruebas**: Se actualizaron los scripts de empaquetado del plugin y se crearon pruebas automatizadas para asegurar que estos módulos se incluyan y que la validación de archivos funcione tanto en Linux como en Windows.
+Solo cambió la documentación y textos de la página web del proyecto:
+- Se quitó la advertencia que decía que el enlace de ChatGPT funcionaba únicamente en la aplicación para computadoras (escritorio).
+- Ahora se indica formalmente que el plugin se puede instalar directamente tanto en ChatGPT web como en la aplicación de escritorio.
+- Se menciona que dentro de ChatGPT (web o escritorio) se puede usar `egm-in-chat` para hacer revisiones directamente dentro de la conversación actual.
 
 ## Cosas útiles
-* **Script de validación de archivos reutilizable (`tests/input_preflight.py`)**: Código en Python sencillo y sin dependencias pesadas que clasifica archivos (por extensiones de texto, imágenes o binarios), comprueba permisos de lectura y valida que el texto esté codificado correctamente en UTF-8 leyendo en bloques. Puede copiarse directamente en cualquier script o API para validar archivos subidos por usuarios antes de procesarlos.
-* *Nota*: El repositorio no regala modelos ni da acceso gratuito a APIs comerciales.
+- **Enlace del plugin:** Se proporciona la página directa para instalarlo en ChatGPT: `https://chatgpt.com/plugins/plugins_6aeb90f47ec88191a3c107e01d3eb357`.
+- **Comando de prueba:** Mencionan un script para empaquetar el plugin y probarlo de forma privada: `python3 scripts/pack_plugin.py --target openai --output /tmp/egm-chatgpt`.
 
 ## Avisos
-* **Dependencias externas**: Para aprovechar el formato OpenSpec se requiere Node.js y tener instalado en el sistema el paquete `@fission-ai/openspec` (`npm install -g @fission-ai/openspec@^1.2.0`). Si no está instalado, esa parte no funcionará.
-* **Licencia**: Código bajo licencia permisiva Apache-2.0.
-* **Consumo de IA**: Este sistema está pensado para lanzar múltiples agentes revisores en paralelo ("swarms"), lo que genera un consumo elevado de tokens si se utiliza con APIs de pago.
+- **Requisitos de cuenta:** El uso de plugins en ChatGPT suele requerir suscripciones de pago de OpenAI (*sin confirmar en este texto*).
+- **Limitaciones técnicas:** Para revisiones completas e independientes se requieren sistemas capaces de ejecutar subagentes aislados; en ChatGPT web las revisiones se limitan a la conversación activa mediante `egm-in-chat`.
+- **Costos y licencias:** El cambio no especifica costos de uso de las IAs ni cambios en licencias; depende de las plataformas donde se instale (*sin confirmar*).
 
 ## ¿Sirve para sus proyectos?
-**No.**
-Este proyecto no es una librería para conectar APIs de IA gratis, no sirve como base para construir aplicaciones web ni es un motor de automatizaciones generales. Es únicamente una metodología y conjunto de instrucciones (*prompts* y plugins) para diseñar especificaciones de software con agentes dentro de asistentes de código comerciales. Salvo la pequeña rutina en Python para revisar si un archivo existe y se puede leer, no tiene aplicación práctica para sus proyectos.
+No. El cambio es únicamente una corrección de texto en manuales de instalación para usuarios de ChatGPT. No proporciona código reutilizable para crear tus propias aplicaciones, no ofrece conectores ni APIs gratis, ni modelos propios que puedas descargar o integrar en tus automatizaciones personales.

@@ -11,3 +11,12 @@
 - **alta** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — MuJoCo es un simulador de física de código abierto con nuevas texturas procedurales, mejoras en identificación de sistemas y correcciones para Python 3.11 y contactos.
 - **baja** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — NVIDIA actualizó Megatron-LM, un marco de trabajo gratuito para entrenar y ajustar modelos de IA generativa en muchas tarjetas gráficas al mismo tiempo, con nuevas recetas para modelos populares y cambios en el reparto de trabajo entre tarjetas.
 - **alta** · [google-gemini/cookbook](google-gemini_cookbook.md) — El repositorio de ejemplos de Google Gemini ahora usa el modelo Gemini Helium como predeterminado en lugar de Gemini 4 Hydrogen.
+- **baja** · [google/elephant-goldfish-model](google_elephant-goldfish-model.md) — Se actualizó la documentación para aclarar que el plugin EGM ya se puede instalar y usar en la versión web de ChatGPT, no solo en la de escritorio.
+- **alta** · [google/adk-python](google_adk-python.md) — Herramienta oficial de Google en Python para programar, probar y desplegar agentes y flujos de trabajo con inteligencia artificial.
+- **alta** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — MuJoCo agregó texturas procedimentales, viscosidad para partículas y mejoras en simulación de objetos blandos y recarga de plugins.
+- **baja** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — NVIDIA Megatron-LM agregó exportación de adaptadores LoRA a Hugging Face, soporte para DeepSeek-V4.1 y nuevas recetas de entrenamiento para varios modelos.
+- **sin dato** · [google/ax](google_ax.md) — ver informe
+- **baja** · [NVIDIA/TensorRT-LLM](NVIDIA_TensorRT-LLM.md) — TensorRT-LLM de NVIDIA es un motor de inferencia para modelos de lenguaje grande optimizado para GPUs NVIDIA, con muchas actualizaciones recientes en video, modelos multimodales y rendimiento.
+- **baja** · [google/or-tools](google_or-tools.md) — Corrección en OR-Tools para que la creación de variables con series de Pandas funcione correctamente incluso si los índices tienen nombres repetidos.
+- **baja** · [NVIDIA/TensorRT](NVIDIA_TensorRT.md) — TensorRT estrena PerfView, una herramienta web para inspeccionar y comparar el rendimiento de modelos ONNX capa por capa, y corrige la gestión de funciones en GraphSurgeon.
+- **baja** · [google/oss-fuzz](google_oss-fuzz.md) — Se añadió el proyecto de código abierto "RustFS" al sistema de pruebas automáticas de seguridad de Google (OSS-Fuzz).

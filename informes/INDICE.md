@@ -9,6 +9,8 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 - [google/adk-python](2026-12-19/google_adk-python.md) (2026-12-19) — Google actualizó su kit de herramientas ADK para Python con correcciones de errores y nuevas funciones para pausar sandboxes, compartir clientes de red y manejar el estado de agentes de IA.
 - [google-deepmind/mujoco](2026-12-19/google-deepmind_mujoco.md) (2026-12-19) — MuJoCo es un simulador de física de código abierto con nuevas texturas procedurales, mejoras en identificación de sistemas y correcciones para Python 3.11 y contactos.
 - [google-gemini/cookbook](2026-12-19/google-gemini_cookbook.md) (2026-12-19) — El repositorio de ejemplos de Google Gemini ahora usa el modelo Gemini Helium como predeterminado en lugar de Gemini 4 Hydrogen.
+- [google/adk-python](2026-12-19/google_adk-python.md) (2026-12-19) — Herramienta oficial de Google en Python para programar, probar y desplegar agentes y flujos de trabajo con inteligencia artificial.
+- [google-deepmind/mujoco](2026-12-19/google-deepmind_mujoco.md) (2026-12-19) — MuJoCo agregó texturas procedimentales, viscosidad para partículas y mejoras en simulación de objetos blandos y recarga de plugins.
 - [google-deepmind/mujoco](2026-12-18/google-deepmind_mujoco.md) (2026-12-18) — MuJoCo recibió 26 commits que mejoran su motor de física, el visor web Studio, el soporte para Windows (MinGW) y el filtrado de objetos durmientes.
 - [google/ax](2026-12-18/google_ax.md) (2026-12-18) — Google publicó cambios en ax, su sistema gratuito para organizar tareas de agentes de IA, ahora con control de versiones de la base de datos PostgreSQL y un ejemplo de auto-reparación con verificación independiente.
 - [google/adk-python](2026-12-17/google_adk-python.md) (2026-12-17) — Google actualizó su kit de herramientas de Python para crear agentes de IA, con mejoras en seguridad, velocidad y compatibilidad con Windows y servicios de Google.
@@ -144,6 +146,12 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 - [NVIDIA/NemoClaw](2026-12-19/NVIDIA_NemoClaw.md) (2026-12-19) — NVIDIA actualizó NemoClaw, su herramienta para ejecutar agentes de IA como Hermes y OpenClaw dentro de OpenShell con inferencia gestionada, con mejoras en el asistente de configuración y en las pruebas automáticas.
 - [google/filament](2026-12-19/google_filament.md) (2026-12-19) — Google actualizó Filament, su motor de renderizado 3D, para aceptar más tipos de imágenes externas en Android con Vulkan.
 - [NVIDIA/Megatron-LM](2026-12-19/NVIDIA_Megatron-LM.md) (2026-12-19) — NVIDIA actualizó Megatron-LM, un marco de trabajo gratuito para entrenar y ajustar modelos de IA generativa en muchas tarjetas gráficas al mismo tiempo, con nuevas recetas para modelos populares y cambios en el reparto de trabajo entre tarjetas.
+- [google/elephant-goldfish-model](2026-12-19/google_elephant-goldfish-model.md) (2026-12-19) — Se actualizó la documentación para aclarar que el plugin EGM ya se puede instalar y usar en la versión web de ChatGPT, no solo en la de escritorio.
+- [NVIDIA/Megatron-LM](2026-12-19/NVIDIA_Megatron-LM.md) (2026-12-19) — NVIDIA Megatron-LM agregó exportación de adaptadores LoRA a Hugging Face, soporte para DeepSeek-V4.1 y nuevas recetas de entrenamiento para varios modelos.
+- [NVIDIA/TensorRT-LLM](2026-12-19/NVIDIA_TensorRT-LLM.md) (2026-12-19) — TensorRT-LLM de NVIDIA es un motor de inferencia para modelos de lenguaje grande optimizado para GPUs NVIDIA, con muchas actualizaciones recientes en video, modelos multimodales y rendimiento.
+- [google/or-tools](2026-12-19/google_or-tools.md) (2026-12-19) — Corrección en OR-Tools para que la creación de variables con series de Pandas funcione correctamente incluso si los índices tienen nombres repetidos.
+- [NVIDIA/TensorRT](2026-12-19/NVIDIA_TensorRT.md) (2026-12-19) — TensorRT estrena PerfView, una herramienta web para inspeccionar y comparar el rendimiento de modelos ONNX capa por capa, y corrige la gestión de funciones en GraphSurgeon.
+- [google/oss-fuzz](2026-12-19/google_oss-fuzz.md) (2026-12-19) — Se añadió el proyecto de código abierto "RustFS" al sistema de pruebas automáticas de seguridad de Google (OSS-Fuzz).
 - [google/elephant-goldfish-model](2026-12-18/google_elephant-goldfish-model.md) (2026-12-18) — Actualización interna centrada en asegurar dependencias de publicación, ignorar archivos temporales de Claude Code y validar que la web coincida con las instrucciones de los agentes.
 - [NVIDIA/NemoClaw](2026-12-18/NVIDIA_NemoClaw.md) (2026-12-18) — Sistema de NVIDIA para desplegar agentes de IA en entornos aislados y seguros, que ahora facilita la configuración de contenedores y añade modos rápidos para servidores DGX.
 - [NVIDIA/Megatron-LM](2026-12-18/NVIDIA_Megatron-LM.md) (2026-12-18) — NVIDIA actualizó Megatron-LM, su programa para entrenar y ajustar modelos de IA generativa en muchas tarjetas gráficas a la vez, con mejoras en la seguridad de los tokenizadores, soporte para Gemma 4, cierre más seguro de servidores de inferencia y cuantización MXFP8.
@@ -308,6 +316,7 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 
 - [google/comprehensive-rust](2026-12-19/google_comprehensive-rust.md) (2026-12-19) — ver informe
 - [google/elephant-goldfish-model](2026-12-19/google_elephant-goldfish-model.md) (2026-12-19) — ver informe
+- [google/ax](2026-12-19/google_ax.md) (2026-12-19) — ver informe
 - [NVIDIA/auto-ontology](2026-12-17/NVIDIA_auto-ontology.md) (2026-12-17) — ver informe
 - [NVIDIA/auto-ontology](2026-12-16/NVIDIA_auto-ontology.md) (2026-12-16) — ver informe
 - [google/guava](2026-12-16/google_guava.md) (2026-12-16) — ver informe

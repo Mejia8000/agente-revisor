@@ -1,44 +1,65 @@
 # NVIDIA/Megatron-LM
 
-_Se revisaron los cambios: 14 commits, 135 archivos._
+_Se revisaron los cambios: 17 commits, 188 archivos._
 
-EN UNA LÍNEA: NVIDIA actualizó Megatron-LM, un marco de trabajo gratuito para entrenar y ajustar modelos de IA generativa en muchas tarjetas gráficas al mismo tiempo, con nuevas recetas para modelos populares y cambios en el reparto de trabajo entre tarjetas.
+EN UNA LÍNEA: NVIDIA Megatron-LM agregó exportación de adaptadores LoRA a Hugging Face, soporte para DeepSeek-V4.1 y nuevas recetas de entrenamiento para varios modelos.
 
 UTILIDAD: baja
 
 ## Qué es
-- Megatron-LM es un marco de trabajo de código abierto de NVIDIA para el entrenamiento previo y el ajuste posterior de modelos de IA generativa.
-- Está diseñado para entrenamiento distribuido, es decir, usar muchas tarjetas gráficas en paralelo.
-- El repositorio tiene 18,813 estrellas.
-- El material muestra cambios recientes (14 cambios guardados) en código, documentación, recetas de modelos y pruebas.
+Hechos:
+- Megatron-LM es un framework de NVIDIA para entrenamiento distribuido de modelos de IA generativa (pre-training y post-training).
+- El repositorio tiene 18,816 estrellas.
+- El código usa principalmente licencia Apache-2.0; se agregó un archivo LICENSE.deepseek bajo licencia MIT para código de referencia de DeepSeek.
+- Se agregó el archivo `megatron/bridge/conversion/peft_bridge.py` para exportar adaptadores LoRA al formato PEFT de Hugging Face.
+- Se agregó soporte completo para el modelo DeepSeek-V4.1 (solo texto) en `megatron/bridge/models/deepseek/deepseek_v41/`.
+- Se actualizó FlashInfer de la versión 0.7.6 a la 0.7.7 en archivos de configuración y pruebas.
+- GTP (Generalized Tensor Parallelism) dejó de marcarse como experimental; la documentación cita un informe técnico en arXiv.
+- Se agregaron recetas de entrenamiento nativas para Beam, DeepSeek-V4, DeepSeek-V4.1, EXAONE 4.5, Muse Spark Open y Nemotron-3/3.5.
+
+Suposiciones:
+- Que el informe técnico de arXiv existe y se puede consultar en el enlace citado: sin confirmar.
+- Que las nuevas recetas de entrenamiento funcionan y convergen como se describe: sin confirmar.
 
 ## Qué cambió
-- El modo predeterminado para repartir tokens en modelos de expertos mezclados (MoE) pasó a ser "flex" con la tecnología NCCL-EP.
-- Se agregaron recetas de ajuste supervisado (SFT) nativas para: Moonlight-16B-A3B, Inkling 2 Small, K-EXAONE 2.0, MiniMax-M3, GLM-5, GLM-5.2, Llama 3, Llama 3.1 y Llama 3.2.
-- Se corrigieron errores en la inferencia relacionados con expertos paralelos y toma de muestras especulativa.
-- Se agregaron funciones de toma de muestras especulativa a las partes internas de inferencia.
-- La documentación se publica automáticamente cada día a las 10:00 UTC desde la rama principal.
-- Se agregaron guías y archivos de instrucciones para validar modelos nuevos (fases 1 y 2).
-- La tecnología DeepEP versión 1 quedó obsoleta; se recomienda usar NCCL-EP.
-- Muchos archivos de prueba se actualizaron porque el modo predeterminado cambió.
+Hechos:
+- Nuevas funciones para exportar adaptadores LoRA: `export_adapter_weights`, `save_hf_adapter`, `export_adapter_ckpt` y el parámetro `merge_adapter_weights`.
+- Validación de claves de checkpoint de adaptadores (`_validate_adapter_checkpoint_keys`).
+- Soporte y control de Megatron-FSDP v2: detección (`_megatron_fsdp_version`), rechazo de importación no soportada (`_reject_fsdp_v2_import`) y materialización de pesos (`_materialize_full_weight`).
+- Se agregó el parámetro `pp_rank` (rango de pipeline) junto con `vp_stage` en constructores de modelos GPT, Gemma-4 y DeepSeek-V3.
+- Nuevo colador para EXAONE 4.5 (`exaone45_collate_fn`) para entrenamiento SFT multimodal (imagen y video).
+- Soporte de exportación de adaptadores en Gemma-4, GPT-OSS, Kimi-K3, Muse Spark Open y Nemotron.
+- Recetas de pretraining y SFT para múltiples modelos y configuraciones de GPU (GB200, GB300, H100).
+
+Suposiciones:
+- Que el soporte de DeepSeek-V4.1 está listo para uso productivo: sin confirmar.
+- Que las recetas de SFT funcionan con los conjuntos de datos de Hugging Face mencionados: sin confirmar.
 
 ## Cosas útiles
-- Recetas de entrenamiento y ajuste en el lenguaje de programación Python para varios modelos grandes (gratis y reutilizables).
-- Archivos de instrucciones gratuitos para validar modelos y comparar resultados: validate_logits.py, verify_training.py, verify_layouts.py, verify_resume.py.
-- Guías para agregar soporte de modelos nuevos al marco de trabajo.
-- Plantilla de chat para Inkling 2.
-- Todo el código es de acceso gratuito bajo la licencia Apache-2.0.
+- `peft_bridge.py`: código reutilizable para exportar adaptadores LoRA y generar `adapter_config.json` y `adapter_model.safetensors` cargables con `PeftModel.from_pretrained`.
+- `save_hf_adapter`: ejemplo de guardado y carga de adaptadores LoRA.
+- Recetas de entrenamiento listas para adaptar en `megatron/bridge/models/*/recipes/`.
+- Código de exportación de pesos a Hugging Face en `auto_bridge.py` y `model_bridge.py`.
+- Colador de EXAONE 4.5 para datos multimodales.
+
+Suposiciones:
+- Que estos ejemplos funcionan en entornos con una sola GPU: sin confirmar (el framework está diseñado para muchos GPUs).
 
 ## Avisos
-- Requiere muchas tarjetas gráficas y conocimientos avanzados de entrenamiento distribuido; no es una herramienta ligera.
-- Algunas recetas están marcadas como "tempranas y no optimizadas" (sin confirmar que funcionen bien en proyectos reales).
-- Se necesitan instalar dependencias como PyTorch, Transformer Engine y, en algunos casos, NCCL.
-- DeepEP versión 1 está obsoleto y se eliminará en una versión futura (sin confirmar fecha exacta).
-- Algunos modelos tienen acceso restringido en la plataforma Hugging Face.
-- No se mencionan costos por usar el software, pero el hardware necesario (tarjetas gráficas en la nube o propias) tiene costo.
-- Licencia Apache-2.0: permite uso gratuito, pero hay que revisar sus términos.
+Hechos:
+- GTP requiere TransformerEngine >= 2.19.
+- El framework está pensado para entrenamiento distribuido con múltiples GPUs (tensor parallelism, pipeline parallelism, expert parallelism).
+- Algunas funciones son nuevas o están en desarrollo (por ejemplo, DeepSeek-V4.1 y partes de GTP).
+- Licencia principal: Apache-2.0; partes de DeepSeek bajo MIT.
+- FlashInfer requiere la versión 0.7.7.
+- La exportación de adaptadores es colectiva: todos los ranks deben participar; solo el rank 0 escribe archivos.
+- No se mencionan costos de licencia, pero el entrenamiento distribuido requiere infraestructura de hardware costosa.
+
+Suposiciones:
+- Que el código es estable para entornos de producción: sin confirmar.
+- Que no hay costos ocultos por usar los modelos mencionados: sin confirmar.
 
 ## ¿Sirve para sus proyectos?
-No. Sus proyectos son personales con IA gratis, conectores a APIs, modelos propios, apps web y automatizaciones. Megatron-LM está hecho para entrenar modelos grandes en conjuntos de computadoras conectadas con muchas tarjetas gráficas, no para crear apps web, conectores simples a APIs o automatizaciones ligeras. Aunque el código es gratis y se puede consultar, necesita infraestructura pesada y conocimientos avanzados, por lo que no es útil para esos proyectos específicos.
+No. Megatron-LM es un framework de entrenamiento distribuido a gran escala que requiere muchos GPUs y configuración compleja. No es adecuado para proyectos personales con IA gratis, conectores a APIs simples, modelos propios pequeños, apps web o automatizaciones. Aunque hay código de exportación de adaptadores que se podría reutilizar, el entorno general es demasiado pesado para esos casos de uso.
 
 _(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_
