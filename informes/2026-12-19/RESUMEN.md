@@ -1,0 +1,13 @@
+- **alta** · [google-gemini/gemini-cli](google-gemini_gemini-cli.md) — Gemini CLI agregó control de confianza de carpetas antes de iniciar entornos aislados (sandbox) y mejoró cómo los subagentes manejan errores y se recuperan.
+- **media** · [google/guava](google_guava.md) — Guava es una librería de Java de Google que se actualizó para proteger sus cachés contra ataques de saturación de hash y hacer otros ajustes internos.
+- **sin dato** · [google/comprehensive-rust](google_comprehensive-rust.md) — ver informe
+- **media** · [NVIDIA/SkillSpector](NVIDIA_SkillSpector.md) — SkillSpector es un escáner de seguridad de NVIDIA que revisa habilidades de agentes de IA antes de instalarlas.
+- **sin dato** · [google/elephant-goldfish-model](google_elephant-goldfish-model.md) — ver informe
+- **media** · [google/skills](google_skills.md) — El repositorio google/skills ofrece guías y scripts para usar productos y APIs de Google.
+- **baja** · [NVIDIA/NemoClaw](NVIDIA_NemoClaw.md) — NVIDIA actualizó NemoClaw, su herramienta para ejecutar agentes de IA como Hermes y OpenClaw dentro de OpenShell con inferencia gestionada, con mejoras en el asistente de configuración y en las pruebas automáticas.
+- **alta** · [google/adk-python](google_adk-python.md) — Google actualizó su kit de herramientas ADK para Python con correcciones de errores y nuevas funciones para pausar sandboxes, compartir clientes de red y manejar el estado de agentes de IA.
+- **media** · [google/fonts](google_fonts.md) — Google Fonts corrigió etiquetas de estilo en varios tipos de letra de su catálogo.
+- **baja** · [google/filament](google_filament.md) — Google actualizó Filament, su motor de renderizado 3D, para aceptar más tipos de imágenes externas en Android con Vulkan.
+- **alta** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — MuJoCo es un simulador de física de código abierto con nuevas texturas procedurales, mejoras en identificación de sistemas y correcciones para Python 3.11 y contactos.
+- **baja** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — NVIDIA actualizó Megatron-LM, un marco de trabajo gratuito para entrenar y ajustar modelos de IA generativa en muchas tarjetas gráficas al mismo tiempo, con nuevas recetas para modelos populares y cambios en el reparto de trabajo entre tarjetas.
+- **alta** · [google-gemini/cookbook](google-gemini_cookbook.md) — El repositorio de ejemplos de Google Gemini ahora usa el modelo Gemini Helium como predeterminado en lugar de Gemini 4 Hydrogen.
