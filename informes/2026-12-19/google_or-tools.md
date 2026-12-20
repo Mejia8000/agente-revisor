@@ -1,26 +1,25 @@
 # google/or-tools
 
-_Se revisaron los cambios: 1 commits, 2 archivos._
+_Se revisaron los cambios: 1 commits, 1 archivos._
 
-EN UNA LÍNEA: Corrección en OR-Tools para que la creación de variables con series de Pandas funcione correctamente incluso si los índices tienen nombres repetidos.
+EN UNA LÍNEA: Google OR-Tools agregó la creación automática de paquetes de Python para computadoras Linux con procesadores ARM de 64 bits.
 
 UTILIDAD: Baja
 
 ## Qué es
-OR-Tools es una biblioteca de Google enfocada en resolver problemas de optimización matemática y operaciones (por ejemplo: cálculo de rutas óptimas, asignación de turnos, empaquetado y resolución de restricciones).
+OR-Tools es un conjunto de herramientas de código abierto de Google diseñado para resolver problemas de optimización matemática y logística (por ejemplo, calcular la mejor ruta de reparto o planificar horarios).
 
 ## Qué cambió
-En el submódulo `CP-SAT` para Python, se corrigió la forma en que se crean series de variables (`new_int_var_series`, `new_interval_var_series`, etc.) a partir de estructuras de la librería Pandas:
-* **Antes:** Se buscaba cada elemento usando el índice (`starts[i]`). Si había etiquetas duplicadas en el índice (por ejemplo, dos filas identificadas como `"a"`), el comportamiento fallaba o era erróneo.
-* **Ahora:** Se recorren las listas y series en paralelo por posición (`zip(...)`), garantizando que se procesen los valores en su orden correspondiente sin importar si las etiquetas del índice son repetidas.
+En el archivo de automatización del repositorio (`.github/workflows/release.yml`), se configuró el sistema para que ahora compile y prepare automáticamente paquetes de Python (archivos *.whl*) para procesadores con arquitectura Linux ARM64 (usando máquinas virtuales `ubuntu-24.04-arm`). Esto cubre versiones de Python desde la 3.10 hasta la 3.15 en entornos `manylinux` y `musllinux`.
 
 ## Cosas útiles
-* **Ejemplo de código:** En el archivo de pruebas (`cp_model_test.py`) se incluye un ejemplo reutilizable de cómo crear un modelo de optimización (`cp_model.CpModel()`), añadir variables basadas en Pandas con índices repetidos y resolverlo con `cp_model.CpSolver()`.
+* No incluye modelos de IA, APIs gratuitas ni ejemplos de código para copiar y pegar.
+* El beneficio directo es que permite instalar la librería con `pip` en Linux ARM64 sin tener que compilarla manualmente desde cero (por ejemplo, en servidores ARM en la nube o miniordenadores compatibles, *sin confirmar compatibilidad con placas específicas*).
 
 ## Avisos
-* **Requisitos:** Requiere Python y la librería `pandas` instalada para utilizar estas funciones de series de variables.
-* **Límites:** Es un arreglo interno puntual; no cambia la lógica principal del optimizador ni añade nuevas características a la biblioteca.
-* **Licencia y costos:** El repositorio es de código abierto desarrollado por Google (su licencia habitual es Apache 2.0, *sin confirmar directamente en este fragmento*). No tiene coste de uso.
+* **Requisitos:** Requiere Python (desde 3.10) y solo aplica si utilizas sistemas Linux con chips ARM de 64 bits.
+* **Costos y Licencia:** OR-Tools es gratuito y de código abierto (licencia Apache 2.0, *sin confirmar en este fragmento*).
+* **Límites:** El cambio no añade nuevas funciones a la herramienta; es únicamente una mejora técnica en la forma en que distribuyen sus paquetes.
 
 ## ¿Sirve para sus proyectos?
-No. Para proyectos centrados en desarrollo web general, automatizaciones habituales y conectores a APIs de IA o modelos de lenguaje, este cambio no aporta utilidad directa. Solo te serviría si construyes una app o automatización que requiera resolver problemas matemáticos complejos de logística o planificación de horarios usando OR-Tools junto a Pandas.
+No. Sus proyectos están orientados a inteligencia artificial (conectores de APIs o modelos propios), aplicaciones web y automatizaciones. OR-Tools está pensado para resolver cálculos matemáticos de logística y operaciones, no para tareas de IA generativa o desarrollo web estándar. Además, esta actualización solo cambia la forma en que se distribuye el paquete en procesadores ARM.

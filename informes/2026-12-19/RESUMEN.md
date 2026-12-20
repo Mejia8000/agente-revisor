@@ -20,3 +20,17 @@
 - **baja** · [google/or-tools](google_or-tools.md) — Corrección en OR-Tools para que la creación de variables con series de Pandas funcione correctamente incluso si los índices tienen nombres repetidos.
 - **baja** · [NVIDIA/TensorRT](NVIDIA_TensorRT.md) — TensorRT estrena PerfView, una herramienta web para inspeccionar y comparar el rendimiento de modelos ONNX capa por capa, y corrige la gestión de funciones en GraphSurgeon.
 - **baja** · [google/oss-fuzz](google_oss-fuzz.md) — Se añadió el proyecto de código abierto "RustFS" al sistema de pruebas automáticas de seguridad de Google (OSS-Fuzz).
+- **sin dato** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — ver informe
+- **baja** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — Megatron-LM añade una plantilla de entrenamiento para el modelo visual Gemma 4 de 26B en 8 tarjetas H100 y una alerta de seguridad sobre PyTorch.
+- **baja** · [NVIDIA/TensorRT-LLM](NVIDIA_TensorRT-LLM.md) — Actualización en TensorRT-LLM que facilita configurar el nivel de razonamiento en el modelo Inkling 2 y optimiza monitoreos internos de memoria y pruebas.
+- **baja** · [google/or-tools](google_or-tools.md) — Google OR-Tools agregó la creación automática de paquetes de Python para computadoras Linux con procesadores ARM de 64 bits.
+- **sin dato** · [NVIDIA/cosmos](NVIDIA_cosmos.md) — ver informe
+- **baja** · [google/sanitizers](google_sanitizers.md) — Este repositorio archivado de Google contiene herramientas antiguas para detectar errores de memoria en programas C/C++ y Android, pero su código principal ya se movió a LLVM.
+- **baja** · [google/sentencepiece](google_sentencepiece.md) — SentencePiece Lite añade funciones en C++ para cargar modelos fácilmente desde memoria y documenta cómo controlar el consumo de memoria caché en varios hilos.
+- **media** · [google/osv-scanner](google_osv-scanner.md) — osv-scanner es una herramienta de Google que busca vulnerabilidades conocidas en las librerías y paquetes que usa un programa, usando la base de datos pública osv.dev.
+- **alta** · [google/go-github](google_go-github.md) — google/go-github es una librería de Go para conectar con la API v3 de GitHub, con funciones nuevas y cambios que pueden romper código antiguo.
+- **media** · [google/skia](google_skia.md) — Skia es una biblioteca gráfica 2D de Google para dibujar texto, formas e imágenes, con muchas actualizaciones recientes en compilación, tarjetas gráficas y texto.
+- **baja** · [NVIDIA/cutlass](NVIDIA_cutlass.md) — El repositorio NVIDIA/cutlass agregó ejemplos de código Python para kernels de IA de alto rendimiento en GPUs NVIDIA Blackwell y Rubin.
+- **media** · [google/adk-recipes](google_adk-recipes.md) — El repositorio google/adk-recipes publica recetas y plugins para crear agentes con el Kit de Desarrollo de Agentes (ADK) de Google, incluyendo una nueva versión del agente AQuA para observar la calidad de agentes en producción.
+- **baja** · [google/benchmark](google_benchmark.md) — La biblioteca google/benchmark agregó métodos para iniciar y detener un profiler de forma segura durante pruebas de rendimiento.
+- **baja** · [google/auto](google_auto.md) — El repositorio google/auto genera código Java automáticamente y corrigió un error al crear objetos con más de 32 parámetros en Kotlin.

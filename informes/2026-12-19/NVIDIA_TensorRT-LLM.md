@@ -1,50 +1,37 @@
 # NVIDIA/TensorRT-LLM
 
-_Se revisaron los cambios: 38 commits, 300 archivos._
+_Se revisaron los cambios: 3 commits, 18 archivos._
 
-EN UNA LÍNEA: TensorRT-LLM de NVIDIA es un motor de inferencia para modelos de lenguaje grande optimizado para GPUs NVIDIA, con muchas actualizaciones recientes en video, modelos multimodales y rendimiento.
+EN UNA LÍNEA: Actualización en TensorRT-LLM que facilita configurar el nivel de razonamiento en el modelo Inkling 2 y optimiza monitoreos internos de memoria y pruebas.
 
-UTILIDAD: baja
+UTILIDAD: Baja
 
 ## Qué es
-Hechos:
-- TensorRT-LLM es un proyecto de NVIDIA con una API de Python para definir modelos de lenguaje grande (LLM) y hacer inferencia eficiente en GPUs NVIDIA.
-- Incluye componentes en Python y C++ para organizar la ejecución de la inferencia.
-- Tiene 15,308 estrellas en GitHub.
-- Varios archivos de código tienen encabezados con licencia Apache-2.0.
-
-Suposiciones (sin confirmar):
-- Está pensado principalmente para servidores y centros de datos, no para uso personal sencillo.
+TensorRT-LLM es un sistema de NVIDIA para ejecutar modelos de inteligencia artificial de texto (LLM) de forma muy rápida y eficiente usando tarjetas gráficas (GPU) de la marca NVIDIA.
 
 ## Qué cambió
-Hechos:
-- Se listan 38 commits desde la última revisión, con tipos como fix, feat, doc, infra, test y perf.
-- Se agregó un blog sobre WinoVAE para codificación y decodificación de video más rápida en TensorRT-LLM.
-- Se actualizaron reglas de código para modelos multimodales (imagen, video, audio) en Modeling V2.
-- Se agregó un grupo de E/S remota asíncrona para el gestor de caché KV v2, con soporte para NIXL.
-- Se agregó soporte para Ubuntu 26.04 y Python 3.14 en ARM64.
-- Se agregó Model Streamer como política de carga de puntos de control (prototipo).
-- Se agregó reutilización de objetos compilados de FlashInfer con ccache.
-
-Suposiciones (sin confirmar):
-- Estos cambios mejoran el rendimiento en GPUs NVIDIA recientes como H200 y B300.
-- El soporte de video y multimodal está listo para usar en producción.
+* **Control de razonamiento en Inkling 2:** Ahora se puede usar directamente el campo estándar `reasoning_effort` (esfuerzo de razonamiento) en peticiones compatibles con OpenAI. Permite niveles como `none` (ninguno), `minimal`, `low`, `medium`, `high` y `max`. Si se envía una petición con formato de Anthropic con el pensamiento desactivado (`disabled`), el sistema lo convierte automáticamente en esfuerzo `none`.
+* **Seguimiento de memoria:** El monitor de consumo de memoria de la tarjeta gráfica ahora identifica y etiqueta mejor bloques internos específicos de atención (DSA MQA y QSA PrimTS) y permite liberar memoria en caché cuando se resetean gráficos de CUDA.
+* **Optimización en pruebas internas (CBTS):** Los sistemas internos de pruebas automatizadas del proyecto ahora evitan guardar archivos repetidos si los datos de cobertura no han cambiado.
 
 ## Cosas útiles
-- API de Python para LLMs en GPUs NVIDIA.
-- Código abierto bajo licencia Apache-2.0.
-- Ejemplos de código, pruebas y scripts de benchmark en el repositorio.
-- Documentación de blog con mediciones de video (Sim-Bimanual).
-- Soporte mencionado para modelos como Qwen, DeepSeek, MiniMax, Nemotron y GLM.
+* **Ejemplo de petición HTTP:** Si se usa este servidor con el modelo Inkling 2, se puede controlar que no gaste tiempo pensando enviando `"reasoning_effort": "none"`:
+```bash
+curl http://localhost:8000/v1/chat/completions -H "Content-Type: application/json" -d '{
+    "model": "thinkingmachines/Inkling-2-Small",
+    "messages": [{"role": "user", "content": "Hola"}],
+    "max_tokens": 1024,
+    "reasoning_effort": "none"
+}'
+```
+*(Nota: no se entregan APIs ni modelos gratis directamente en esta actualización).*
 
 ## Avisos
-- Requiere GPU NVIDIA para funcionar.
-- Requiere conocimientos avanzados de C++, Python, CUDA y servidores de inferencia.
-- El software es de código abierto, pero el hardware NVIDIA puede tener costo.
-- Muchos cambios son de infraestructura interna y pueden no ser relevantes para usuarios finales.
-- Algunas funciones nuevas parecen ser prototipos (sin confirmar).
+* **Requisitos:** Requiere computadoras o servidores con tarjetas gráficas dedicadas NVIDIA.
+* **Límites de Inkling 2:** Solo admite texto (rechaza imágenes con error 400), no admite definir un límite fijo de tokens para pensar (`thinking_token_budget`) y, si se elige un esfuerzo de razonamiento alto con un `max_tokens` pequeño, el modelo puede gastar todo su espacio pensando y dejar la respuesta vacía.
+* **Licencia:** Código bajo licencia de código abierto Apache-2.0.
+* **Costos:** Aunque el software es gratuito, ejecutarlo requiere hardware costoso (tarjetas NVIDIA de gama alta, *sin confirmar* según el modelo exacto que se monte).
 
 ## ¿Sirve para sus proyectos?
-No. Sus proyectos son personales con IA gratis, conectores a APIs, modelos propios, apps web y automatizaciones. TensorRT-LLM requiere GPU NVIDIA y está enfocado en optimizar la inferencia de modelos grandes en servidores, no en conectores simples a APIs ni automatizaciones web ligeras.
-
-_(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_
+No.
+TensorRT-LLM está diseñado para personas o empresas que instalan y ejecutan modelos pesados en sus propios servidores con GPUs potentes de NVIDIA. Para proyectos personales basados en conectores a APIs gratuitas existentes, páginas web estándar o automatizaciones ligeras, esta herramienta agrega una complejidad innecesaria y no proporciona servicios de IA en la nube gratuitos listos para usar.
