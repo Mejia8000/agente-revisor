@@ -1,0 +1,12 @@
+- **baja** · [google/comprehensive-rust](google_comprehensive-rust.md) — Es un curso de Google para aprender el lenguaje Rust, cuya última actualización solo ajusta pruebas internas de diseño de sus diapositivas.
+- **media** · [google/elephant-goldfish-model](google_elephant-goldfish-model.md) — El repositorio google/elephant-goldfish-model publicó un diseño para agregar un modo interactivo a su plugin de revisión de software con agentes.
+- **baja** · [NVIDIA/auto-ontology](NVIDIA_auto-ontology.md) — NVIDIA Auto-Ontology eliminó su sistema previo de verificación de cobertura de entidades/preguntas y mejoró la limpieza de vectores en el historial de conversaciones.
+- **media** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — MuJoCo actualiza su visor web moviendo código del navegador a JavaScript compartido y añade generadores de wrappers para sus funciones de física.
+- **baja** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — Megatron-LM añade recetas y procesadores de datos para entrenar y ajustar modelos multimodales (visión y texto) como Qwen3.5-VL, Muse e Inkling 2 en clústeres de GPUs NVIDIA.
+- **sin dato** · [NVIDIA/TensorRT-LLM](NVIDIA_TensorRT-LLM.md) — ver informe
+- **baja** · [google/go-github](google_go-github.md) — Actualización de la librería de Go para GitHub que añade gestión de colaboradores en Copilot Spaces, mejora la espera tras límites de uso y renombra estructuras de GitHub Pages.
+- **baja** · [google/skia](google_skia.md) — Actualización de mantenimiento interno en las herramientas gráficas de Vulkan y en los archivos de pruebas de Skia.
+- **media** · [NVIDIA/garak](NVIDIA_garak.md) — Es una herramienta que busca fallos de seguridad, fugas de datos y respuestas peligrosas en modelos de inteligencia artificial.
+- **media** · [google/go-cloud](google_go-cloud.md) — El kit de desarrollo de nube para Go de Google, llamado Go CDK, lanzó cambios en su versión 0.51.0 para corregir errores y mejorar la conexión con servicios como Amazon S3, Google Firestore y Azure Key Vault.
+- **media** · [NVIDIA/cudf](NVIDIA_cudf.md) — cuDF es una librería gratuita de NVIDIA para procesar tablas de datos en tarjetas gráficas GPU con CUDA.
+- **baja** · [google/pprof](google_pprof.md) — Herramienta de análisis de rendimiento que mejora su seguridad contra archivos maliciosos y corrige la compatibilidad en computadoras Mac con procesadores Apple Silicon (ARM64).
