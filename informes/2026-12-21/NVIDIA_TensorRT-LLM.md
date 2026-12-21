@@ -1,49 +1,49 @@
 # NVIDIA/TensorRT-LLM
 
-_Se revisaron los cambios: 6 commits, 42 archivos._
+_Se revisaron los cambios: 68 commits, 300 archivos._
 
-EN UNA LÍNEA: TensorRT-LLM de NVIDIA agregó soporte para gRPC, un nuevo núcleo para calcular probabilidades de solicitud y más detalle en el monitoreo de memoria para IA en GPUs NVIDIA.
+EN UNA LÍNEA: El repositorio NVIDIA/TensorRT-LLM recibió muchos cambios de optimización, kernels para GPUs NVIDIA, soporte para nuevos modelos y herramientas experimentales de recarga en caliente del forward.
 
-UTILIDAD: media
+UTILIDAD: alta
 
 ## Qué es
-- TensorRT-LLM es un repositorio de NVIDIA con 15,315 estrellas. (hecho)
-- Ofrece una API de Python para definir modelos de lenguaje grandes (LLM). (hecho)
-- Soporta optimizaciones para inferencia eficiente en GPUs NVIDIA. (hecho)
-- Incluye componentes en Python y C++ para ejecutar inferencia. (hecho)
+- TensorRT-LLM es un repositorio de NVIDIA con una API de Python para definir modelos de lenguaje grandes (LLMs) y optimizaciones para inferencia eficiente en GPUs NVIDIA. (hecho)
+- Tiene 15,327 estrellas. (hecho)
+- Incluye componentes para crear runtimes de Python y C++ que orquestan la ejecución de inferencia. (hecho)
 
 ## Qué cambió
-- Se agregó gRPC (versión v1.84.5) como dependencia externa, junto con c-ares y zlib. (hecho)
-- Se agregó la opción de compilación TRTLLM_ENABLE_ENGINE_GRPC, desactivada por defecto, para construir gRPC sin cifrado (insecure). (hecho)
-- Se agregó un núcleo Triton para calcular prompt logprobs de forma secuencial (streaming). (hecho)
-- Se amplió el monitor de memoria para registrar más espacios de trabajo: atención, FMHA, prefijos compartidos, haz (beam), GQA y mezcla de precisión. (hecho)
-- Se actualizaron archivos de atribución y licencias de terceros (abseil-cpp, c-ares, grpc, protobuf, zlib, xxhash y otros). (hecho)
-- Se agregaron pruebas para monitoreo de memoria y reducción de probabilidades de solicitud. (hecho)
-- Se cambiaron requisitos de documentación (Sphinx versión menor a 9). (hecho)
-- El soporte de gRPC está pensado para comunicación entre servicios de inferencia. (sin confirmar)
-- Las mejoras en prompt logprobs reducen el uso de memoria GPU. (sin confirmar)
+- Se actualizó la versión de 1.4.0rc8 a 1.4.0rc9 en README.md y examples/constraints.txt. (hecho)
+- Se modificaron y agregaron muchos archivos de código C++ y Python, incluyendo kernels de atención, MoE, KV cache y modelos como Qwen4, Ergo, Nemotron Shortcut, MiniMax-M3, Kimi K3.1 y Muse Spark Open. (hecho)
+- Se eliminó el archivo flashinfer_trtllm_gen.py; las notas de lanzamiento indican que la librería FMHA flashinfer_trtllm_gen fue removida y las capas ahora usan la librería nativa trtllm_gen. (hecho)
+- Se agregó soporte para Amazon Ergo en Modeling V2 con MXFP4 en SM103, caché KV FP8 y DSpark. (hecho)
+- Se agregó documentación nueva: features/kda-2fp4-replay.md y features/forward-hot-reload.md. (hecho)
+- Se agregó examples/forward_hot_reload con scripts de cliente y verificación en GPU. (hecho)
+- Se actualizaron imágenes de Docker y configuraciones de Jenkins. (hecho)
+- Se actualizaron dependencias en security_scanning. (hecho)
+
+Suposiciones (sin confirmar):
+- Que todos los cambios están listos para producción en la rama principal. (sin confirmar)
+- Que cada cambio marcado como [perf] mejora el rendimiento en todos los casos. (sin confirmar)
+- Que los nuevos modelos funcionan en hardware que no sea NVIDIA. (sin confirmar)
 
 ## Cosas útiles
-- API de Python para LLMs (código abierto y gratis).
-- Código del núcleo Triton para prompt logprobs (archivo sampler/ops/triton.py).
-- Función reduce_prompt_logprobs para reducir probabilidades (archivo executor/logprobs.py).
-- Opción para compilar gRPC estático sin cifrado (TRTLLM_ENABLE_ENGINE_GRPC).
-- Ejemplos de runtimes de inferencia en Python y C++.
+- API de Python fácil de usar para definir LLMs. (hecho)
+- Optimizaciones de inferencia para GPUs NVIDIA. (hecho)
+- Runtimes de Python y C++ para orquestar inferencia. (hecho)
+- Ejemplos de código en examples/forward_hot_reload para recarga en caliente del forward (cliente, verificación GPU, candidato identidad). (hecho)
+- Documentación de características como KDA 2FP4 checkpoint replay y forward hot reload. (hecho)
+- Lista de modelos soportados en docs/source/models/supported-models.md (incluye Ergo, Qwen4, Nemotron Shortcut, etc.). (hecho)
 
 ## Avisos
-- Requiere GPUs NVIDIA para las optimizaciones de inferencia. (hecho)
-- La opción de gRPC está desactivada por defecto. (hecho)
-- Las dependencias de gRPC incluyen abseil-cpp, protobuf, c-ares y zlib. (hecho)
-- Las licencias de terceros incluyen Apache 2.0, MIT, BSD y MPL 2.0. (hecho)
-- gRPC se compila sin cifrado (insecure). (hecho)
-- Algunas pruebas de CPU están exentas por fallos conocidos. (hecho)
-- Usar gRPC sin cifrado en redes públicas puede ser un riesgo de seguridad. (sin confirmar)
-- Usar GPUs NVIDIA puede tener costo de hardware o de nube. (sin confirmar)
-- Las pruebas exentas de CPU pueden indicar inestabilidad en entornos sin GPU. (sin confirmar)
+- Requiere GPUs NVIDIA (CUDA, TensorRT). (hecho)
+- Algunos cambios son específicos de arquitecturas SM90, SM100, SM103, SM107 y SM120. (hecho)
+- La versión es 1.4.0rc9 (release candidate), por lo que puede no ser estable. (hecho)
+- La librería flashinfer_trtllm_gen fue removida; se debe usar trtllm_gen. (hecho)
+- Algunas funciones son prototipo o experimental (por ejemplo, forward hot reload y split encode de caché de tokenización). (hecho)
+- La licencia principal no se muestra en el material proporcionado; solo se ven licencias de terceros en ATTRIBUTIONS-Python.md. (sin confirmar)
+- No se mencionan costos en el material. (sin confirmar)
 
 ## ¿Sirve para sus proyectos?
-No, en general no sirve directamente.
-Sus proyectos son: proyectos personales con IA gratis (conectores a APIs, modelos propios), apps web y automatizaciones.
-Razón: TensorRT-LLM está enfocado en optimizar inferencia en GPUs NVIDIA, no en conectores simples a APIs ni en apps web ligeras. Requiere GPU NVIDIA y conocimientos de compilación. Solo sería útil si tienen una GPU NVIDIA y quieren ejecutar modelos propios de forma eficiente. (sin confirmar que se ajuste a sus proyectos específicos)
+Sí, si sus proyectos personales con IA gratis, apps web o automatizaciones usan GPUs NVIDIA y quieren ejecutar LLMs con inferencia optimizada. No sirve si no tienen GPU NVIDIA o si buscan una solución que no requiera instalar TensorRT y CUDA.
 
 _(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_

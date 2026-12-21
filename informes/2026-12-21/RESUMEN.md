@@ -11,3 +11,15 @@
 - **media** · [google/model-viewer](google_model-viewer.md) — Componente web desarrollado por Google para mostrar modelos 3D interactivos y realidad aumentada en páginas web.
 - **media** · [google-deepmind/weathernext](google-deepmind_weathernext.md) — WeatherNext es un conjunto de modelos de inteligencia artificial de Google para pronosticar el clima y los ciclones, con código abierto y datos disponibles en la nube.
 - **media** · [google/closure-compiler](google_closure-compiler.md) — Closure Compiler es una herramienta de Google que revisa y optimiza código JavaScript.
+- **baja** · [google/guava](google_guava.md) — Guava mejoró la búsqueda de secuencias de bytes y evitó comparaciones innecesarias en mapas de su librería para Java.
+- **baja** · [google/comprehensive-rust](google_comprehensive-rust.md) — Es un curso de Google para aprender el lenguaje Rust que actualizó los comandos en su guía de instalación.
+- **baja** · [google/elephant-goldfish-model](google_elephant-goldfish-model.md) — Se actualizaron las reglas de documentación para registrar la arquitectura y los motivos por los que el autor descarta alternativas de diseño.
+- **baja** · [google/skills](google_skills.md) — Actualización menor de versión a la 1.1.27, corrección de formato de enlaces en la documentación y adición de la página web del complemento.
+- **baja** · [NVIDIA/NemoClaw](NVIDIA_NemoClaw.md) — Una plataforma de NVIDIA para ejecutar agentes de IA de forma segura en contenedores, que actualizó textos de configuración y limpieza de pruebas.
+- **media** · [google/adk-python](google_adk-python.md) — Se optimizó la selección interna de modelos con una caché por turno, se corrigió la memoria al deshacer mensajes y se documentó el desglose de tiempos de respuesta.
+- **media** · [NVIDIA/auto-ontology](NVIDIA_auto-ontology.md) — Auto Ontology es un framework de Python de NVIDIA que crea capas de razonamiento basadas en grafos sobre datos para mejorar respuestas de IA con SQL y agentes.
+- **media** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — MuJoCo es un simulador de física de propósito general, de código abierto (Apache 2.0), con enlaces de Python, visor web y nuevas herramientas de captura y anotación de pantallas.
+- **baja** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — Megatron-LM actualiza sus pruebas de integración continua, añade un kernel de Triton para acelerar el conteo de tokens en MTP y corrige detalles en el reparto de modelos MoE y Nemotron Omni.
+- **alta** · [NVIDIA/TensorRT-LLM](NVIDIA_TensorRT-LLM.md) — El repositorio NVIDIA/TensorRT-LLM recibió muchos cambios de optimización, kernels para GPUs NVIDIA, soporte para nuevos modelos y herramientas experimentales de recarga en caliente del forward.
+- **baja** · [google/or-tools](google_or-tools.md) — Google publicó actualizaciones de OR-Tools, su biblioteca gratuita de optimización operativa, con correcciones en Python, C++ y Java y cambios en la compilación con Bazel y CMake.
+- **baja** · [google/oss-fuzz](google_oss-fuzz.md) — OSS-Fuzz es una herramienta de Google para buscar errores automáticamente en software de código abierto usando fuzzing.

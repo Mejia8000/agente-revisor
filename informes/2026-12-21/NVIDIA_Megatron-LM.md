@@ -1,31 +1,31 @@
 # NVIDIA/Megatron-LM
 
-_Se revisaron los cambios: 1 commits, 4 archivos._
+_Se revisaron los cambios: 7 commits, 43 archivos._
 
-EN UNA LÍNEA: NVIDIA modificó su framework Megatron-LM para unir datos de entrenamiento de forma más eficiente usando una copia vectorizada de gradientes.
-UTILIDAD: baja
+EN UNA LÍNEA: Megatron-LM actualiza sus pruebas de integración continua, añade un kernel de Triton para acelerar el conteo de tokens en MTP y corrige detalles en el reparto de modelos MoE y Nemotron Omni.
+
+UTILIDAD: Baja
 
 ## Qué es
-Megatron-LM es un framework de NVIDIA para entrenar y ajustar modelos de IA generativa en varias computadoras al mismo tiempo.
+Megatron-LM es una biblioteca técnica de NVIDIA en Python y PyTorch diseñada para entrenar modelos gigantescos de inteligencia artificial (LLMs y modelos multimodales) repartiendo el cálculo y la memoria entre múltiples tarjetas gráficas (GPUs) de alto rendimiento.
 
 ## Qué cambió
-- Se agregó la función `cat_last_dim` en el archivo `fused_row_copy.py`. Esta función une dos tensores por su última dimensión, igual que `torch.cat` de PyTorch, pero al calcular el gradiente copia los resultados a memoria contigua con un kernel vectorizado.
-- Se modificó la función `contiguous_rows` para que funcione con `torch.compile` y con datos complejos o vistas especiales.
-- Se cambió el archivo `multi_token_prediction.py` para usar `cat_last_dim` en lugar de `torch.cat` al unir entradas y estados ocultos.
-- Se agregaron pruebas automáticas que verifican que `cat_last_dim` da el mismo resultado que `torch.cat`, tanto en los valores como en los gradientes.
+- **Nuevo kernel en Triton para MTP (*Multi-Token Prediction*):** Se agregó `fused_mtp_acceptance_counts.py`, que sustituye varias operaciones lentas de PyTorch por una sola función en GPU para calcular cuántas predicciones de tokens coincidieron con las etiquetas reales.
+- **Corrección de errores en excepciones (`dist_checkpointing`):** En la función de ayuda `debug_time`, se eliminó un comando `return` dentro de un bloque `finally`, el cual provocaba que se ocultaran y silenciaran errores si el código tardaba menos de cierto tiempo.
+- **Mejoras para Nemotron Omni y Hugging Face:** Se actualizó la compatibilidad con la biblioteca `transformers` (ahora admite versiones inferiores a 5.26) y se permite cargar y exportar metadatos del modelo multimodal Nemotron Omni de forma nativa sin forzar la ejecución de código remoto no verificado (`trust_remote_code=False`).
+- **Ajustes en modelos de mezcla de expertos (MoE):** Se corrigió la asignación de sesgos (*biases*) replicados al reorganizar pesos entre diferentes grupos de GPUs (*cross-EP weight refit*).
+- **Refactorización en paralelismo tensorial generalizado (GTP):** Se separaron las operaciones de recolección y reducción de tensores en un módulo nuevo (`gtp_placements.py`).
+- **Cambios en pruebas automatizadas (CI):** Se actualizó `pytest-testmon` a la versión 2.4.2 y se configuró el sistema para que ejecute únicamente las pruebas del componente *Bridge* cuando solo se toquen esos archivos.
 
 ## Cosas útiles
-- Código en Python y PyTorch para unir tensores y copiar gradientes de forma contigua, listo para reutilizar en proyectos que usen CUDA.
-- Pruebas unitarias que sirven como ejemplo de cómo validar operaciones de tensores bit a bit.
+- **Ejemplo de kernel de Triton:** El archivo `megatron/core/fusions/fused_mtp_acceptance_counts.py` sirve como código de referencia para aprender a comparar tensores de enteros bidimensionales en GPU directamente con Triton y evitar conversiones intermedias en PyTorch.
+- *Nota sobre modelos o APIs gratis:* Este repositorio no ofrece APIs públicas gratuitas ni modelos listos para usar en un clic; es código fuente para entrenamiento avanzado.
 
 ## Avisos
-- Requiere tarjeta de video NVIDIA con CUDA (hecho, según las pruebas que se saltan si no hay GPU).
-- Requiere la librería Triton para usar la copia vectorizada (sin confirmar si es obligatoria en todos los casos, el código la usa cuando está disponible).
-- No se muestra la licencia en el material (sin confirmar si permite uso gratuito en proyectos personales).
-- No se mide cuánto mejora la velocidad en la práctica (sin confirmar que sea más rápido).
-- Solo es relevante para quien entrene modelos grandes de IA con PyTorch; no sirve para apps web simples ni para conectar APIs sin entrenamiento propio.
+- **Requisitos de hardware extremos:** Está diseñado para servidores y clústeres con tarjetas gráficas profesionales de NVIDIA (como H100 o GB200); no está pensado para ordenadores portátiles o servidores básicos.
+- **Dependencias pesadas:** Requiere configurar entornos complejos con CUDA, PyTorch, Triton y herramientas propietarias como Transformer Engine.
+- **Licencia:** Distribuido habitualmente bajo licencias de código abierto de NVIDIA (sin confirmar el texto de cada submódulo en esta entrega), pero su uso en infraestructura propia implica altos costos de electricidad o alquiler de GPUs en la nube.
 
 ## ¿Sirve para sus proyectos?
-No. Sus proyectos son personales con IA gratis, conectores a APIs, modelos propios, apps web y automatizaciones. Este cambio está enfocado en entrenamiento distribuido de modelos grandes, necesita GPU NVIDIA y no está diseñado para apps web ni para conectar APIs existentes.
-
-_(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_
+**No.** 
+Megatron-LM es una herramienta para entrenar o ajustar modelos gigantes en supercomputadoras o centros de datos. Para proyectos personales con IA gratuita (consumir APIs de OpenAI/Anthropic/Google, conectar modelos ligeros locales), crear aplicaciones web o montar automatizaciones, esta herramienta es excesivamente compleja, innecesaria y no funcionará en hardware doméstico o servidores estándar.
