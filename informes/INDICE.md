@@ -5,6 +5,7 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 
 ## Utilidad alta
 
+- [google/adk-go](2026-12-21/google_adk-go.md) (2026-12-21) — google/adk-go es un kit de herramientas de código abierto en Go para crear, evaluar y desplegar agentes de IA, y su versión más reciente es la 2.11.0.
 - [google-gemini/gemini-cli](2026-12-19/google-gemini_gemini-cli.md) (2026-12-19) — Gemini CLI agregó control de confianza de carpetas antes de iniciar entornos aislados (sandbox) y mejoró cómo los subagentes manejan errores y se recuperan.
 - [google/adk-python](2026-12-19/google_adk-python.md) (2026-12-19) — Google actualizó su kit de herramientas ADK para Python con correcciones de errores y nuevas funciones para pausar sandboxes, compartir clientes de red y manejar el estado de agentes de IA.
 - [google-deepmind/mujoco](2026-12-19/google-deepmind_mujoco.md) (2026-12-19) — MuJoCo es un simulador de física de código abierto con nuevas texturas procedurales, mejoras en identificación de sistemas y correcciones para Python 3.11 y contactos.
@@ -34,12 +35,17 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 - [google/adk-python](2026-12-10/google_adk-python.md) (2026-12-10) — El kit de herramientas ADK para Python se actualizó para crear, evaluar y desplegar agentes de inteligencia artificial con más facilidad.
 - [google-gemini/cookbook](2026-12-10/google-gemini_cookbook.md) (2026-12-10) — El repositorio google-gemini/cookbook ofrece ejemplos y guías para usar la API de Gemini y recientemente corrigió tres enlaces rotos en una guía de inicio.
 - [google/adk-python](2026-12-09/google_adk-python.md) (2026-12-09) — Google ADK para Python es un kit de herramientas de código abierto para crear, evaluar y desplegar agentes de IA con control total, y recibió muchas actualizaciones recientes.
-- [NVIDIA/NemoClaw](2026-12-08/NVIDIA_NemoClaw.md) (2026-12-08) — NemoClaw es una herramienta de NVIDIA para ejecutar agentes de IA como Hermes y OpenClaw dentro de OpenShell con inferencia gestionada.
-- [google-gemini/cookbook](2026-12-08/google-gemini_cookbook.md) (2026-12-08) — El repositorio google-gemini/cookbook ofrece ejemplos y guías para usar la API de Gemini, y su cambio reciente solo eliminó un enlace roto de un notebook.
-- [google-gemini/cookbook](2026-12-08/google-gemini_cookbook.md) (2026-12-08) — El repositorio google-gemini/cookbook ofrece ejemplos y guías para usar la API de Gemini de Google en notebooks listos para probar en Colab.
 
 ## Utilidad media
 
+- [NVIDIA/auto-ontology](2026-12-21/NVIDIA_auto-ontology.md) (2026-12-21) — NVIDIA actualizó Auto Ontology, un framework Python para grafos semánticos, para manejar mejor enteros en MySQL y validar relaciones entre tablas.
+- [NVIDIA/TensorRT-LLM](2026-12-21/NVIDIA_TensorRT-LLM.md) (2026-12-21) — TensorRT-LLM de NVIDIA agregó soporte para gRPC, un nuevo núcleo para calcular probabilidades de solicitud y más detalle en el monitoreo de memoria para IA en GPUs NVIDIA.
+- [google/osv-scanner](2026-12-21/google_osv-scanner.md) (2026-12-21) — OSV-Scanner es una herramienta gratuita de Google que busca vulnerabilidades en proyectos usando la base de datos pública de osv.dev.
+- [google/go-github](2026-12-21/google_go-github.md) (2026-12-21) — La librería oficial de Go para GitHub agregó soporte para Copilot Spaces de usuarios y corrigió varios detalles de su conexión a la API.
+- [NVIDIA/Isaac-GR00T](2026-12-21/NVIDIA_Isaac-GR00T.md) (2026-12-21) — NVIDIA Isaac GR00T N1.7 es un modelo de visión, lenguaje y acción de código abierto para controlar robots humanoides y brazos robóticos.
+- [google/model-viewer](2026-12-21/google_model-viewer.md) (2026-12-21) — Componente web desarrollado por Google para mostrar modelos 3D interactivos y realidad aumentada en páginas web.
+- [google-deepmind/weathernext](2026-12-21/google-deepmind_weathernext.md) (2026-12-21) — WeatherNext es un conjunto de modelos de inteligencia artificial de Google para pronosticar el clima y los ciclones, con código abierto y datos disponibles en la nube.
+- [google/closure-compiler](2026-12-21/google_closure-compiler.md) (2026-12-21) — Closure Compiler es una herramienta de Google que revisa y optimiza código JavaScript.
 - [google/elephant-goldfish-model](2026-12-20/google_elephant-goldfish-model.md) (2026-12-20) — El repositorio google/elephant-goldfish-model publicó un diseño para agregar un modo interactivo a su plugin de revisión de software con agentes.
 - [google-deepmind/mujoco](2026-12-20/google-deepmind_mujoco.md) (2026-12-20) — MuJoCo actualiza su visor web moviendo código del navegador a JavaScript compartido y añade generadores de wrappers para sus funciones de física.
 - [NVIDIA/garak](2026-12-20/NVIDIA_garak.md) (2026-12-20) — Es una herramienta que busca fallos de seguridad, fugas de datos y respuestas peligrosas en modelos de inteligencia artificial.
@@ -133,16 +139,13 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 - [NVIDIA/NemoClaw](2026-12-09/NVIDIA_NemoClaw.md) (2026-12-09) — El repositorio NVIDIA/NemoClaw agregó una forma automática de etiquetar versiones de sus pull requests y actualizó sus guías de documentación para humanos y programas de inteligencia artificial.
 - [google-deepmind/mujoco](2026-12-09/google-deepmind_mujoco.md) (2026-12-09) — MuJoCo es un simulador de física general que recibió correcciones de errores, mejoras de velocidad en rayos y cambios en su caché de mallas y documentación.
 - [google/or-tools](2026-12-09/google_or-tools.md) (2026-12-09) — Google corrigió errores de cálculo con números muy grandes y agregó soporte para índices negativos en su herramienta gratuita de optimización OR-Tools.
-- [google-gemini/gemini-cli](2026-12-08/google-gemini_gemini-cli.md) (2026-12-08) — Se eliminaron npm y npx de la imagen de Docker por defecto de Gemini CLI para hacerla más ligera, y se agregaron mejores mensajes de error y guías para reactivarlos.
-- [google/skills](2026-12-08/google_skills.md) (2026-12-08) — Google agregó dos guías de diagnóstico para Google Cloud Integration Connectors: una sobre redes, Private Service Connect y DNS, y otra sobre autenticación, esquemas, eventos y facturación.
-- [google/adk-python](2026-12-08/google_adk-python.md) (2026-12-08) — Kit de herramientas de Google en Python para crear agentes de inteligencia artificial que ahora actualiza instrucciones en tiempo real y soporta el nuevo SDK de OpenAI.
-- [NVIDIA/Megatron-LM](2026-12-08/NVIDIA_Megatron-LM.md) (2026-12-08) — NVIDIA actualizó Megatron-LM con soporte para convertir y entrenar modelos grandes como Ling 2.0, DiffusionGemma, Kimi K3, Inkling2 y Qwen4-Exp, además de mejorar la verificación de puntos de control y la selección de pasos de entrenamiento.
-- [NVIDIA/TensorRT-LLM](2026-12-08/NVIDIA_TensorRT-LLM.md) (2026-12-08) — TensorRT-LLM es una biblioteca de NVIDIA para optimizar y ejecutar modelos de lenguaje grandes en GPUs NVIDIA mediante una API de Python.
-- [google/or-tools](2026-12-08/google_or-tools.md) (2026-12-08) — Google OR-Tools es una biblioteca gratuita de optimización y investigación de operaciones con enlaces para Python y otros lenguajes.
-- [google/adk-python](2026-12-08/google_adk-python.md) (2026-12-08) — Actualización del kit de herramientas de Google para crear agentes de IA con mejoras de rendimiento multiagente, mayor seguridad en sesiones y ajustes en APIs de Gemini y OpenAI.
 
 ## Utilidad baja
 
+- [google-deepmind/mujoco](2026-12-21/google-deepmind_mujoco.md) (2026-12-21) — MuJoCo añadió la opción de liberar memoria de imágenes en su visor web pasando datos vacíos y ajustó una prueba interna de texturas.
+- [NVIDIA/Megatron-LM](2026-12-21/NVIDIA_Megatron-LM.md) (2026-12-21) — NVIDIA modificó su framework Megatron-LM para unir datos de entrenamiento de forma más eficiente usando una copia vectorizada de gradientes.
+- [NVIDIA/cudf](2026-12-21/NVIDIA_cudf.md) (2026-12-21) — NVIDIA agregó a cuDF soporte para reducciones definidas por el usuario en GPU y cambió cómo se pasan los índices de fila en transformaciones y uniones.
+- [google/tsunami-security-scanner](2026-12-21/google_tsunami-security-scanner.md) (2026-12-21) — Tsunami es un escáner de seguridad de red de código abierto que busca vulnerabilidades graves mediante complementos.
 - [google/comprehensive-rust](2026-12-20/google_comprehensive-rust.md) (2026-12-20) — Es un curso de Google para aprender el lenguaje Rust, cuya última actualización solo ajusta pruebas internas de diseño de sus diapositivas.
 - [NVIDIA/auto-ontology](2026-12-20/NVIDIA_auto-ontology.md) (2026-12-20) — NVIDIA Auto-Ontology eliminó su sistema previo de verificación de cobertura de entidades/preguntas y mejoró la limpieza de vectores en el historial de conversaciones.
 - [NVIDIA/Megatron-LM](2026-12-20/NVIDIA_Megatron-LM.md) (2026-12-20) — Megatron-LM añade recetas y procesadores de datos para entrenar y ajustar modelos multimodales (visión y texto) como Qwen3.5-VL, Muse e Inkling 2 en clústeres de GPUs NVIDIA.
@@ -297,20 +300,6 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 - [NVIDIA/TensorRT-LLM](2026-12-09/NVIDIA_TensorRT-LLM.md) (2026-12-09) — El repositorio NVIDIA/TensorRT-LLM recibió muchas actualizaciones de código, documentación y herramientas para ejecutar modelos de lenguaje grandes de forma eficiente en tarjetas NVIDIA GPU.
 - [google/ax](2026-12-09/google_ax.md) (2026-12-09) — Google agregó una guía rápida para ejecutar un agente de programación en su sistema AX de orquestación de agentes en un clúster local.
 - [google/oss-fuzz](2026-12-09/google_oss-fuzz.md) (2026-12-09) — Google actualizó OSS-Fuzz para usar solo Ubuntu 24.04, eliminó soporte de Ubuntu 20.04 y agregó un nuevo proyecto de pruebas automáticas en JavaScript.
-- [google/filament](2026-12-08/google_filament.md) (2026-12-08) — Google actualizó su motor de gráficos 3D Filament para evitar que se cierre en máquinas virtuales con gráficos virgl.
-- [google-deepmind/mujoco](2026-12-08/google-deepmind_mujoco.md) (2026-12-08) — Ajustes internos de compilación y optimización para el simulador de física MuJoCo.
-- [NVIDIA/TensorRT](2026-12-08/NVIDIA_TensorRT.md) (2026-12-08) — NVIDIA corrigió un error en Polygraphy, parte de TensorRT, al rellenar tensores de PyTorch en el lado equivocado.
-- [google/oss-fuzz](2026-12-08/google_oss-fuzz.md) (2026-12-08) — OSS-Fuzz es una herramienta gratuita de Google que busca errores automáticamente en programas de código abierto usando pruebas con datos aleatorios.
-- [google/guava](2026-12-08/google_guava.md) (2026-12-08) — Actualización técnica de la librería Java de Google que corrige un fallo de sincronización en su sistema de caché, añade pruebas internas y arregla erratas en la documentación.
-- [google/googletest](2026-12-08/google_googletest.md) (2026-12-08) — GoogleTest corrigió un detalle de texto agregando dos puntos (":") que faltaban en un mensaje de error.
-- [google/comprehensive-rust](2026-12-08/google_comprehensive-rust.md) (2026-12-08) — Es un curso de Google para aprender a programar en Rust que en esta actualización solo corrigió errores de escritura y un enlace interno.
-- [google/elephant-goldfish-model](2026-12-08/google_elephant-goldfish-model.md) (2026-12-08) — Herramienta de agentes de IA para revisar y documentar software que ahora es más segura al evitar ejecutar código ajeno y mejora el filtrado de sus reportes.
-- [google/skills](2026-12-08/google_skills.md) (2026-12-08) — Se añadió una guía para que agentes de IA aprendan a diagnosticar y medir el rendimiento y patrones de consulta en Google Cloud Bigtable.
-- [google/gson](2026-12-08/google_gson.md) (2026-12-08) — Corrección de errores tipográficos y de redacción en los comentarios de documentación (Javadoc) de la biblioteca Gson para Java.
-- [NVIDIA/NemoClaw](2026-12-08/NVIDIA_NemoClaw.md) (2026-12-08) — Actualización interna de mantenimiento que simplifica el escaneo de seguridad con Grype, retira la mención a un servidor MCP roto y refuerza los requisitos de publicación.
-- [google/filament](2026-12-08/google_filament.md) (2026-12-08) — Motor gráfico 3D que corrige fallos al agrupar objetos para dibujar y mejora la sincronización de cargas en OpenGL.
-- [google-deepmind/mujoco](2026-12-08/google-deepmind_mujoco.md) (2026-12-08) — MuJoCo optimiza la velocidad del motor físico y de rayos, renueva la física de telas 2D, permite elegir cámaras en el visor web y elimina ejecutables para Mac con Intel.
-- [NVIDIA/Megatron-LM](2026-12-08/NVIDIA_Megatron-LM.md) (2026-12-08) — NVIDIA actualizó Megatron-LM, su código para entrenar modelos de lenguaje grandes, con mejoras en la exportación de modelos, la inferencia con imágenes y videos, y el entrenamiento distribuido.
 
 ## Utilidad sin dato
 
@@ -332,4 +321,3 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 - [google/go-github](2026-12-13/google_go-github.md) (2026-12-13) — ver informe
 - [NVIDIA/TensorRT-LLM](2026-12-12/NVIDIA_TensorRT-LLM.md) (2026-12-12) — ver informe
 - [google/adk-python](2026-12-10/google_adk-python.md) (2026-12-10) — ver informe
-- [NVIDIA/auto-ontology](2026-12-08/NVIDIA_auto-ontology.md) (2026-12-08) — ver informe

@@ -1,0 +1,13 @@
+- **media** · [NVIDIA/auto-ontology](NVIDIA_auto-ontology.md) — NVIDIA actualizó Auto Ontology, un framework Python para grafos semánticos, para manejar mejor enteros en MySQL y validar relaciones entre tablas.
+- **baja** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — MuJoCo añadió la opción de liberar memoria de imágenes en su visor web pasando datos vacíos y ajustó una prueba interna de texturas.
+- **baja** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — NVIDIA modificó su framework Megatron-LM para unir datos de entrenamiento de forma más eficiente usando una copia vectorizada de gradientes.
+- **media** · [NVIDIA/TensorRT-LLM](NVIDIA_TensorRT-LLM.md) — TensorRT-LLM de NVIDIA agregó soporte para gRPC, un nuevo núcleo para calcular probabilidades de solicitud y más detalle en el monitoreo de memoria para IA en GPUs NVIDIA.
+- **media** · [google/osv-scanner](google_osv-scanner.md) — OSV-Scanner es una herramienta gratuita de Google que busca vulnerabilidades en proyectos usando la base de datos pública de osv.dev.
+- **media** · [google/go-github](google_go-github.md) — La librería oficial de Go para GitHub agregó soporte para Copilot Spaces de usuarios y corrigió varios detalles de su conexión a la API.
+- **baja** · [NVIDIA/cudf](NVIDIA_cudf.md) — NVIDIA agregó a cuDF soporte para reducciones definidas por el usuario en GPU y cambió cómo se pasan los índices de fila en transformaciones y uniones.
+- **alta** · [google/adk-go](google_adk-go.md) — google/adk-go es un kit de herramientas de código abierto en Go para crear, evaluar y desplegar agentes de IA, y su versión más reciente es la 2.11.0.
+- **baja** · [google/tsunami-security-scanner](google_tsunami-security-scanner.md) — Tsunami es un escáner de seguridad de red de código abierto que busca vulnerabilidades graves mediante complementos.
+- **media** · [NVIDIA/Isaac-GR00T](NVIDIA_Isaac-GR00T.md) — NVIDIA Isaac GR00T N1.7 es un modelo de visión, lenguaje y acción de código abierto para controlar robots humanoides y brazos robóticos.
+- **media** · [google/model-viewer](google_model-viewer.md) — Componente web desarrollado por Google para mostrar modelos 3D interactivos y realidad aumentada en páginas web.
+- **media** · [google-deepmind/weathernext](google-deepmind_weathernext.md) — WeatherNext es un conjunto de modelos de inteligencia artificial de Google para pronosticar el clima y los ciclones, con código abierto y datos disponibles en la nube.
+- **media** · [google/closure-compiler](google_closure-compiler.md) — Closure Compiler es una herramienta de Google que revisa y optimiza código JavaScript.
