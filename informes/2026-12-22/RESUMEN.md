@@ -1,0 +1,14 @@
+- **media** · [google-gemini/gemini-cli](google-gemini_gemini-cli.md) — Este proyecto es un agente de inteligencia artificial de código abierto que usa Gemini en la terminal y se corrigió un error al compilar.
+- **media** · [google/guava](google_guava.md) — Guava es una librería gratuita de Google con herramientas comunes para programar en Java.
+- **media** · [google/skills](google_skills.md) — Google actualizó sus ejemplos de la API de Gemini para usar por defecto el modelo "gemini-helium" en lugar de "gemini-4-hydrogen".
+- **alta** · [NVIDIA/NemoClaw](NVIDIA_NemoClaw.md) — NemoClaw es una herramienta de NVIDIA para ejecutar agentes de inteligencia artificial, como Hermes y OpenClaw, de forma más segura dentro de OpenShell.
+- **alta** · [google/adk-python](google_adk-python.md) — Google ADK Python es una herramienta gratuita de código abierto para crear, evaluar y desplegar agentes de inteligencia artificial en Python.
+- **baja** · [NVIDIA/auto-ontology](NVIDIA_auto-ontology.md) — Se actualizó una habilidad interna para documentar cómo solucionar errores de conflicto (HTTP 409) al importar datos en el sistema de ontologías.
+- **baja** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — MuJoCo es un simulador de física de Google DeepMind que ahora soporta contacto IPC en objetos flexibles 2D y 3D en GPU.
+- **media** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — NVIDIA actualizó Megatron-LM, su herramienta para entrenar modelos de IA generativa en muchas tarjetas gráficas a la vez, con mejoras en velocidad, entrenamiento distribuido y un nuevo módulo para armar respuestas de chat.
+- **media** · [NVIDIA/TensorRT-LLM](NVIDIA_TensorRT-LLM.md) — NVIDIA publicó cambios en TensorRT-LLM que añaden kernels para GPUs nuevas, soporte para Mistral Large 4 y mejoras en la caché KV y el protocolo de control.
+- **baja** · [google/guice](google_guice.md) — Google quitó la caché del método toString() en la clase Key de su framework Guice para Java.
+- **baja** · [NVIDIA/cosmos](NVIDIA_cosmos.md) — NVIDIA añadió una guía para usar el modelo Cosmos3-Nano-Sim-Bimanual con el servidor TensorRT-LLM y crear videos de robots de dos brazos.
+- **media** · [google/sentencepiece](google_sentencepiece.md) — SentencePiece es una herramienta de Google para dividir texto en piezas que usan las redes neuronales de generación de texto.
+- **alta** · [google/osv-scanner](google_osv-scanner.md) — osv-scanner es una herramienta de Google que busca vulnerabilidades conocidas en paquetes de software usando la base de datos pública osv.dev.
+- **media** · [google/go-github](google_go-github.md) — Biblioteca en lenguaje Go para usar la API de GitHub que corrige nombres de campos y la lectura de datos de paquetes.
