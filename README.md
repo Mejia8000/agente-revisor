@@ -1,6 +1,6 @@
 # Agente revisor
 
-Creado por **José Ramón Mejía** (Managua, Nicaragua), 2026.
+Creado por **Mejía** (Managua, Nicaragua), 2026.
 
 Un agente que vigila GitHub por ti y te explica en español lo que encuentra, sin pagar nada.
 
