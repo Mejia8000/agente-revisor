@@ -1,52 +1,27 @@
 # NVIDIA/Megatron-LM
 
-_Se revisaron los cambios: 7 commits, 28 archivos._
+_Se revisaron los cambios: 3 commits, 40 archivos._
 
-EN UNA LÍNEA: NVIDIA actualizó Megatron-LM, su herramienta para entrenar modelos de IA generativa en muchas tarjetas gráficas a la vez, con mejoras en velocidad, entrenamiento distribuido y un nuevo módulo para armar respuestas de chat.
+EN UNA LÍNEA: Actualización de Megatron-LM que añade configuraciones para ajuste fino con LoRA en 11 familias de modelos, un núcleo optimizado para capas MoE y una corrección en cuantización.
 
-UTILIDAD: media
+UTILIDAD: Baja
 
 ## Qué es
-Hechos:
-- Megatron-LM es una herramienta de NVIDIA para pre-entrenar y ajustar modelos de IA generativa de forma distribuida (en varias tarjetas gráficas al mismo tiempo).
-- El repositorio tiene 18 851 estrellas.
-- El material muestra cambios de código y documentación, no un programa nuevo listo para instalar.
-
-Suposiciones:
-- Que el software se puede usar sin pagar (sin confirmar).
-- Que no tiene restricciones de licencia para uso personal o comercial (sin confirmar).
+Megatron-LM es un entorno de trabajo de NVIDIA especializado en entrenar y personalizar modelos de lenguaje e inteligencia artificial gigantescos, distribuyendo la carga de trabajo entre clústeres de muchas tarjetas gráficas empresariales.
 
 ## Qué cambió
-Hechos (lo que muestra el material):
-- Se agregó una forma de copiar las entradas de varios pequeños lotes de datos de una sola vez en gráficos CUDA de iteración completa, para reducir el tiempo que espera el procesador principal.
-- Se creó un archivo nuevo llamado chat_renderer.py que separa la lógica de armar chats del servidor web, para que se pueda reutilizar en otros programas sin depender del servidor.
-- Se movió código de chat_completions.py a chat_renderer.py: extracción de imágenes y videos, limpieza de mensajes, plantillas de chat, parsers y construcción de respuestas al estilo OpenAI.
-- Se agregó una opción de configuración llamada cuda_graph_batched_input_staging, desactivada por defecto.
-- Se corrigió un error de paréntesis en la condición para activar flujos de alta prioridad en FSDP en tarjetas nuevas (arquitectura Blackwell y posteriores).
-- Se cambió la validación de argumentos de configuración: ahora se revisan las claves antes de crear los valores y se avisa o se detiene si hay claves inesperadas.
-- Se agregaron y actualizaron pruebas unitarias para estas funciones.
-
-Suposiciones:
-- Que estos cambios hacen el entrenamiento más rápido (sin confirmar).
-- Que el nuevo chat_renderer es más seguro que el código anterior (sin confirmar).
-- Que la opción de gráficos CUDA reduce el tiempo de espera en servidores reales (sin confirmar).
+- **Recetas de LoRA para 11 familias de modelos:** Se incorporaron archivos de configuración directa para realizar ajuste fino ligero (PEFT/LoRA) en modelos como Llama 3/3.1/3.2, Qwen 3.5 VL, Nemotron 3/3.5, Gemma 4 VL, DeepSeek/Moonlight, GLM-5, entre otros.
+- **Fusión de gradientes en MoE (`moe_fuse_input_grad`):** Se añadió una optimización basada en Triton (`fused_multi_read_rmsnorm`) que agrupa la suma de gradientes cuando varias partes de una capa de expertos (el enrutador y los expertos compartidos) leen la misma entrada, reduciendo operaciones intermedias de memoria.
+- **Corrección numérica en cuantización:** Se ajustó la función `scale_from_amax` para evitar que números extremadamente pequeños se redondeen a cero al calcular escalas de cuantización, lo que causaba errores de cálculo numérico no válido (`NaN`).
 
 ## Cosas útiles
-- Código de ejemplo para renderizado de chats compatible con OpenAI en la clase ChatRenderer (archivo chat_renderer.py).
-- Funciones reutilizables para limpiar mensajes, extraer imágenes y videos, y construir respuestas de chat.
-- Opción para usar gráficos CUDA con entrada por lotes en entrenamiento.
-- Pruebas unitarias que sirven como ejemplo de cómo usar estas funciones.
-- Todo es código abierto del repositorio NVIDIA/Megatron-LM.
+- **Parámetros de referencia para LoRA:** Dentro de las recetas (`megatron/bridge/models/.../recipes/`) se muestran valores probados por NVIDIA (capas a intervenir como `linear_qkv`, valores de rango alfa, tasas de aprendizaje y tamaño de lote) que pueden servir como guía de consulta técnica para configurar LoRA en otras herramientas más ligeras.
+- No ofrece modelos listos para descargar directamente, ni APIs gratuitas ni código reutilizable para consumo directo en apps convencionales.
 
 ## Avisos
-- Requiere tarjetas gráficas NVIDIA y conocimientos avanzados de entrenamiento distribuido; no es para principiantes.
-- Puede requerir mucha memoria y potencia de cómputo.
-- No se muestra la licencia en el material, así que no se puede confirmar si es gratis para uso comercial (sin confirmar).
-- Algunas funciones están marcadas como experimentales.
-- La opción de gráficos CUDA por lotes está desactivada por defecto y puede no funcionar en todos los casos.
-- El código está en inglés y requiere saber programar en Python y usar PyTorch.
+- **Requisitos de hardware inaccesibles para proyectos personales:** Las recetas y pruebas están diseñadas para funcionar en servidores empresariales con tarjetas NVIDIA H100, H200 o GB200 (la mayoría exige entre 4, 16, 32 o más de 100 GPUs funcionando en paralelo).
+- **Prerrequisitos estrictos:** El uso de LoRA exige tener previamente el modelo base descargado y convertido al formato distribuido interno de Megatron (`torch_dist`).
+- **Costos y límites:** No es una biblioteca para inferencia rápida ni para consumo de bajo costo. Intentar ejecutarlo en ordenadores domésticos fallará por falta de memoria y arquitectura GPU incompatible.
 
 ## ¿Sirve para sus proyectos?
-No, en su mayor parte. Megatron-LM está diseñado para entrenar modelos grandes en clusters de tarjetas gráficas NVIDIA, no para proyectos personales ligeros, conectores simples a APIs ni apps web pequeñas. Sí podría servir solo si quieren construir su propio servidor de chat con modelos propios y necesitan reutilizar el código de renderizado de chats (ChatRenderer), pero aún así necesitan infraestructura de GPU y experiencia avanzada.
-
-_(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_
+No. Para proyectos personales con herramientas gratuitas, automatizaciones y desarrollo web conectado a APIs, Megatron-LM no es aplicable. Es un software de infraestructura pesada pensado para centros de datos de investigación o entrenamiento a escala masiva, no para crear aplicaciones o integrar servicios de IA.

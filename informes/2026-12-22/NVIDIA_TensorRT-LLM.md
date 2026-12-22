@@ -1,43 +1,47 @@
 # NVIDIA/TensorRT-LLM
 
-_Se revisaron los cambios: 14 commits, 300 archivos._
+_Se revisaron los cambios: 44 commits, 300 archivos._
 
-EN UNA LÍNEA: NVIDIA publicó cambios en TensorRT-LLM que añaden kernels para GPUs nuevas, soporte para Mistral Large 4 y mejoras en la caché KV y el protocolo de control.
+EN UNA LÍNEA: TensorRT-LLM de NVIDIA es un repositorio de código abierto con API de Python y kernels en C++ para ejecutar modelos de lenguaje grandes de forma eficiente en tarjetas NVIDIA GPU.
 
-UTILIDAD: media
+UTILIDAD: alta
 
 ## Qué es
-TensorRT-LLM es una biblioteca de NVIDIA con API de Python para definir modelos de lenguaje grandes (LLM) y ejecutar inferencia eficiente en GPUs NVIDIA. Incluye runtimes en Python y C++. El repositorio tiene 15 330 estrellas. (hecho)
+- Repositorio NVIDIA/TensorRT-LLM con 15,339 estrellas.
+- Proporciona una API de Python para definir modelos de lenguaje grandes (LLM).
+- Soporta optimizaciones para hacer inferencia eficiente en tarjetas NVIDIA GPU.
+- Contiene componentes en Python y C++ para crear tiempos de ejecución que coordinan la inferencia.
+- Los archivos nuevos y modificados muestran encabezados de licencia Apache-2.0.
 
 ## Qué cambió
-- Se agregaron archivos de kernels para "draft MoE" en arquitectura SM103 (más de 1000 líneas de código CUDA). (hecho)
-- Se modificó el gestor de caché KV versión 2 con anticipación de memoria (prefetch), control de eventos CUDA y vinculación a nodos NUMA. (hecho)
-- Se actualizó el protocolo de control de la versión 1.3 a la 1.4, incluyendo nuevos mensajes de metadatos de runtime y supresión de tokens. (hecho)
-- Se agregó soporte para el modelo Mistral Large 4 en arquitecturas SM103 y SM107, con nuevos kernels de atención y MoE. (hecho)
-- Se actualizaron archivos de integración continua (Jenkins/Slurm) con control de tiempos de espera y metadatos de trabajos. (hecho)
-- Se actualizaron dependencias en archivos poetry.lock de seguridad (por ejemplo, pyarrow, fastapi, boto3). (hecho)
-- La documentación describe consultas de admisión para caché KV, enrutamiento consciente de trabajo y ejemplos YAML. (hecho)
-
-Suposiciones (sin confirmar):
-- Los cambios marcados como "perf" mejoran el rendimiento real de inferencia. (sin confirmar)
-- El soporte para Mistral Large 4 está listo para usar en producción. (sin confirmar)
-- Las actualizaciones de dependencias corrigen problemas de seguridad. (sin confirmar)
+- 44 commits desde la última revisión.
+- Cambios en el administrador de caché KV: permite cambiar el tamaño sin mover páginas mientras hay cachés activas, y libera memoria física de la GPU.
+- Mejoras en el balanceo de carga de MoE (mezcla de expertos): señales entre CPU y GPU y soporte para varios rangos.
+- Nuevos kernels CUDA para DSpark stage 0 en arquitectura SM103.
+- Nuevos kernels Engram para SM103 con operaciones de puerta y colapso.
+- Soporte para multicast en UserBuffers (comunicación entre GPUs).
+- Servidor gRPC directo para rango 0 y anillo de memoria compartida (POSIX SHM) para postprocesamiento.
+- Actualización de encabezados de derechos de autor al año 2026.
+- Nuevas pruebas unitarias para el relleno de enrutamiento MoE.
+- Cambios en documentación: paneles de rendimiento MoE, guía de atención dispersa, servicio desdisgregado, decodificación guiada y decodificación especulativa.
 
 ## Cosas útiles
-- API de Python para definir y ejecutar LLMs en GPUs NVIDIA. (hecho)
-- Código fuente en C++ y CUDA reutilizable para kernels MoE y caché KV. (hecho)
-- Documentación con ejemplos de configuración YAML para conectores de caché KV. (hecho)
-- Ejemplo de generación de video con parámetro --num_frames. (hecho)
-- Licencia Apache 2.0 (uso gratuito). (hecho)
+- API de Python para definir y ejecutar LLM (código abierto y gratis).
+- Códigos de ejemplo en C++ y Python reutilizables (kernels, enlaces de Python, pruebas unitarias).
+- Herramientas de referencia (benchmarks) para modelos MoE.
+- Ejemplos de configuración para modelos como DeepSeek, Qwen, GLM y Kimi.
+- Código de kernels CUDA para arquitecturas SM100, SM103 y SM107.
 
 ## Avisos
-- Requiere hardware NVIDIA GPU; algunas funciones solo funcionan en arquitecturas nuevas (SM103, SM107). (hecho)
-- Licencia Apache 2.0. (hecho)
-- El código es avanzado (C++, CUDA, Triton) y no es apto para principiantes. (hecho)
-- Algunas opciones de caché KV están marcadas como "prototype". (hecho)
-- No se mencionan costos del software, pero se necesita hardware NVIDIA. (hecho)
+- Requiere tarjetas NVIDIA GPU para la inferencia acelerada (sin confirmar que funcione bien solo en CPU).
+- Muchos cambios requieren arquitecturas específicas de NVIDIA (SM103, SM107, etc.) (sin confirmar que funcione en tarjetas más antiguas).
+- Algunas funciones están marcadas como prototipo o experimental (sin confirmar que estén listas para producción).
+- Licencia Apache-2.0.
+- El código es principalmente C++ y CUDA; necesita compilación para usar los kernels (sin confirmar que haya binarios precompilados).
+- Algunos cambios afectan solo a tarjetas de centros de datos (GB200, GB300, H100, etc.).
+- No se mencionan costos en el material (sin confirmar costos de uso en la nube).
 
 ## ¿Sirve para sus proyectos?
-No. Sus proyectos son personales con IA gratis, conectores a APIs, apps web y automatizaciones. TensorRT-LLM está enfocado en inferencia optimizada para GPUs NVIDIA, requiere hardware específico y conocimientos avanzados. No es una herramienta ligera para conectar APIs gratuitas ni para automatizaciones web simples. (hecho, según la descripción del repositorio)
+Sí, si sus proyectos personales usan tarjetas NVIDIA GPU y quieren ejecutar modelos de lenguaje grandes con inferencia optimizada. El repositorio tiene API de Python y ejemplos de código reutilizables para conectores a APIs y modelos propios. No sirve si no tiene tarjetas NVIDIA GPU o si solo quiere apps web simples sin IA local (sin confirmar que se adapte a su caso específico sin probarlo).
 
 _(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_

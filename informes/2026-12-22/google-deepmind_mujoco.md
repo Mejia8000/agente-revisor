@@ -1,41 +1,44 @@
 # google-deepmind/mujoco
 
-_Se revisaron los cambios: 6 commits, 26 archivos._
+_Se revisaron los cambios: 11 commits, 59 archivos._
 
-EN UNA LÍNEA: MuJoCo es un simulador de física de Google DeepMind que ahora soporta contacto IPC en objetos flexibles 2D y 3D en GPU.
-UTILIDAD: baja
+EN UNA LÍNEA: MuJoCo agregó una superposición de alambre translúcido, una barra de reproducción en Studio y mejoras en colisiones de terreno y formas convexas.
+
+UTILIDAD: media
 
 ## Qué es
-- Repositorio público `google-deepmind/mujoco` con 19,145 estrellas.
-- Simulador de física de propósito general para dinámica de múltiples cuerpos con contacto.
-- Incluye motor en C, bindings para Python, soporte para GPU mediante MuJoCo Warp (MJWarp) e integración con Unity.
+MuJoCo es un simulador de física de propósito general para dinámica de múltiples cuerpos con contacto, desarrollado por Google DeepMind. El repositorio público tiene 19 173 estrellas. Incluye motor de física, renderizado (OpenGL y Filament), aplicación Studio, bindings para Python, C#, WASM y Unity, y soporte para MJX (JAX) y MuJoCo Warp.
 
 ## Qué cambió
-- Unity: soporta la bandera pasiva legacy como fallback y el integrador discreto.
-- Documentación: se añadió imagen de vista previa predeterminada y video en línea en la página de resumen.
-- MJWarp: soporta flexiones trilineares volumétricas (`dof="trilinear"`) con contacto IPC en flexiones 2D y 3D.
-- Texturas KTX: `embed="true"` está en desuso; ahora inserta los bytes crudos y muestra una advertencia de compilación. En una versión futura será un error.
-- MJWarp: se dividió la fase estrecha especulativa para reducir los tiempos de compilación JIT.
-- Modelo de ejemplo `model/flex/pinch.xml` actualizado para comparar lado a lado el contacto estándar (`efc`) contra IPC.
-- Métricas de rendimiento en GPU H100: con 64 mundos en paralelo, algunas escenas son entre 1.8x y 68.1x más rápidas que un núcleo de CPU; con un solo mundo, la GPU suele ser más lenta que un núcleo rápido de CPU.
-- Se añadieron metadatos para compartir en redes sociales (Open Graph y Twitter) en la plantilla de documentación.
+- Se agregó la opción "Wire Overlay" (mjRND_WIREFRAME_OVERLAY) para dibujar aristas de alambre translúcidas sobre geometría sombreada en OpenGL clásico y Filament.
+- Se reemplazó la barra de herramientas y los controles de simulación de Studio por una barra de reproducción (playbar) en la parte inferior (View > Playbar).
+- Se dividió la detección de colisiones estrecha de heightfield (terreno) en dos kernels: escaneo y resolución, en MJX-JAX y MuJoCo Warp.
+- Se agregó OverflowType.HFIELD para detectar desbordamiento en colisiones de heightfield.
+- Se estabilizó la subdistancia de CCD y la proyección de plano.
+- Se evitó que el testigo de EPA se extienda fuera del casco convexo en C.
+- Se omitió la normalización de dirección para mapas de soporte discretos en GJK y EPA.
+- Se protegió contra vectores de longitud cero al calcular rotación.
+- Se agregaron pruebas nuevas para colisiones de heightfield rotadas, límites de casco convexo, soporte discreto, testigo de EPA y superposición de alambre.
+- Se desactivó LTO en pruebas de C++ y dependencias de terceros no centrales (abseil, gtest, benchmark, dear_imgui, filament, glfw, implot, libwebp, sdl2).
+- Se actualizaron bindings de Python, C#, WASM y Unity para la nueva bandera de renderizado y el nuevo enum.
+- Se unificó la configuración INI en Studio con los flags --ini_path y --default_ini_path.
 
 ## Cosas útiles
-- Modelos de ejemplo en `model/flex/` (por ejemplo, `pinch.xml`, `bag.xml`, `bag_hoop.xml`).
-- Documentación de rendimiento en `doc/skills/deformables/` con tablas de tiempos y comparaciones en GPU.
-- Script de pruebas `doc/skills/deformables/scripts/benchmark_mjwarp.py`.
-- Bindings de Python y C para reutilizar en proyectos propios.
-- Ejemplo de comparación `efc` vs IPC en `model/flex/pinch.xml`.
+- Código fuente disponible en repositorio público (sin confirmar si es totalmente gratis o bajo qué licencia).
+- API de renderizado con mjrfWireframeOpts y mjrWireframeMode.
+- Ejemplo de escena en testdata/wireframe_overlay.xml.
+- Bindings para Python, C#, WASM y Unity.
+- Pruebas de código reutilizables para colisiones y renderizado.
 
 ## Avisos
-- MJWarp está diseñado para GPU; el material menciona pruebas en GPU H100, pero no indica explícitamente el hardware mínimo requerido (sin confirmar).
-- Con un solo mundo o lotes pequeños (`nworld=1`), MJWarp en GPU puede ser más lento que un núcleo de CPU rápido.
-- Algunos buffers (`make_data`/`put_data`) pueden desbordarse; se recomienda ajustar `nconmax`, `njmax` y `njmax_nnz` manualmente.
-- IPC no soporta: flexiones 1D, shell cages con `elastic2d != "none"` y `dof="trilinear"`, flexiones `quadratic`, adhesión IPC (salvo cohesión de contacto en `dim="0"`), fricción capstan con IPC, colisión flex contra SDF o HField, `sleep` con integrador discreto o `<edge equality="true"/>`, y sensores de contacto `linvel`/`angvel`.
-- `embed="true"` en texturas KTX será un error en versiones futuras; usar `embed="raw"` o `embed="auto"`.
-- No se menciona licencia ni costo en el material revisado (sin confirmar).
+- Requiere CMake y un compilador C++ para compilar desde código fuente.
+- Requiere dependencias de terceros como Filament, SDL2 y GLFW (algunas se descargan automáticamente).
+- MJX depende de JAX y Python (sin confirmar si es obligatorio para el uso básico de MuJoCo).
+- No se muestra la licencia en el material revisado (sin confirmar).
+- No se mencionan costos en el material revisado (sin confirmar).
+- El cambio de barra de herramientas a playbar en Studio puede cambiar el flujo de trabajo de algunos usuarios (sin confirmar).
 
 ## ¿Sirve para sus proyectos?
-No. Los proyectos descritos (IA gratis con conectores a APIs, modelos propios, apps web y automatizaciones) no parecen requerir un simulador de física de propósito general. MuJoCo está orientado a robótica y simulación de cuerpos rígidos y deformables, y no es un conector de APIs ni una herramienta para desarrollo web o automatización de tareas. Solo sería útil si uno de esos proyectos necesita simular física y puede ejecutarse en Python o C con GPU.
+Sí, si sus proyectos personales con IA necesitan simulación física realista (por ejemplo, modelos que interactúan con entornos físicos o conectores a APIs de simulación). No es necesario para apps web simples ni automatizaciones que no involucren movimiento o contacto físico.
 
 _(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_

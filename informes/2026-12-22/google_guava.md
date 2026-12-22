@@ -1,57 +1,40 @@
 # google/guava
 
-_Se revisaron los cambios: 7 commits, 58 archivos._
+_Se revisaron los cambios: 1 commits, 56 archivos._
 
-EN UNA LÍNEA: Guava es una librería gratuita de Google con herramientas comunes para programar en Java.
+EN UNA LÍNEA: Google actualizó su librería Guava para Java para usar más cláusulas de guardia, que hacen que los métodos salgan temprano cuando una condición no se cumple.
 UTILIDAD: media
-## Qué es
-Hechos:
-- Es un conjunto de librerías básicas de Google para el lenguaje Java.
-- Tiene más de 51.000 estrellas en su repositorio, lo que indica que mucha gente lo usa.
-- Su código está bajo la licencia Apache 2.0, que permite usarlo gratis en proyectos personales y comerciales.
-- Incluye utilidades para colecciones de datos, cadenas de texto, tareas que se ejecutan al mismo tiempo, caché y estructuras como filtros de Bloom.
 
-Suposiciones:
-- Es una librería madura y estable (sin confirmar).
+## Qué es
+Hecho: Guava es un conjunto de librerías básicas para Java creadas por Google.
+Hecho: El repositorio tiene 51,935 estrellas.
+Hecho: El cambio más reciente tiene el mensaje "Use more guard clauses." y modifica muchos archivos Java.
 
 ## Qué cambió
-Hechos:
-- Se borraron archivos de pruebas de rendimiento (benchmarks), como StopwatchBenchmark, ImmutableListCreationBenchmark e ImmutableSetHashFloodingDetectionBenchmark.
-- Se quitaron muchas anotaciones @SuppressWarnings("CatchingUnchecked") de varios archivos del código.
-- En la clase MinMaxPriorityQueue, se cambió la forma de vaciar la lista y copiar datos para usar Arrays.fill y Arrays.copyOf en lugar de bucles manuales y System.arraycopy.
-- En TreeRangeSet y TreeRangeMap, se simplificó una comparación usando Comparators.min en lugar de Ordering.natural().min.
-- En algunas clases de mapas inmutables para GWT (ImmutableMap, ImmutableBiMap, ImmutableSortedMap y ForwardingImmutableMap), se dejó de usar Collections.emptyMap y singletonMap para usar new HashMap(0) y un método nuevo llamado singletonHashMap.
-- Se corrigieron errores menores en ClosingFuture y se agregaron pruebas para detectar fugas de memoria.
-- En StreamsTest se cambió Stream.of() por Stream.empty() en una prueba.
-- En FlatMapEntrySetTest se usó Iterators.addAll en lugar de un bucle while para copiar elementos.
-
-Suposiciones:
-- Estos cambios hacen que el código sea más limpio o más rápido (sin confirmar).
-- Las correcciones en ClosingFuture evitan problemas reales de memoria en aplicaciones normales (sin confirmar).
+Hecho: Se modificaron decenas de métodos para usar cláusulas de guardia. En lugar de envolver todo el código en un bloque `if`, el programa verifica primero si algo está mal y regresa inmediatamente con `return`.
+Ejemplos del material:
+- En `MoreFilesTest.java`, si `tempDir` es nulo, el método termina enseguida.
+- En `LocalCache.java`, si `count` es 0, varios métodos regresan `null` o `false` al inicio.
+- En `Joiner.java`, si el dato no es una `List`, el método usa un camino alternativo desde el principio.
+- En `TreeRangeMap.java`, `TreeRangeSet.java` y otros, si la llave no es del tipo esperado (`Range` o `Cut`), se regresa `null` de inmediato.
+- En `Murmur3_32HashFunction.java`, `FileBackedOutputStream.java` y más, se invirtieron condiciones para reducir el anidamiento de código.
+- Se agregaron comentarios `@SuppressWarnings` en varios archivos para silenciar advertencias del compilador.
+Suposición: Estos cambios no modifican el comportamiento del programa, solo su organización (sin confirmar).
+Suposición: El propósito es hacer el código más fácil de leer y mantener (sin confirmar).
 
 ## Cosas útiles
-Hechos:
-- Es gratis y de código abierto (licencia Apache 2.0).
-- Ofrece clases listas para usar como mapas inmutables, colas con prioridad, filtros de Bloom y utilidades para tareas asíncronas (ListenableFuture, ClosingFuture, MoreExecutors).
-- El código está en Java y se puede copiar y reutilizar en proyectos que usen ese lenguaje.
-
-Suposiciones:
-- Sirve directamente para conectarse a APIs de inteligencia artificial (sin confirmar).
-- Incluye modelos de IA listos para usar (sin confirmar; el material no muestra modelos de IA).
+- Ejemplos de código Java reutilizables: cómo escribir guard clauses para evitar bloques `if` anidados.
+- Utilidades incluidas en Guava: manejo de colecciones, caché en memoria (`LocalCache`), unión de textos (`Joiner`), archivos (`MoreFiles`, `FileBackedOutputStream`) y funciones hash (`Murmur3`).
+- Repositorio público y gratuito.
 
 ## Avisos
-Hechos:
-- Es una librería para Java, no para JavaScript, Python u otros lenguajes.
-- Requiere saber programar en Java para usarla.
-- La licencia es Apache 2.0: se permite usar, modificar y distribuir, pero se debe incluir el aviso de licencia.
-- Algunos cambios son solo para la versión de Android o GWT (Google Web Toolkit), no para Java estándar.
-
-Suposiciones:
-- Puede haber errores no detectados en los cambios recientes (sin confirmar).
-- El soporte a largo plazo está garantizado (sin confirmar).
+- Requisito: Se necesita saber Java y tener un entorno Java para usar esta librería.
+- El material no indica la versión mínima de Java requerida.
+- El material no menciona licencia, costos ni límites de uso.
+- Riesgo: Al ser cambios internos en una librería grande, se recomienda probar después de actualizar (sin confirmar si hay cambios rotos).
+- El material no muestra funciones de inteligencia artificial ni conectores a APIs de IA.
 
 ## ¿Sirve para sus proyectos?
-No, a menos que usen Java.
-Por qué: Guava es una librería de utilidades para el lenguaje Java. Sus proyectos (IA gratis, conectores a APIs, apps web y automatizaciones) pueden estar en cualquier lenguaje. Si no usan Java, no pueden usar Guava directamente. Incluso si usan Java, Guava no trae modelos de IA ni conectores listos para APIs de inteligencia artificial; solo brinda herramientas generales de programación.
+No, a menos que usen Java. Guava es solo para Java y este cambio no agrega herramientas de IA ni conectores a APIs; solo reordena código interno de la librería.
 
 _(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_
