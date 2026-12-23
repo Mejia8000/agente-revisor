@@ -11,3 +11,18 @@
 - **baja** · [NVIDIA/TensorRT-LLM](NVIDIA_TensorRT-LLM.md) — TensorRT-LLM de NVIDIA optimiza y ejecuta modelos de lenguaje grandes en GPUs NVIDIA mediante una API de Python y runtimes de C++.
 - **media** · [google/or-tools](google_or-tools.md) — Google actualizó OR-Tools, su biblioteca gratuita de optimización y operaciones de investigación, con mejoras en Java, el solucionador SAT y correcciones de compilación.
 - **baja** · [NVIDIA/TensorRT](NVIDIA_TensorRT.md) — Corrección en un script de ejemplo para que los modelos en formato ONNX puedan procesar varios datos a la vez (lotes dinámicos) sin fallos de tamaño.
+- **baja** · [google/guava](google_guava.md) — Google actualizó su librería Guava para Java, ajustando avisos de Android y cambiando cómo se elimina un valor de una tabla.
+- **baja** · [google/skills](google_skills.md) — El repositorio google/skills actualizó sus habilidades para agentes de IA de Google Cloud, corrigiendo reglas de alertas y agregando opciones de solución de problemas.
+- **media** · [NVIDIA/NemoClaw](NVIDIA_NemoClaw.md) — NemoClaw v0.1.3 es una herramienta de NVIDIA para ejecutar agentes de IA de forma más segura dentro de OpenShell con inferencia gestionada, con mejoras en instalación, migración y soporte para Terraform.
+- **media** · [google/adk-python](google_adk-python.md) — Google actualizó su kit de herramientas Python para crear agentes de IA con varias correcciones de errores.
+- **media** · [NVIDIA/auto-ontology](NVIDIA_auto-ontology.md) — NVIDIA/auto-ontology es un framework Python que crea capas de razonamiento semántico sobre bases de datos para mejorar consultas con IA y agentes.
+- **baja** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — Actualización del simulador de física MuJoCo que corrige errores en el cálculo de cuerpos flexibles y mejora la instalación y distribución de sus complementos (plugins).
+- **baja** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — Actualización del sistema de entrenamiento distribuido de NVIDIA para admitir modelos Kimi-Linear, mejorar el rendimiento de redes MoE y guardar configuraciones cuantizadas con ModelOpt.
+- **media** · [google/libphonenumber](google_libphonenumber.md) — Corrección en un ejemplo del manual y un arreglo de seguridad interno para manejar comillas y barras en la generación de datos.
+- **alta** · [google-gemini/cookbook](google-gemini_cookbook.md) — El repositorio google-gemini/cookbook ofrece ejemplos y guías para usar la API de Gemini, y su cambio más reciente repara ejemplos de audio, archivos y búsqueda.
+- **baja** · [NVIDIA/TensorRT-LLM](NVIDIA_TensorRT-LLM.md) — TensorRT-LLM es una biblioteca de NVIDIA para crear y ejecutar modelos de lenguaje grandes rápido en tarjetas gráficas NVIDIA con Python y C++.
+- **baja** · [google/brotli](google_brotli.md) — Corrección de un fallo al descomprimir texto UTF-8 en varios lenguajes y ajustes técnicos menores en la integración con Java.
+- **baja** · [google/oss-fuzz](google_oss-fuzz.md) — Google actualizó la configuración de OSS-Fuzz para probar con fuzzing seis proyectos de software abierto.
+- **baja** · [google/guice](google_guice.md) — Guice es una librería gratuita de Google para manejar dependencias en programas Java 11 o superior.
+- **baja** · [NVIDIA/cosmos](NVIDIA_cosmos.md) — NVIDIA actualizó Cosmos para que sus escenas de conducción se puedan renderizar también sin tarjeta gráfica NVIDIA, usando software en Mac o Linux.
+- **media** · [NVIDIA/garak](NVIDIA_garak.md) — NVIDIA actualizó garak, su escáner de vulnerabilidades para modelos de lenguaje, con listas más claras y correcciones en el manejo de intentos vacíos.

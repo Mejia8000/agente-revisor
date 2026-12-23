@@ -1,44 +1,50 @@
 # NVIDIA/TensorRT-LLM
 
-_Se revisaron los cambios: 23 commits, 179 archivos._
+_Se revisaron los cambios: 32 commits, 300 archivos._
 
-EN UNA LÍNEA: TensorRT-LLM de NVIDIA optimiza y ejecuta modelos de lenguaje grandes en GPUs NVIDIA mediante una API de Python y runtimes de C++.
+EN UNA LÍNEA: TensorRT-LLM es una biblioteca de NVIDIA para crear y ejecutar modelos de lenguaje grandes rápido en tarjetas gráficas NVIDIA con Python y C++.
 
 UTILIDAD: baja
 
 ## Qué es
-- Es un repositorio de NVIDIA llamado TensorRT-LLM con 15,343 estrellas.
-- Proporciona una API de Python para definir Modelos de Lenguaje Grandes (LLMs).
-- Soporta optimizaciones para hacer inferencia eficiente en GPUs NVIDIA.
-- Incluye componentes para crear runtimes de Python y C++ que orquestan la ejecución de inferencia.
-- Que sea "fácil de usar" está afirmado en la descripción, pero no se demuestra en el material (sin confirmar).
+- Es el repositorio NVIDIA/TensorRT-LLM, con 15350 estrellas en GitHub.
+- Ofrece una API de Python para definir Modelos de Lenguaje Grandes (LLM).
+- Tiene optimizaciones avanzadas para hacer inferencia eficiente en GPUs NVIDIA.
+- Incluye partes en Python y C++ para armar tiempos de ejecución que organizan la inferencia.
+- Desde la última revisión tiene 32 cambios nuevos (funciones, correcciones, infraestructura, velocidad y reorden de código).
 
 ## Qué cambió
-- Se actualizó la carga de checkpoints con las opciones "native" y "rank_striped_read_ahead" para leer pesos más rápido.
-- Se agregó soporte para decodificación especulativa con el drafter DFlash2 en Muse Spark Open.
-- Se agregó soporte para prompt embeds en más modelos, entre ellos Qwen4-Exp y DeepSeek-V4.
-- Se separó el servidor VisualGen (VisualGenServer) del servidor OpenAI (OpenAIServer).
-- Se cambiaron las reglas de enrutamiento MoE (mezcla de expertos) con cubos de "media octava" y distribución automática.
-- Se agregó un nuevo kernel de atención llamado H3DitAttnCute para MiniMax-H3 en GPUs Blackwell (SM100/SM103).
-- Se actualizaron las reglas de sanciones de muestreo (repetition_penalty, presence_penalty, frequency_penalty) en decodificación especulativa.
-- Se modificó el conector de caché KV (Mooncake) para cargas asíncronas y manejo de páginas faltantes.
-- Se agregaron tests para modelos Qwen3-MoE, Qwen3-Next, Step3p.7 y T5.
+- Cambio importante en DeCo-Attention (Q/K smoothing), ahora activado por defecto.
+- Corrección del fin de secuencia (EOS) en decodificación especulativa.
+- Ahora se acepta imagen por ruta de archivo o base64 en /v1/images/edits.
+- Corrección de un error de carrera en softmax para decodificación MLA FP8 persistente.
+- Transfiere caché KV y cabezas de borrador entre servidores en servicio desagregado.
+- Paralelismo amplio de expertos para DeepSeek-R1 en modeling_v2.
+- Soporte para multi-frontend remoto, plugins de enrutador, calibración de reloj y OpenEngine remoto desagregado.
+- Calentamiento MoE con costos de teja SM103.
+- Nuevo módulo C++ _postproc para procesamiento posterior en transmisión.
+- Cambios en el equilibrador de carga de expertos MoE (EPLB) y en la documentación de servicio desagregado.
+- Actualizaciones de librerías de seguridad (pygments, openai, protobuf, tritonclient y otras).
+- Nuevo núcleo de atención DSpark para SM103 con 64 cabezas.
+- Nuevos archivos para evasión de tokens y compresión de caché KV.
 
 ## Cosas útiles
-- API de Python para definir y ejecutar LLMs.
-- Servidor con rutas compatibles con la API de OpenAI (/v1/completions, /v1/chat/completions, /v1/responses).
-- Ejemplos de configuración para decodificación especulativa (por ejemplo, spec_dflash.yaml).
-- Código reutilizable en C++ y Python para runtimes de inferencia y optimización de kernels en GPUs NVIDIA.
+- API de Python de código abierto de NVIDIA para definir LLMs.
+- Optimizaciones de inferencia para GPUs NVIDIA.
+- Ejemplos de código reutilizables en examples/ (scaffolding, visual_gen, wide_ep y más).
+- Documentación de características: servicio desagregado, atención quantizada, decodificación especulativa.
+- Scripts para crear ruedas de Python y esquemas del servicio de inferencia.
 
 ## Avisos
-- Requiere GPUs NVIDIA; está optimizado específicamente para ellas y algunos kernels solo funcionan en Blackwell SM100/SM103.
-- Algunos cambios están marcados como experimentales o prototipo.
-- Hay cambios rotundos (BREAKING CHANGE), por ejemplo se eliminó la biblioteca flashinfer_trtllm_gen.
-- Algunas configuraciones de lectura de checkpoints requieren suficiente memoria en el host.
-- Que no funcione en hardware que no sea NVIDIA se infiere, pero el material no lo dice explícitamente (sin confirmar).
-- Los detalles exactos de la licencia y los costos no se proporcionan en el material (sin confirmar).
+- Requiere tarjetas gráficas NVIDIA (el material dice que optimiza inferencia en GPUs NVIDIA).
+- Algunos archivos nuevos usan licencia Apache-2.0.
+- Hay cambios importantes (breaking) que pueden obligar a modificar código existente.
+- No es una herramienta para conectarse a APIs de IA gratuitas; es infraestructura para servir modelos propios.
+- Algunas partes están en etapa de prototipo (por ejemplo, entrada/salida de cliente mientras la GPU espera).
+- Se necesita conocimiento avanzado de CUDA, TensorRT y despliegue de modelos de lenguaje.
+- El hardware (GPUs NVIDIA) tiene costo propio y no está incluido (sin confirmar precios exactos).
 
 ## ¿Sirve para sus proyectos?
-No. Está diseñado para inferencia de alto rendimiento en GPUs NVIDIA, lo que requiere hardware específico y no encaja bien con proyectos personales gratuitos, apps web simples ni automatizaciones básicas. Que pueda ser útil en algún caso de esos proyectos no se puede afirmar a partir del material (sin confirmar).
+No. Sus proyectos son personales con IA gratis (conectores a APIs, modelos propios), apps web y automatizaciones. TensorRT-LLM es infraestructura de bajo nivel para optimizar inferencia en GPUs NVIDIA, no un conector sencillo a APIs gratuitas ni una herramienta para automatizaciones web. Además, requiere hardware NVIDIA y experiencia en despliegue de modelos de lenguaje.
 
 _(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_

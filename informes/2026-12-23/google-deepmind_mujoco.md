@@ -1,49 +1,29 @@
 # google-deepmind/mujoco
 
-_Se revisaron los cambios: 12 commits, 48 archivos._
+_Se revisaron los cambios: 5 commits, 25 archivos._
 
-EN UNA LÍNEA: MuJoCo es un simulador de física de propósito general que recibió mejoras de rendimiento, nuevas texturas y correcciones en su sistema de identificación de modelos.
-UTILIDAD: baja
+EN UNA LÍNEA: Actualización del simulador de física MuJoCo que corrige errores en el cálculo de cuerpos flexibles y mejora la instalación y distribución de sus complementos (plugins).
+UTILIDAD: Baja
+
 ## Qué es
-MuJoCo es un simulador de física para dinámica de múltiples articulaciones con contacto. Se usa para simular robots, objetos y entornos físicos. Tiene versiones para C++ y Python, y una aplicación llamada Studio para visualizar y editar simulaciones.
-## Qué cambió
-- Se quitó la dependencia abseil-cpp de los enlaces de Python.
-- Se movieron los controles de ruido de simulación a la sección Control de la interfaz.
-- Los modelos con árboles de articulaciones anchos se quedan en el solucionador principal (world solver).
-- En mujoco.sysid se reusa el último residuo para calcular Jacobianos más rápido.
-- En MuJoCo Warp se escala la tolerancia de visibilidad del horizonte EPA.
-- Se corrigió un retraso de un paso de tiempo en los sensores simulados de mujoco.sysid.
-- Se reusan filas temporales por hilo en la detección de colisiones de campos de altura.
-- La tecla W ahora cambia entre modos de alambre (wireframe) en Simulate y Studio.
-- Se quitaron llamadas innecesarias a MjSpec.copy() en reportes de video de mujoco.sysid.
-- Se quitaron banderas de verificación sin usar en módulos de señales de mujoco.sysid.
-- Se dejó de filtrar tipos de Eigen a través de errors.h.
-- Se agregó optimización PGO para versiones pre-compiladas de Windows (~6% más rápido, ~8% más pequeño).
-- Se agregó soporte para partículas flexibles de 0 dimensiones.
-- Se agregó mj_wake para despertar objetos dormidos en la simulación.
-- El solucionador PGS es ~1.8-2.5% más rápido en precisión doble.
-- Se agregaron 12 texturas procedimentales (perlin, ondas, ladrillos, cráteres, etc.) y controles de color y contorno.
-- Se agregó Wire Overlay para dibujar bordes de alambre sobre geometría sombreada.
-- Se pueden incrustar bytes de archivo directamente en texturas (embed="raw").
-- Studio tiene una barra de reproducción inferior, un overlay superior izquierdo con cámara, configuración unificada en ~/.mujoco_studio.ini, visualización de sección transversal SDF, capturas de pantalla y un plugin para anotar secuencias de imágenes (PromptComposerPlugin).
-- Los enlaces de Python son más rápidos: llamadas hasta 8 veces más rápidas, importación más rápida, carga sin copia de buffers y guardado más rápido.
-- Se corrigieron varios errores en mujoco.sysid (mutación de especificaciones, alineación de sensores por nombre, intervalos de confianza, mensajes de error, etc.).
-- Se corrigieron errores de renderizado, importación en Python 3.11, contactos en campos de altura y exportación a USD.
-## Cosas útiles
-- Enlaces de Python listos para usar (mujoco).
-- Ejemplos de modelos en carpetas como model/texture/ y model/flex/ (por ejemplo, pour.xml y sand_castle.xml).
-- Aplicación Studio con interfaz visual para editar y ver simulaciones.
-- WebViewer y NativeViewer para capturas de pantalla (sin confirmar que funcionen directamente en apps web del usuario).
-- Complemento PromptComposerPlugin para capturar y anotar secuencias de imágenes y exportar PNG y prompts.
-- Código de ejemplo en doc/programming/samples.rst.
-## Avisos
-- El material no menciona licencia ni costos (sin confirmar si es gratuito para todos los usos).
-- Requiere conocimientos de programación en C++ o Python y de física de simulación.
-- Algunos cambios afectan la compatibilidad: por ejemplo, mj_loadTexture ahora requiere un parámetro adicional, y el archivo de configuración de Studio cambió de ~/.mujoco.ini a ~/.mujoco_studio.ini.
-- Las trayectorias existentes con PGS pueden cambiar ligeramente por la actualización del solucionador.
-- Los cambios de rendimiento están medidos en casos específicos y pueden no aplicarse a todos los proyectos (sin confirmar mejora general).
-- No es una herramienta de inteligencia artificial ni un conector de APIs (sin confirmar utilidad para esos fines específicos).
-## ¿Sirve para sus proyectos?
-No. MuJoCo es un simulador de física, no una herramienta de inteligencia artificial ni un conector de APIs. Sus proyectos mencionan IA gratis, conectores a APIs, modelos propios, apps web y automatizaciones; este repositorio no está diseñado para esos fines, aunque tenga enlaces de Python y un visor web (sin confirmar que se adapte fácilmente a automatizaciones o apps web sin trabajo adicional).
+MuJoCo es un motor de simulación de física avanzado y gratuito (desarrollado por Google DeepMind). Se utiliza principalmente en robótica, biomecánica y entrenamiento de inteligencia artificial aplicada a movimientos físicos (aprendizaje por refuerzo).
 
-_(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_
+## Qué cambió
+* **Instalación y empaquetado de complementos:** Se automatizó la instalación de plugins como `package_uri`, `actuator`, `sensor` y `sdf_plugin` dentro del sistema de compilación (CMake) y en los paquetes instalables de Python (*wheels*).
+* **Manejo de rutas internas de librerías (RPATH):** En Linux y macOS, el empaquetado ahora ajusta automáticamente las rutas donde los plugins buscan las librerías principales para evitar fallos de carga. En Linux ahora se requiere la herramienta `patchelf` si se compila desde el código fuente.
+* **Corrección de errores en cuerpos flexibles (*flex*):** Se solucionó un problema matemático donde ciertas restricciones elásticas sin movimiento o con valores en cero desalineaban los datos internos del motor (`efc_diagA` y `cfrc_ext`), lo que causaba errores de memoria o fallos al cargar modelos.
+* **Documentación:** Se agregaron citas y referencias formales al proyecto y artículo de investigación *MuJoCable* en los documentos sobre fricción y dinámica de cables/tendones.
+* **Ajustes de compilación:** Se corrigió la forma en que CMake comprueba las opciones del enlazador (*linker*).
+
+## Cosas útiles
+* **Plugin `package_uri` incluido:** Permite cargar archivos y modelos 3D usando el formato de rutas `package://` (común si usas modelos de robótica tipo ROS/URDF), sin tener que compilarlo aparte.
+* **Ejemplos en código:** En `python/mujoco/bindings_test.py` se incluye un ejemplo reutilizable de cómo configurar y probar el uso de rutas `package://` mediante XML en Python.
+* **Modelos de prueba:** Hay modelos de ejemplo en la carpeta `model/tendon` que muestran cómo simular poleas, cabrestantes y cables con fricción.
+
+## Avisos
+* **Licencia y costo:** Es software libre y gratuito bajo la licencia Apache 2.0.
+* **Requisitos:** Si decides compilar el paquete de Python desde el código fuente en Linux, ahora es obligatorio tener instalado `patchelf` además de CMake y un compilador C++17.
+* **Ámbito técnico:** No es una herramienta para procesar texto ni interactuar con modelos de lenguaje; es un simulador matemático intensivo en uso de procesador y tarjeta gráfica.
+
+## ¿Sirve para sus proyectos?
+No. Sus proyectos están orientados a aplicaciones web, automatizaciones y conectores con APIs de inteligencia artificial (como modelos de texto o visión). MuJoCo sirve específicamente para simular físicas mecánicas, gravedad y robótica en 3D, por lo que no aporta componentes útiles para el desarrollo de sitios web ni flujos de automatización estándar.
