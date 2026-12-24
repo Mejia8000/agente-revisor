@@ -1,0 +1,11 @@
+- **media** · [google-gemini/gemini-cli](google-gemini_gemini-cli.md) — El repositorio gemini-cli agregó controles de seguridad para evitar que su agente de terminal lea archivos fuera de la carpeta de trabajo sin pedir confirmación.
+- **baja** · [google/guava](google_guava.md) — Mejoras internas en la biblioteca Java de Google para acelerar la búsqueda en arreglos y evitar errores numéricos al calcular promedios.
+- **alta** · [google/langextract](google_langextract.md) — Se corrigen fallos de conexión al usar modelos locales gratuitos en Ollama y se retira un parámetro incompatible al consultar modelos de OpenAI.
+- **alta** · [google/adk-python](google_adk-python.md) — Google actualizó su herramienta gratuita de Python para crear agentes de inteligencia artificial que se conectan a APIs y servicios.
+- **baja** · [google-deepmind/mujoco](google-deepmind_mujoco.md) — MuJoCo agregó herramientas para calcular rangos de confianza más confiables cuando se ajustan modelos físicos a datos de sensores que se miden muy seguidos.
+- **baja** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — NVIDIA agregó a Megatron-LM un puente para convertir el modelo Amazon Ergo 1.0 de Hugging Face a su sistema Megatron-Core y viceversa.
+- **baja** · [NVIDIA/TensorRT-LLM](NVIDIA_TensorRT-LLM.md) — TensorRT-LLM es una biblioteca de NVIDIA para ejecutar modelos de lenguaje grandes de forma eficiente en GPUs NVIDIA, con cambios recientes en kernels, eventos de host y atención visual.
+- **media** · [google/sentencepiece](google_sentencepiece.md) — Este repositorio de Google es una herramienta para dividir texto en piezas pequeñas que usan las redes neuronales para generar texto.
+- **media** · [google/osv-scanner](google_osv-scanner.md) — osv-scanner es una herramienta de Google que busca vulnerabilidades conocidas en las librerías que usan tus programas.
+- **alta** · [google/go-github](google_go-github.md) — La librería go-github pasó de la versión 93 a la 94 con cambios en funciones, eliminación de endpoints de facturación y nuevas opciones para Copilot Spaces.
+- **baja** · [google/skia](google_skia.md) — Skia es una biblioteca gráfica 2D de código abierto de Google para dibujar texto, formas e imágenes, con muchas actualizaciones internas y nuevos ejemplos de texto.
