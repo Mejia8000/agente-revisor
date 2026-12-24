@@ -9,3 +9,16 @@
 - **media** · [google/osv-scanner](google_osv-scanner.md) — osv-scanner es una herramienta de Google que busca vulnerabilidades conocidas en las librerías que usan tus programas.
 - **alta** · [google/go-github](google_go-github.md) — La librería go-github pasó de la versión 93 a la 94 con cambios en funciones, eliminación de endpoints de facturación y nuevas opciones para Copilot Spaces.
 - **baja** · [google/skia](google_skia.md) — Skia es una biblioteca gráfica 2D de código abierto de Google para dibujar texto, formas e imágenes, con muchas actualizaciones internas y nuevos ejemplos de texto.
+- **baja** · [google/skills](google_skills.md) — Se actualizó la documentación de LiteRT para Google Tensor reemplazando una extensión obsoleta por otra para conectar teléfonos Pixel remotos en Google Cloud.
+- **media** · [google/adk-python](google_adk-python.md) — Optimización de rendimiento para que los mensajes de depuración solo se procesen cuando el modo DEBUG esté activado.
+- **baja** · [google/cadvisor](google_cadvisor.md) — Herramienta de servidor que mide el uso de recursos en contenedores, actualizada con correcciones internas de disco y red.
+- **baja** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — Se añade la capacidad de entrenar y ajustar el modelo DiffusionGemma dentro del flujo de Megatron-LM y se mejora el manejo de gradientes en su sistema distribuido MFSDP v2.
+- **baja** · [google-gemini/cookbook](google-gemini_cookbook.md) — Se mejoró el script de ejemplo de traducción en vivo para que avise correctamente si falla la herramienta de audio FFmpeg.
+- **baja** · [NVIDIA/TensorRT-LLM](NVIDIA_TensorRT-LLM.md) — TensorRT-LLM de NVIDIA añade una función para crear pools de MPI de forma segura y soporte para devolver LSE en la atención DeCo-Attention, junto con actualizaciones de pruebas y dependencias.
+- **baja** · [google/or-tools](google_or-tools.md) — Google OR-Tools incorporó una mejora interna a su solucionador matemático para detectar automáticamente restricciones de capacidad en problemas de horarios y tareas.
+- **media** · [google/go-github](google_go-github.md) — Actualización de la biblioteca de Go para GitHub que mejora la lectura de webhooks, añade ajustes de Copilot y elimina funciones obsoletas.
+- **baja** · [google/skia](google_skia.md) — Skia es una librería gráfica 2D en C++ que canceló una optimización interna de conversión de píxeles y actualizó dependencias.
+- **baja** · [google/dopamine](google_dopamine.md) — Dopamine es un framework gratuito de código abierto para experimentar con algoritmos de aprendizaje por refuerzo en juegos de Atari y entornos de control continuo.
+- **baja** · [NVIDIA/cutlass](NVIDIA_cutlass.md) — Este cambio reorganiza un ejemplo de código de NVIDIA para multiplicar matrices muy rápido en tarjetas gráficas Rubin con Python y CUDA.
+- **media** · [google/adk-recipes](google_adk-recipes.md) — El repositorio google/adk-recipes publica recetas de agentes con ADK y añade scripts de telemetría, pruebas TypeScript y una nueva versión del agente de calidad ambiental.
+- **baja** · [google/benchmark](google_benchmark.md) — Google Benchmark es una librería de C++ para medir el rendimiento de código pequeño y se corrigió un error al pausar el cronómetro.

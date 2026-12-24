@@ -1,38 +1,37 @@
 # NVIDIA/TensorRT-LLM
 
-_Se revisaron los cambios: 12 commits, 224 archivos._
+_Se revisaron los cambios: 11 commits, 92 archivos._
 
-EN UNA LÍNEA: TensorRT-LLM es una biblioteca de NVIDIA para ejecutar modelos de lenguaje grandes de forma eficiente en GPUs NVIDIA, con cambios recientes en kernels, eventos de host y atención visual.
+EN UNA LÍNEA: TensorRT-LLM de NVIDIA añade una función para crear pools de MPI de forma segura y soporte para devolver LSE en la atención DeCo-Attention, junto con actualizaciones de pruebas y dependencias.
 
 UTILIDAD: baja
 
 ## Qué es
-- TensorRT-LLM es un repositorio de NVIDIA con 15,354 estrellas que ofrece una API de Python para definir modelos de lenguaje grandes (LLMs) y ejecutar inferencia eficiente en GPUs NVIDIA. (hecho)
-- Incluye componentes en Python y C++ para orquestar la ejecución de inferencia. (hecho)
-- Está orientado a servir modelos en producción con GPUs NVIDIA, no a usar APIs gratuitas de terceros. (hecho, según la descripción del repositorio)
+TensorRT-LLM es una biblioteca de NVIDIA con más de 15 000 estrellas que ayuda a ejecutar modelos de lenguaje grandes (LLMs) de forma rápida en tarjetas gráficas NVIDIA. Tiene una API de Python para definir modelos y componentes para organizar la inferencia de manera eficiente.
 
 ## Qué cambió
-- Se agregó `tensorrt_llm/_torch/host_completion.py` y su documentación para controlar si los hilos de CPU esperan (sleep) o giran (spin) mientras la GPU termina su trabajo, mediante la variable de entorno `TLLM_HOST_COMPLETION_EVENTS` con valores `auto` (por defecto) o `0`. (hecho)
-- La documentación de VisualGen/DeCo-Attention ahora requiere etiquetas de modalidad en cada llamada y describe un muestreo con 70% de peso a filas visuales y 30% al resto. (hecho)
-- Se eliminó `tensorrt_llm/_torch/modeling_v2/models/minimax_m3/msa/kernels/msa_v1_decode.py` y la variable `TRTLLM_M3_MSA_V1_DECODE` ya no tiene efecto. (hecho)
-- Los modelos multimodales de Nemotron Shortcut ahora tienen `supports_multimodal_breakable_cuda_graph = True`, y el enrutador rechaza gráficos CUDA breakables con varias etapas de canalización y codificador habilitado. (hecho)
-- Se modificaron muchos kernels de GPU para arquitecturas Blackwell y Rubin (barreras de memoria de tensor, alineación FP8, GEMM directo, etc.). (hecho)
-- Se agregaron archivos nuevos para capacidades del trabajador, huella dactilar del tokenizador, supresión de tokens Whisper y extracción de logprobs en formato CSR. (hecho)
-- Las notas de lanzamiento mencionan la eliminación de varias variables de entorno. (hecho)
+- Se agregó la función `create_mpi_pool_executor()` en `tensorrt_llm/executor/mpi_session.py` para crear grupos de procesos MPI sin llamar directamente a `MPIPoolExecutor`.
+- Se agregó el script `scripts/check_mpi_pool_usage.py` que impide usar `MPIPoolExecutor` directamente en pruebas unitarias.
+- Se agregó soporte para calcular y devolver el "log-sum-exp" (LSE) en la atención DeCo-Attention, útil para esquemas de paralelismo Ring y Attention2D.
+- Se actualizaron documentos sobre atención quantizada y paralelismo de contexto.
+- Se actualizaron muchas dependencias de Python en archivos de bloqueo (`poetry.lock`) y configuración (`pyproject.toml`).
+- Se modificaron muchas pruebas para usar la nueva función de MPI en lugar de llamadas directas.
+- Si una prueba de rendimiento no termina ninguna solicitud antes del tiempo límite, ahora falla con un mensaje claro.
 
 ## Cosas útiles
-- API de Python para definir y optimizar LLMs en GPUs NVIDIA. (hecho)
-- Documentación nueva sobre eventos de finalización de host. (hecho)
-- No se identifican modelos gratuitos, APIs gratuitas ni herramientas gratuitas listas para usar en este material. (hecho)
+- Función `create_mpi_pool_executor()` en `tensorrt_llm/executor/mpi_session.py` (reutilizable para manejar workers MPI).
+- Script `scripts/check_mpi_pool_usage.py` (ejemplo de política de código con análisis de sintaxis Python).
+- Ejemplos de código actualizados en pruebas que muestran cómo usar `create_mpi_pool_executor` con `max_workers`, `env`, `mpi_info` y `path`.
+- Soporte para `forward_with_lse` en DeCo-Attention para devolver LSE en FP32.
 
 ## Avisos
-- Requiere GPUs NVIDIA (CUDA) y arquitecturas específicas como Blackwell o Rubin para muchas optimizaciones nuevas. (hecho)
-- No es una herramienta para conectarse a APIs de IA gratuitas; es para ejecutar modelos propios en hardware propio. (hecho, según el propósito del repositorio)
-- La licencia de los archivos nuevos es Apache-2.0. (hecho)
-- Muchos cambios son internos y de bajo nivel (kernels de GPU), por lo que no son directamente reutilizables sin conocimiento de CUDA y C++. (hecho)
-- El repositorio es grande y complejo, por lo que probablemente no sea adecuado para proyectos simples de automatización o apps web ligeras. (sin confirmar)
+- Requiere tarjetas gráficas NVIDIA; algunas funciones nuevas solo funcionan en arquitecturas específicas (SM100, SM103, SM107, SM120).
+- El código está enfocado en optimización avanzada de inferencia en GPU, no en desarrollo web o automatización sencilla.
+- Licencia del nuevo script: Apache-2.0 (se ve en el encabezado del archivo).
+- Algunos cambios son solo de infraestructura interna de NVIDIA (mirrors de Artifactory, archivos de Jenkins) y no afectan al usuario externo directamente.
+- No se menciona costo, pero usar GPUs NVIDIA implica tener el hardware.
 
 ## ¿Sirve para sus proyectos?
-No. Sus proyectos son personales con IA gratis (conectores a APIs, modelos propios), apps web y automatizaciones. TensorRT-LLM requiere GPUs NVIDIA y está diseñado para servir modelos de lenguaje en infraestructura propia, no para usar APIs gratuitas ni para desarrollar apps web sencillas.
+No. Sus proyectos son personales con IA gratis, conectores a APIs, modelos propios, apps web y automatizaciones. Esta herramienta está diseñada para optimizar inferencia de LLMs en GPUs NVIDIA específicas y requiere conocimiento avanzado de hardware y CUDA, por lo que no es adecuada para apps web simples ni para conectores a APIs gratuitas sin GPU NVIDIA.
 
 _(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_

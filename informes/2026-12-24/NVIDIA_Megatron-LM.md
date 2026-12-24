@@ -1,34 +1,30 @@
 # NVIDIA/Megatron-LM
 
-_Se revisaron los cambios: 1 commits, 21 archivos._
+_Se revisaron los cambios: 2 commits, 15 archivos._
 
-EN UNA LÍNEA: NVIDIA agregó a Megatron-LM un puente para convertir el modelo Amazon Ergo 1.0 de Hugging Face a su sistema Megatron-Core y viceversa.
-UTILIDAD: baja
+EN UNA LÍNEA: Se añade la capacidad de entrenar y ajustar el modelo DiffusionGemma dentro del flujo de Megatron-LM y se mejora el manejo de gradientes en su sistema distribuido MFSDP v2.
+
+UTILIDAD: Baja
 
 ## Qué es
-Megatron-LM es un framework de NVIDIA para entrenar y ajustar modelos generativos de IA en muchas computadoras al mismo tiempo. El cambio nuevo agrega soporte para Amazon Ergo 1.0, un modelo de lenguaje de Hugging Face. Permite pasar los pesos y la configuración entre Hugging Face Transformers y Megatron-Core.
+Megatron-LM es una biblioteca técnica desarrollada por NVIDIA para entrenar modelos de lenguaje e inteligencia artificial gigantescos repartiendo la carga de cálculo entre decenas o cientos de tarjetas gráficas (GPUs) de alto rendimiento.
 
 ## Qué cambió
-Se agregó un commit llamado "Add the Amazon Ergo 1.0 conversion bridge". Se crearon varios archivos nuevos en la carpeta megatron/bridge/models/ergo/, como ergo_bridge.py, ergo_builder.py, ergo_config.py y archivos de modelado. También se agregaron pruebas unitarias. Se requiere la versión 5.25 o superior de la librería transformers. Solo soporta la versión BF16 de Ergo (llamada Amazon-FMR/Ergo-bf16); no soporta versiones quantizadas como MXFP4 o MXFP8. Los archivos nuevos tienen licencia Apache 2.0.
+* **Entrenamiento para DiffusionGemma:** Se incorporó todo el código necesario para entrenar y hacer ajuste fino (*fine-tuning*) del modelo `google/diffusiongemma-26B-A4B-it`:
+  * Módulos para cargar y procesar datos desde archivos de texto e imágenes locales (`data.py`).
+  * Fórmulas matemáticas de pérdida específicas para modelos de difusión de texto (`loss.py`).
+  * Pasos de avance (*forward step*) para corromper texto con ruido y enseñarle al modelo a reconstruirlo (`diffusion_gemma_step.py`).
+  * Una plantilla o receta preconfigurada para servidores con procesadores NVIDIA GB200 y 8 GPUs (`recipes/gb200/diffusion_gemma.py`).
+* **Múltiples funciones de retorno (*hooks*) en MFSDP v2:** En el sistema experimental de reparto de memoria entre GPUs, ahora es posible registrar más de una función de aviso cuando se terminan de acumular los gradientes de un módulo.
 
 ## Cosas útiles
-- Código para convertir modelos ErgoForCausalLM de Hugging Face a Megatron-Core HybridModel.
-- Código para exportar de Megatron-Core de vuelta a Hugging Face.
-- Ejemplo de uso en el código: AutoBridge.from_hf_pretrained("Amazon-FMR/Ergo-bf16").
-- Pruebas de unidad listas para reutilizar en tests/unit_tests/bridge/ergo/.
-- Software gratuito y de código abierto bajo licencia Apache 2.0.
+* **Ejemplos de código PyTorch:** Las funciones en `loss.py` y `diffusion_gemma_step.py` sirven como referencia matemática y técnica reutilizable si se quiere entender o implementar algoritmos de difusión sobre texto.
+* **Procesador de datos multimodal:** La clase `DiffusionGemmaJSONLDataset` muestra cómo estructurar lecturas de archivos `.jsonl` que contienen tanto texto de conversación como imágenes locales.
 
 ## Avisos
-- Se necesita transformers versión 5.25 o superior.
-- Se necesita NVIDIA Transformer Engine para construir el modelo en GPU, según las pruebas incluidas.
-- Solo funciona con Ergo en formato BF16. Rechaza versiones quantizadas y no las convierte.
-- No soporta exportación quantizada ni ModelOpt.
-- El uso real requiere GPU con CUDA y conocimientos de entrenamiento distribuido.
-- No es una herramienta lista para usar en navegador o app web sencilla.
-- Que el modelo Amazon-FMR/Ergo-bf16 esté disponible para descargar: sin confirmar.
-- Que se pueda instalar transformers 5.25 en su entorno: sin confirmar.
+* **Hardware muy exigente y costoso:** La receta está diseñada para clústeres de nivel empresarial (8 GPUs para un modelo de 26 mil millones de parámetros). Entrenar esto en la nube implica costos muy altos.
+* **Licencia:** El código utiliza la licencia permisiva Apache-2.0.
+* **Restricciones de datos:** El cargador de datos no admite URLs de imágenes remotas (obliga a usar rutas locales en disco) y exige un tamaño de micro-lote de 1 (`micro_batch_size=1`).
 
 ## ¿Sirve para sus proyectos?
-No. Sus proyectos son personales con IA gratis, conectores a APIs, modelos propios, apps web y automatizaciones. Este cambio sirve para convertir y entrenar modelos grandes de lenguaje con varias GPUs. No es un conector a APIs públicas ni sirve para apps web o automatizaciones simples. Además, necesita hardware GPU y configuración avanzada.
-
-_(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_
+No. Sus proyectos están enfocados en el uso de IA gratuita, conectores a APIs comerciales, aplicaciones web y automatizaciones. Este repositorio es para el preentrenamiento y ajuste a gran escala de modelos pesados en supercomputadoras y centros de datos; no ofrece APIs listas para consultar ni herramientas ligeras para integrar en páginas web cotidianas.

@@ -1,47 +1,40 @@
 # google/go-github
 
-_Se revisaron los cambios: 16 commits, 79 archivos._
+_Se revisaron los cambios: 9 commits, 18 archivos._
 
-EN UNA LÍNEA: La librería go-github pasó de la versión 93 a la 94 con cambios en funciones, eliminación de endpoints de facturación y nuevas opciones para Copilot Spaces.
-UTILIDAD: alta
+EN UNA LÍNEA: Actualización de la biblioteca de Go para GitHub que mejora la lectura de webhooks, añade ajustes de Copilot y elimina funciones obsoletas.
+UTILIDAD: Media
 
 ## Qué es
-[Hecho] Es una librería escrita en el lenguaje Go para acceder a la API REST v3 de GitHub.
-[Hecho] El repositorio tiene 11 362 estrellas.
-[Hecho] La versión nueva es v94.0.0; la anterior era v93.0.0.
+Es una biblioteca en el lenguaje de programación Go para comunicarse con la API de GitHub. Permite crear programas o robots que leen datos de repositorios, gestionan tareas (*issues*), reciben avisos automáticos (*webhooks*) y administran opciones de GitHub.
 
 ## Qué cambió
-[Hecho] Se actualizaron todas las referencias internas de la versión v93 a la v94 en código, ejemplos, documentación y archivos de configuración.
-[Hecho] Se eliminaron funciones de facturación de GitHub Packages y almacenamiento compartido (por ejemplo, GetOrganizationPackagesBilling y GetStorageBilling) porque GitHub cerró esos endpoints.
-[Hecho] Se agregaron funciones para gestionar colaboradores de un Copilot Space de un usuario: listar, agregar, cambiar rol y eliminar.
-[Hecho] La función GetOrganizationCustomPropertySchema ahora devuelve una lista directa de propiedades en lugar de un objeto que las contiene.
-[Hecho] En eventos de revisión de despliegue, el campo se renombró de Requester a Requestor.
-[Hecho] En eventos de patrocinio, los cambios de nivel y privacidad ahora incluyen el valor anterior (campo From).
-[Hecho] La función para editar un repositorio se renombró de Edit a Update y ahora recibe un objeto UpdateRepositoryRequest.
-[Hecho] La solicitud de revisión de pull request (PullRequestReviewRequest) ahora se envía por valor y no por puntero, y se eliminó el campo NodeID.
-[Hecho] La búsqueda de patrones de escaneo de secretos ahora usa paginación con cursor (Before/After) en lugar de número de página.
-[Hecho] En la herramienta scrape, CreateApp envía el manifiesto como campo de formulario y get reporta error si la respuesta no es exitosa (no 2xx).
-[Hecho] Las pruebas de integración que modifican datos solo se ejecutan si se define la variable GITHUB_TEST_WRITE=true.
-[Suposición: sin confirmar] Que estos cambios son obligatorios para seguir usando la librería con la API actual de GitHub.
+* **Cambios incompatibles (pueden romper código previo):**
+  * Se eliminaron por completo las funciones y estructuras para importar código desde otros sistemas (`StartImport`, `CancelImport`, etc.) debido a que GitHub cerró ese servicio.
+  * El dato del commit principal (`HeadCommit`) en las pruebas de código (*checks*) y grupos de combinación (*merge groups*) cambió de tipo: ahora usa `HeadCommit` en vez de `Commit`.
+  * Se rediseñó la estructura de datos que lee el estado de sincronización de licencias para servidores empresariales (`EnterpriseLicenseSyncStatus`).
+* **Novedades y mejoras:**
+  * **Eventos y webhooks:** Ahora reconoce cuándo se marca una respuesta, se agregan etiquetas o se editan discusiones de GitHub, y detecta cambios de nombre, color o descripción en etiquetas e hitos (*milestones*).
+  * **Gestión de tareas (*issues*):** Se añadió el campo `RemoveType` a `UpdateIssueRequest` para permitir borrar el tipo de una tarea.
+  * **Copilot:** Se agregaron campos para leer políticas de GitHub Copilot en organizaciones (chat en el editor, chat en la web, uso en terminal CLI y tipo de plan).
+  * **Reglas de repositorio:** Se añadió soporte para rutas de archivos ignoradas (`ignored_file_paths`) en las reglas de tamaño y restricción de archivos.
 
 ## Cosas útiles
-[Hecho] Hay ejemplos de código reutilizables en la carpeta example/ para crear repositorios, subir archivos, crear pull requests, gestionar secretos de Codespaces y autenticarse con token personal.
-[Hecho] El código está disponible públicamente en GitHub.
-[Hecho] El README enlaza a la documentación de referencia en pkg.go.dev.
-[Suposición: sin confirmar] Que los ejemplos funcionan sin cambios en otros proyectos.
+* **Ejemplo reutilizable (Go):** Cómo pedir a la API que elimine el tipo asignado a una tarea (*issue*):
+  ```go
+  solicitud := github.UpdateIssueRequest{
+      RemoveType: true, // Envía "null" a GitHub para quitar el tipo
+  }
+  client.Issues.Update(ctx, "usuario-o-organizacion", "nombre-repositorio", 1, solicitud)
+  ```
+* No ofrece modelos de inteligencia artificial propios ni gratuitos.
 
 ## Avisos
-[Hecho] Requiere instalar el lenguaje Go; el archivo go.mod pide la versión 1.26.0.
-[Hecho] Hay cambios que rompen compatibilidad con la versión anterior (por ejemplo, Edit pasó a llamarse Update y cambió el tipo de parámetro).
-[Hecho] Algunos endpoints de facturación ya no existen en la librería porque GitHub los eliminó.
-[Hecho] La librería se conecta a la API de GitHub, que puede tener límites de uso y requerir tokens de acceso personal.
-[Hecho] No se incluye el archivo de licencia en el material revisado.
-[Suposición: sin confirmar] Que la librería es gratuita para uso comercial.
-[Suposición: sin confirmar] Que no hay costos ocultos por usar la API de GitHub.
+* **Requisitos:** Requiere programar en el lenguaje Go.
+* **Licencia:** Abierta y permisiva (tipo BSD de 3 cláusulas).
+* **Costes y límites:** La biblioteca es gratuita, pero la API de GitHub tiene límites de peticiones por hora. Las opciones de GitHub Copilot mostradas en el código dependen de suscripciones comerciales de pago en GitHub.
+* **Riesgos:** Si ya usabas esta librería en un proyecto, actualizar a esta versión requiere revisar si tu código usaba el antiguo importador de repositorios o el campo `HeadCommit`, ya que provocarán errores de compilación al cambiar de tipo.
 
 ## ¿Sirve para sus proyectos?
-Sí.
-[Hecho] Sus proyectos incluyen conectores a APIs, apps web y automatizaciones, y esta librería permite conectarse a la API de GitHub desde Go, lo que sirve para crear automatizaciones y conectores.
-[Suposición: sin confirmar] Que usan el lenguaje Go en sus proyectos; si usan otro lenguaje, esta librería no aplica directamente.
-
-_(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_
+* **Sí**, para **automatizaciones** y **apps web**, siempre y cuando estén programadas en Go y necesiten interactuar con GitHub (por ejemplo, leer eventos mediante webhooks, modificar tareas o revisar estados de repositorios).
+* **No**, para el desarrollo directo de **IA gratis**, ya que no contiene modelos de lenguaje, ni conectores para IAs libres; los campos añadidos de Copilot son únicamente para leer ajustes administrativos de pago. Tampoco sirve si desarrollas tus proyectos en otros lenguajes (como Python o JavaScript).
