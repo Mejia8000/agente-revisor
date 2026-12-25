@@ -1,0 +1,13 @@
+- **baja** · [NVIDIA/TensorRT-LLM](NVIDIA_TensorRT-LLM.md) — El repositorio NVIDIA TensorRT-LLM actualizó su sistema interno de pruebas automatizadas para GPUs NVIDIA, pasando de leer configuraciones en Groovy a un archivo JSON central y ajustando cómo se dividen y limpian las pruebas.
+- **baja** · [google/oss-fuzz](google_oss-fuzz.md) — Google actualizó su herramienta gratuita OSS-Fuzz para probar software libre, con cambios en libtiff y phosphor-networkd.
+- **media** · [google/go-github](google_go-github.md) — Esta librería de Go permite usar la API de GitHub desde programas escritos en Go.
+- **media** · [google/skia](google_skia.md) — Skia mejoró la conversión de colores de un solo píxel y agregó pruebas para evitar errores con valores de transparencia inválidos.
+- **media** · [google/go-cloud](google_go-cloud.md) — Go Cloud Development Kit es una biblioteca gratuita de Go para conectar aplicaciones con servicios en la nube sin cambiar mucho el código.
+- **media** · [NVIDIA/cudf](NVIDIA_cudf.md) — cuDF es una biblioteca gratuita de NVIDIA para manejar tablas de datos (DataFrames) en tarjetas gráficas GPU, con mejoras recientes en pruebas, compilación y compatibilidad con pandas 3.1.
+- **alta** · [google/adk-go](google_adk-go.md) — google/adk-go es un kit de herramientas de código abierto en Go para crear, evaluar y desplegar agentes de IA con conectores a APIs y modelos propios.
+- **media** · [NVIDIA/apex](NVIDIA_apex.md) — NVIDIA/apex es una extensión gratuita de NVIDIA para PyTorch que ayuda a entrenar modelos de IA más rápido y con menos memoria, usando varias GPUs si es necesario.
+- **baja** · [google-deepmind/alphafold3](google-deepmind_alphafold3.md) — AlphaFold 3 es un programa gratuito de Google que predice la forma de moléculas biológicas y se actualizó para gastar menos memoria y funcionar mejor en Mac.
+- **media** · [google/model-viewer](google_model-viewer.md) — Actualización de mantenimiento del visor 3D web de Google que corrige fallos visuales en textos de derecha a izquierda, ajusta el zoom táctil y mejora la accesibilidad.
+- **media** · [google-gemini/demolab](google-gemini_demolab.md) — Es una colección de herramientas y ejemplos de Google para crear demos y sitios web con los modelos de IA Gemini.
+- **media** · [google/closure-compiler](google_closure-compiler.md) — Closure Compiler es un programa de Google que revisa y optimiza código JavaScript, y esta actualización mejora cómo trata las clases privadas, los módulos ES6 y los archivos ZIP dañados.
+- **baja** · [NVIDIA/warp](NVIDIA_warp.md) — NVIDIA actualizó Warp, un framework de Python para simulación, robótica y aprendizaje automático acelerado por GPU, con nuevas herramientas de derivación, solvers lineales y mejoras en gráficos CUDA.
