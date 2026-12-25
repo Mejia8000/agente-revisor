@@ -1,44 +1,51 @@
 # google/go-github
 
-_Se revisaron los cambios: 7 commits, 13 archivos._
+_Se revisaron los cambios: 9 commits, 21 archivos._
 
-EN UNA LÍNEA: Esta librería de Go permite usar la API de GitHub desde programas escritos en Go.
+EN UNA LÍNEA: go-github es una biblioteca de Go para la API de GitHub que ya está archivada y dejará de mantenerse en 2026.
+
 UTILIDAD: media
 
 ## Qué es
-Es una librería del lenguaje Go para llamar a la API de GitHub versión 3. Tiene más de 11 mil estrellas. Sirve para leer y escribir datos de GitHub (repositorios, usuarios, despliegues, escaneo de código, migraciones, etc.) desde programas Go.
+Es una biblioteca escrita en el lenguaje Go para acceder a la API versión 3 de GitHub.
+Tiene 11,361 estrellas en GitHub.
+El repositorio está marcado como ARCHIVED.
+El aviso en el archivo README dice que no se mantiene a partir del 31 de diciembre de 2026.
+Los problemas y solicitudes de cambios se cierran automáticamente.
+Se discute un nuevo hogar en el reporte 4636 (sin confirmar dónde se mudará el proyecto).
 
 ## Qué cambió
-Hechos (lo que muestra el material):
-- Se actualizaron dos librerías en el ejemplo: golang.org/x/crypto de la versión 0.61.0 a 0.62.0 y golang.org/x/net de la 0.64.0 a la 0.65.0.
-- Se agregaron campos nuevos a la configuración de escaneo de código: tipo de corredor, etiqueta de corredor, modelo de amenazas y horario.
-- Se agregó el campo "acción" a los eventos de despliegue.
-- Se agregaron campos SHA y referencia (rama o etiqueta) a las reglas de protección de despliegue.
-- Se agregaron datos de ejecución, flujo de trabajo y verificación a los eventos de estado de despliegue.
-- Se agregó soporte para detectar cambios de nombre de organización e invitaciones de miembros en eventos de organización.
-- Se corrigió cómo se obtiene la URL de archivo de migración de usuario; ahora maneja mejor las redirecciones y cierra las respuestas.
-- En la función de inicio de sesión automático (paquete scrape), ahora se detecta cuando el login falla (el formulario vuelve a mostrarse), cuando se requiere autenticación de dos factores sin código, y cuando el código de un solo uso es rechazado.
-- Se agregaron pruebas automáticas para los cambios anteriores.
-
-Suposiciones (sin confirmar):
-- Que GitHub realmente envía los nuevos campos en sus respuestas.
-- Que la detección de login fallido funciona igual en el sitio real de GitHub que en las pruebas simuladas.
+Según los 9 cambios recientes y los archivos mostrados:
+- Se agregaron los campos `Sponsorship` y `Enterprise` al evento `SponsorshipEvent`, y se creó el tipo `Sponsorship`.
+- Se agregaron dos campos a `CodeSecurityConfiguration`: `DependabotReachability` y `SecretScanningGenericSecretsPushProtection`.
+- Se agregó un aviso en el README de que el repositorio está archivado.
+- Se dividió el tipo `RepositoryContentFileOptions` en tres tipos separados: `CreateFileRequest`, `UpdateFileRequest` y `DeleteFileRequest`.
+- Se corrigió la lectura del campo `milestone` en eventos de solicitud de extracción (pull request).
+- Se cambió el nombre `CreateUpdateEnvironment` por `CreateUpdateEnvironmentRequest` y ahora se envía por valor, no por puntero.
+- Los secretos de Codespaces ahora usan tipos separados (`SecretRequest`, `SecretUserRequest`, `SecretOrgRequest`) y se envían por valor.
+- Se corrigió la lectura del permiso anterior en eventos de miembros.
+- Se corrigió la lectura del usuario asignado en eventos de alerta de escaneo secreto.
+- Se agregaron funciones `Get...` para leer campos de forma segura.
+- Se actualizaron ejemplos de código y pruebas automáticas.
 
 ## Cosas útiles
-- Librería gratuita y de código abierto para Go.
-- Ejemplos de código para conectar a la API de GitHub.
-- Funciones listas para leer eventos de despliegue, escaneo de código y organización.
-- Ejemplo de cómo hacer login y autenticación de dos factores en GitHub (en el paquete scrape).
-- Manejo de errores y redirecciones para descargar archivos de migración.
+Código gratuito y público para conectar con GitHub desde Go.
+Ejemplos reutilizables para crear, editar y borrar archivos en un repositorio.
+Ejemplos reutilizables para manejar secretos cifrados en Codespaces y Acciones de GitHub.
+Ejemplos para crear o actualizar entornos de despliegue.
+Funciones de acceso (`Get...`) que evitan errores si un campo está vacío.
+Soporte para procesar avisos automáticos de GitHub (webhooks) sobre solicitudes de extracción, miembros, escaneo secreto y patrocinios.
 
 ## Avisos
-- Requisito: saber programar en Go.
-- Es solo para la API de GitHub, no sirve para otras plataformas.
-- El paquete scrape hace login simulando un navegador; esto puede ir en contra de los términos de uso de GitHub si se usa para automatizar cuentas personales (sin confirmar).
-- No se muestra el costo ni la licencia en el material (sin confirmar).
-- Usar la API de GitHub tiene límites de uso según el tipo de cuenta (sin confirmar límites exactos en este material).
+El repositorio está archivado y no recibirá mantenimiento después del 31 de diciembre de 2026.
+Algunos cambios usan `refactor!`, lo que significa que pueden romper programas que ya usen versiones anteriores.
+Está escrito en Go; se necesita saber ese lenguaje para usarlo.
+No se muestra la licencia en el material revisado.
+No se mencionan costos de la biblioteca; los costos dependen del uso que se haga de la API de GitHub (sin confirmar detalles de precios).
+Que el proyecto se mudará a otro repositorio (sin confirmar).
+Que seguirá funcionando con la API de GitHub en el futuro (sin confirmar, porque no hay mantenimiento).
 
 ## ¿Sirve para sus proyectos?
-Sí, solo si usan Go. Es útil para conectores a APIs y automatizaciones con GitHub, porque permite leer y enviar datos de repositorios, despliegues y organizaciones. No sirve si sus proyectos están en otro lenguaje (por ejemplo, Python, JavaScript o PHP), porque esta librería es exclusiva de Go.
+Sí, si su proyecto está escrito en Go y necesita conectar con la API de GitHub (por ejemplo, automatizaciones, apps web que lean repositorios o gestionen secretos). No lo recomiende para proyectos nuevos a largo plazo porque el repositorio está archivado y dejará de mantenerse el 31 de diciembre de 2026.
 
 _(Informe hecho por nvidia/nemotron-3.5-super-vl:free, respaldo)_

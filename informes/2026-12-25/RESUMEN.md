@@ -11,3 +11,15 @@
 - **media** · [google-gemini/demolab](google-gemini_demolab.md) — Es una colección de herramientas y ejemplos de Google para crear demos y sitios web con los modelos de IA Gemini.
 - **media** · [google/closure-compiler](google_closure-compiler.md) — Closure Compiler es un programa de Google que revisa y optimiza código JavaScript, y esta actualización mejora cómo trata las clases privadas, los módulos ES6 y los archivos ZIP dañados.
 - **baja** · [NVIDIA/warp](NVIDIA_warp.md) — NVIDIA actualizó Warp, un framework de Python para simulación, robótica y aprendizaje automático acelerado por GPU, con nuevas herramientas de derivación, solvers lineales y mejoras en gráficos CUDA.
+- **baja** · [NVIDIA/Megatron-LM](NVIDIA_Megatron-LM.md) — Corrección en la lectura de archivos de configuración YAML y limpieza de código en el manejo experimental de memoria para múltiples tarjetas gráficas.
+- **media** · [google-gemini/cookbook](google-gemini_cookbook.md) — Actualización de ejemplos y guías de Gemini que corrigen errores al consultar tareas por lotes y mejoran el cálculo de costos con memoria caché.
+- **baja** · [NVIDIA/TensorRT-LLM](NVIDIA_TensorRT-LLM.md) — TensorRT-LLM de NVIDIA recibió actualizaciones para optimizar la inferencia de modelos de lenguaje en GPUs NVIDIA, incluyendo un nuevo destino para Kimi K3.1 y mejoras en el enrutamiento de solicitudes.
+- **media** · [google/go-github](google_go-github.md) — go-github es una biblioteca de Go para la API de GitHub que ya está archivada y dejará de mantenerse en 2026.
+- **baja** · [google/skia](google_skia.md) — Skia es una biblioteca de gráficos en 2D que ha actualizado internamente varias de sus dependencias técnicas de soporte.
+- **baja** · [google/adk-go](google_adk-go.md) — Reorganización interna del código en Go para el sistema experimental de clasificación con Gemini y Vertex AI.
+- **baja** · [google/flax](google_flax.md) — Biblioteca de código abierto para construir y entrenar redes neuronales avanzadas sobre el motor de cálculo JAX.
+- **baja** · [google/error-prone](google_error-prone.md) — Error Prone es una herramienta de Google que encuentra errores comunes en código Java mientras se compila.
+- **sin dato** · [google/perfetto](google_perfetto.md) — ver informe
+- **media** · [google/wireit](google_wireit.md) — Correcciones en la documentación sobre cómo activar el modo de observación de cambios de archivos y enlaces de ayuda.
+- **baja** · [google/j2objc](google_j2objc.md) — Herramienta de Google por línea de comandos que traduce código fuente de Java a Objective-C para reutilizar lógica interna en aplicaciones de iOS.
+- **baja** · [google/highway](google_highway.md) — Biblioteca de C++ para acelerar operaciones matemáticas aprovechando las instrucciones vectoriales (SIMD) del procesador de forma portátil y automática.

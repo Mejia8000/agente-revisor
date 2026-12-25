@@ -51,6 +51,9 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 - [google/model-viewer](2026-12-25/google_model-viewer.md) (2026-12-25) — Actualización de mantenimiento del visor 3D web de Google que corrige fallos visuales en textos de derecha a izquierda, ajusta el zoom táctil y mejora la accesibilidad.
 - [google-gemini/demolab](2026-12-25/google-gemini_demolab.md) (2026-12-25) — Es una colección de herramientas y ejemplos de Google para crear demos y sitios web con los modelos de IA Gemini.
 - [google/closure-compiler](2026-12-25/google_closure-compiler.md) (2026-12-25) — Closure Compiler es un programa de Google que revisa y optimiza código JavaScript, y esta actualización mejora cómo trata las clases privadas, los módulos ES6 y los archivos ZIP dañados.
+- [google-gemini/cookbook](2026-12-25/google-gemini_cookbook.md) (2026-12-25) — Actualización de ejemplos y guías de Gemini que corrigen errores al consultar tareas por lotes y mejoran el cálculo de costos con memoria caché.
+- [google/go-github](2026-12-25/google_go-github.md) (2026-12-25) — go-github es una biblioteca de Go para la API de GitHub que ya está archivada y dejará de mantenerse en 2026.
+- [google/wireit](2026-12-25/google_wireit.md) (2026-12-25) — Correcciones en la documentación sobre cómo activar el modo de observación de cambios de archivos y enlaces de ayuda.
 - [google-gemini/gemini-cli](2026-12-24/google-gemini_gemini-cli.md) (2026-12-24) — El repositorio gemini-cli agregó controles de seguridad para evitar que su agente de terminal lea archivos fuera de la carpeta de trabajo sin pedir confirmación.
 - [google/sentencepiece](2026-12-24/google_sentencepiece.md) (2026-12-24) — Este repositorio de Google es una herramienta para dividir texto en piezas pequeñas que usan las redes neuronales para generar texto.
 - [google/osv-scanner](2026-12-24/google_osv-scanner.md) (2026-12-24) — osv-scanner es una herramienta de Google que busca vulnerabilidades conocidas en las librerías que usan tus programas.
@@ -158,6 +161,14 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 - [google/oss-fuzz](2026-12-25/google_oss-fuzz.md) (2026-12-25) — Google actualizó su herramienta gratuita OSS-Fuzz para probar software libre, con cambios en libtiff y phosphor-networkd.
 - [google-deepmind/alphafold3](2026-12-25/google-deepmind_alphafold3.md) (2026-12-25) — AlphaFold 3 es un programa gratuito de Google que predice la forma de moléculas biológicas y se actualizó para gastar menos memoria y funcionar mejor en Mac.
 - [NVIDIA/warp](2026-12-25/NVIDIA_warp.md) (2026-12-25) — NVIDIA actualizó Warp, un framework de Python para simulación, robótica y aprendizaje automático acelerado por GPU, con nuevas herramientas de derivación, solvers lineales y mejoras en gráficos CUDA.
+- [NVIDIA/Megatron-LM](2026-12-25/NVIDIA_Megatron-LM.md) (2026-12-25) — Corrección en la lectura de archivos de configuración YAML y limpieza de código en el manejo experimental de memoria para múltiples tarjetas gráficas.
+- [NVIDIA/TensorRT-LLM](2026-12-25/NVIDIA_TensorRT-LLM.md) (2026-12-25) — TensorRT-LLM de NVIDIA recibió actualizaciones para optimizar la inferencia de modelos de lenguaje en GPUs NVIDIA, incluyendo un nuevo destino para Kimi K3.1 y mejoras en el enrutamiento de solicitudes.
+- [google/skia](2026-12-25/google_skia.md) (2026-12-25) — Skia es una biblioteca de gráficos en 2D que ha actualizado internamente varias de sus dependencias técnicas de soporte.
+- [google/adk-go](2026-12-25/google_adk-go.md) (2026-12-25) — Reorganización interna del código en Go para el sistema experimental de clasificación con Gemini y Vertex AI.
+- [google/flax](2026-12-25/google_flax.md) (2026-12-25) — Biblioteca de código abierto para construir y entrenar redes neuronales avanzadas sobre el motor de cálculo JAX.
+- [google/error-prone](2026-12-25/google_error-prone.md) (2026-12-25) — Error Prone es una herramienta de Google que encuentra errores comunes en código Java mientras se compila.
+- [google/j2objc](2026-12-25/google_j2objc.md) (2026-12-25) — Herramienta de Google por línea de comandos que traduce código fuente de Java a Objective-C para reutilizar lógica interna en aplicaciones de iOS.
+- [google/highway](2026-12-25/google_highway.md) (2026-12-25) — Biblioteca de C++ para acelerar operaciones matemáticas aprovechando las instrucciones vectoriales (SIMD) del procesador de forma portátil y automática.
 - [google/guava](2026-12-24/google_guava.md) (2026-12-24) — Mejoras internas en la biblioteca Java de Google para acelerar la búsqueda en arreglos y evitar errores numéricos al calcular promedios.
 - [google-deepmind/mujoco](2026-12-24/google-deepmind_mujoco.md) (2026-12-24) — MuJoCo agregó herramientas para calcular rangos de confianza más confiables cuando se ajustan modelos físicos a datos de sensores que se miden muy seguidos.
 - [NVIDIA/Megatron-LM](2026-12-24/NVIDIA_Megatron-LM.md) (2026-12-24) — NVIDIA agregó a Megatron-LM un puente para convertir el modelo Amazon Ergo 1.0 de Hugging Face a su sistema Megatron-Core y viceversa.
@@ -324,6 +335,7 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 
 ## Utilidad sin dato
 
+- [google/perfetto](2026-12-25/google_perfetto.md) (2026-12-25) — ver informe
 - [NVIDIA/TensorRT-LLM](2026-12-20/NVIDIA_TensorRT-LLM.md) (2026-12-20) — ver informe
 - [google/comprehensive-rust](2026-12-19/google_comprehensive-rust.md) (2026-12-19) — ver informe
 - [google/elephant-goldfish-model](2026-12-19/google_elephant-goldfish-model.md) (2026-12-19) — ver informe
