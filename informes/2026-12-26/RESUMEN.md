@@ -1,0 +1,11 @@
+- **baja** · [NVIDIA/TensorRT-LLM](NVIDIA_TensorRT-LLM.md) — TensorRT-LLM añadió soporte de paralelismo de datos en el procesador de imágenes para modelos multimodales Nemotron Shortcut en entornos con varias tarjetas gráficas.
+- **baja** · [google/go-github](google_go-github.md) — Actualización de la librería de Go para GitHub con soporte para nuevos campos en eventos de webhooks, estados de commits y permisos de empresa.
+- **media** · [google/go-cloud](google_go-cloud.md) — Google corrigió dos errores en su biblioteca Go Cloud para que los documentos no reusen versiones antiguas y los parámetros de direcciones de Kafka no se mezclen entre sí.
+- **baja** · [google/adk-go](google_adk-go.md) — Se añade un sistema de envío de métricas de telemetría ajustado al ciclo de vida de peticiones HTTP para agentes ejecutados en Google Cloud (Agent Engine).
+- **media** · [google-deepmind/gemma](google-deepmind_gemma.md) — Gemma es una librería gratuita de Google DeepMind para usar y ajustar modelos de lenguaje grandes que pueden leer texto, imágenes y audio.
+- **media** · [NVIDIA/Model-Optimizer](NVIDIA_Model-Optimizer.md) — NVIDIA Model Optimizer es una biblioteca gratuita de NVIDIA que comprime y acelera modelos de IA para que funcionen más rápido en tarjetas gráficas.
+- **baja** · [google/tcmalloc](google_tcmalloc.md) — TCMalloc es una librería gratuita de Google para gestionar memoria rápida en programas escritos en C y C++.
+- **baja** · [NVIDIA/nccl](NVIDIA_nccl.md) — NCCL es una biblioteca de NVIDIA para hacer que varias GPUs se comuniquen rápido entre sí.
+- **baja** · [google/google-ctf](google_google-ctf.md) — Es un proyecto de Google con retos de seguridad y herramientas para ejecutarlos desde 2017.
+- **baja** · [google/wuffs](google_wuffs.md) — Wuffs es un lenguaje y biblioteca de Google para decodificar y codificar formatos de archivo de forma segura y rápida, entregando código C listo para usar.
+- **media** · [google/mcp](google_mcp.md) — Este repositorio de Google ofrece servidores y ejemplos de código para conectar inteligencia artificial con servicios de Google Cloud usando el protocolo MCP.

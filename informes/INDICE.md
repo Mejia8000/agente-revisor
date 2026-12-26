@@ -43,6 +43,10 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 
 ## Utilidad media
 
+- [google/go-cloud](2026-12-26/google_go-cloud.md) (2026-12-26) — Google corrigió dos errores en su biblioteca Go Cloud para que los documentos no reusen versiones antiguas y los parámetros de direcciones de Kafka no se mezclen entre sí.
+- [google-deepmind/gemma](2026-12-26/google-deepmind_gemma.md) (2026-12-26) — Gemma es una librería gratuita de Google DeepMind para usar y ajustar modelos de lenguaje grandes que pueden leer texto, imágenes y audio.
+- [NVIDIA/Model-Optimizer](2026-12-26/NVIDIA_Model-Optimizer.md) (2026-12-26) — NVIDIA Model Optimizer es una biblioteca gratuita de NVIDIA que comprime y acelera modelos de IA para que funcionen más rápido en tarjetas gráficas.
+- [google/mcp](2026-12-26/google_mcp.md) (2026-12-26) — Este repositorio de Google ofrece servidores y ejemplos de código para conectar inteligencia artificial con servicios de Google Cloud usando el protocolo MCP.
 - [google/go-github](2026-12-25/google_go-github.md) (2026-12-25) — Esta librería de Go permite usar la API de GitHub desde programas escritos en Go.
 - [google/skia](2026-12-25/google_skia.md) (2026-12-25) — Skia mejoró la conversión de colores de un solo píxel y agregó pruebas para evitar errores con valores de transparencia inválidos.
 - [google/go-cloud](2026-12-25/google_go-cloud.md) (2026-12-25) — Go Cloud Development Kit es una biblioteca gratuita de Go para conectar aplicaciones con servicios en la nube sin cambiar mucho el código.
@@ -150,13 +154,16 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 - [google/libphonenumber](2026-12-15/google_libphonenumber.md) (2026-12-15) — Google actualizó su librería para leer, escribir y validar números de teléfono de muchos países en Java, C++ y JavaScript.
 - [google/ax](2026-12-15/google_ax.md) (2026-12-15) — Google cambió su runtime de agentes AX para esperar a que cada tarea termine antes de responder y para iniciar la base de datos antes de arrancar el sistema.
 - [google/osv-scanner](2026-12-14/google_osv-scanner.md) (2026-12-14) — Escáner de seguridad que detecta paquetes vulnerables en tu código y que se actualizó con nuevas versiones de librerías internas.
-- [google/osv-scanner](2026-12-13/google_osv-scanner.md) (2026-12-13) — Escáner de seguridad para dependencias que mejora el recorte de texto en pantalla, endurece la validación de licencias y actualiza librerías internas por seguridad.
-- [google-gemini/gemini-cli](2026-12-13/google-gemini_gemini-cli.md) (2026-12-13) — Corrección en el análisis de comandos Bash para evitar que órdenes ocultas o maliciosas se salten las políticas de seguridad.
-- [NVIDIA/garak](2026-12-13/NVIDIA_garak.md) (2026-12-13) — Herramienta de pruebas de seguridad que busca fallos, vulnerabilidades y fugas en modelos de lenguaje (LLM).
-- [google/re2](2026-12-13/google_re2.md) (2026-12-13) — RE2 es una biblioteca de expresiones regulares rápida y segura escrita en C++.
 
 ## Utilidad baja
 
+- [NVIDIA/TensorRT-LLM](2026-12-26/NVIDIA_TensorRT-LLM.md) (2026-12-26) — TensorRT-LLM añadió soporte de paralelismo de datos en el procesador de imágenes para modelos multimodales Nemotron Shortcut en entornos con varias tarjetas gráficas.
+- [google/go-github](2026-12-26/google_go-github.md) (2026-12-26) — Actualización de la librería de Go para GitHub con soporte para nuevos campos en eventos de webhooks, estados de commits y permisos de empresa.
+- [google/adk-go](2026-12-26/google_adk-go.md) (2026-12-26) — Se añade un sistema de envío de métricas de telemetría ajustado al ciclo de vida de peticiones HTTP para agentes ejecutados en Google Cloud (Agent Engine).
+- [google/tcmalloc](2026-12-26/google_tcmalloc.md) (2026-12-26) — TCMalloc es una librería gratuita de Google para gestionar memoria rápida en programas escritos en C y C++.
+- [NVIDIA/nccl](2026-12-26/NVIDIA_nccl.md) (2026-12-26) — NCCL es una biblioteca de NVIDIA para hacer que varias GPUs se comuniquen rápido entre sí.
+- [google/google-ctf](2026-12-26/google_google-ctf.md) (2026-12-26) — Es un proyecto de Google con retos de seguridad y herramientas para ejecutarlos desde 2017.
+- [google/wuffs](2026-12-26/google_wuffs.md) (2026-12-26) — Wuffs es un lenguaje y biblioteca de Google para decodificar y codificar formatos de archivo de forma segura y rápida, entregando código C listo para usar.
 - [NVIDIA/TensorRT-LLM](2026-12-25/NVIDIA_TensorRT-LLM.md) (2026-12-25) — El repositorio NVIDIA TensorRT-LLM actualizó su sistema interno de pruebas automatizadas para GPUs NVIDIA, pasando de leer configuraciones en Groovy a un archivo JSON central y ajustando cómo se dividen y limpian las pruebas.
 - [google/oss-fuzz](2026-12-25/google_oss-fuzz.md) (2026-12-25) — Google actualizó su herramienta gratuita OSS-Fuzz para probar software libre, con cambios en libtiff y phosphor-networkd.
 - [google-deepmind/alphafold3](2026-12-25/google-deepmind_alphafold3.md) (2026-12-25) — AlphaFold 3 es un programa gratuito de Google que predice la forma de moléculas biológicas y se actualizó para gastar menos memoria y funcionar mejor en Mac.
@@ -318,20 +325,6 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 - [NVIDIA/TensorRT-LLM](2026-12-14/NVIDIA_TensorRT-LLM.md) (2026-12-14) — El repositorio NVIDIA/TensorRT-LLM lanzó la versión 1.4.0rc8 con correcciones, mejoras de rendimiento para GPUs NVIDIA y soporte para más modelos de lenguaje grande.
 - [google/or-tools](2026-12-14/google_or-tools.md) (2026-12-14) — Actualización interna de OR-Tools con nuevo algoritmo de suma precisa, mejoras de velocidad en Python, soporte para leer archivos CPLEX y limpieza de funciones antiguas.
 - [google/sentencepiece](2026-12-14/google_sentencepiece.md) (2026-12-14) — Actualización técnica del motor ligero en C++ que mejora la velocidad de división de texto, añade el algoritmo experimental MaxMatch y corrige la compilación con FlatBuffers.
-- [google/guava](2026-12-13/google_guava.md) (2026-12-13) — Actualización interna en la biblioteca Guava para Java que optimiza cómo se recorren elementos y sus cantidades en varias colecciones.
-- [google/flatbuffers](2026-12-13/google_flatbuffers.md) (2026-12-13) — Biblioteca de serialización de datos de alto rendimiento cuyos cambios recientes solo incluyen mantenimiento de documentación, pruebas automáticas y formularios de GitHub.
-- [google/adk-python](2026-12-13/google_adk-python.md) (2026-12-13) — Correcciones internas en la librería de agentes de Google para acelerar la creación de nodos y mejorar el filtrado de herramientas en conexiones con Apigee.
-- [google-deepmind/mujoco](2026-12-13/google-deepmind_mujoco.md) (2026-12-13) — MuJoCo renovó su sistema de cálculo de colisiones complejas (SDF), mejoró el manejo de enlaces web en su visor remoto y añadió guías de usabilidad para interfaces.
-- [google/sentencepiece](2026-12-13/google_sentencepiece.md) (2026-12-13) — SentencePiece es una herramienta para dividir texto en partes para modelos de IA, y esta actualización corrige errores de memoria y cierres inesperados al procesar ciertos textos.
-- [google/skia](2026-12-13/google_skia.md) (2026-12-13) — Skia actualiza sus motores de dibujo con identificadores de 64 bits para evitar desbordamientos, mejoras en el procesamiento de texto y mayor robustez ante fallos de GPU.
-- [NVIDIA/cutlass](2026-12-13/NVIDIA_cutlass.md) (2026-12-13) — NVIDIA publicó ejemplos y una guía para crear epílogos personalizados en kernels rápidos de álgebra lineal en GPUs Blackwell con su herramienta cutlass.
-- [NVIDIA/TensorRT-LLM](2026-12-13/NVIDIA_TensorRT-LLM.md) (2026-12-13) — TensorRT-LLM añade soporte para el modelo de simulación robótica de video Cosmos3 Nano Sim Bimanual y corrige errores de contexto en CUDA.
-- [NVIDIA/cosmos](2026-12-13/NVIDIA_cosmos.md) (2026-12-13) — NVIDIA Cosmos amplió su catálogo de recetas de entrenamiento/simulación y corrigió los comandos de Docker para evitar descargas repetidas de modelos pesados.
-- [google/adk-recipes](2026-12-13/google_adk-recipes.md) (2026-12-13) — Correcciones internas de mantenimiento, gobernanza y flujos de automatización de GitHub del repositorio.
-- [google/auto](2026-12-13/google_auto.md) (2026-12-13) — Correcciones en los comentarios de la documentación de Java y ajustes en la configuración de publicación de paquetes Maven.
-- [google/benchmark](2026-12-13/google_benchmark.md) (2026-12-13) — Biblioteca de código abierto en C++ para medir la velocidad y el consumo de memoria de fragmentos pequeños de código.
-- [google-deepmind/sonnet](2026-12-13/google-deepmind_sonnet.md) (2026-12-13) — Biblioteca de DeepMind para diseñar y entrenar componentes de redes neuronales personalizadas sobre TensorFlow 2.
-- [NVIDIA/cudf](2026-12-13/NVIDIA_cudf.md) (2026-12-13) — Biblioteca de NVIDIA para manipular tablas de datos aceleradas por tarjeta gráfica (GPU) en C++, Python y Java.
 
 ## Utilidad sin dato
 
@@ -349,6 +342,3 @@ Ordenado de más a menos útil; dentro de cada grupo, lo más reciente primero.
 - [NVIDIA/SkillSpector](2026-12-15/NVIDIA_SkillSpector.md) (2026-12-15) — ver informe
 - [google/adk-python](2026-12-14/google_adk-python.md) (2026-12-14) — ver informe
 - [NVIDIA/auto-ontology](2026-12-14/NVIDIA_auto-ontology.md) (2026-12-14) — ver informe
-- [NVIDIA/Megatron-LM](2026-12-13/NVIDIA_Megatron-LM.md) (2026-12-13) — ver informe
-- [NVIDIA/TensorRT-LLM](2026-12-13/NVIDIA_TensorRT-LLM.md) (2026-12-13) — ver informe
-- [google/go-github](2026-12-13/google_go-github.md) (2026-12-13) — ver informe
